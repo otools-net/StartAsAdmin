@@ -24,6 +24,9 @@ Detailed knowledge lives under [`agents/`](agents/). Keep this file short.
    registry keys/folders, view models in `*.App.Tests`). Things that cannot be automated (real logon,
    UAC, SYSTEM service) go to the manual checklist in `docs/PLAN.md`.
 9. Commit only when the user asks.
+10. **No telemetry.** The .NET SDK and the test runner opt-outs (`DOTNET_CLI_TELEMETRY_OPTOUT=1`,
+    `TESTINGPLATFORM_TELEMETRY_OPTOUT=1`) are set in CI, in every `build/` script and as user environment
+    variables on the dev machine. Keep them in any new workflow or script; never add telemetry to the product.
 
 ## 2. Quick commands
 

@@ -18,6 +18,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# No usage data to Microsoft from the .NET SDK or the test runner (see AGENTS.md).
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:TESTINGPLATFORM_TELEMETRY_OPTOUT = '1'
 $repo = Split-Path $PSScriptRoot -Parent
 $publish = Join-Path $PSScriptRoot 'publish.ps1'
 $release = Join-Path $repo 'artifacts\release'

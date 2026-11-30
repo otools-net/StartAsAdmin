@@ -28,6 +28,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# No usage data to Microsoft from the .NET SDK or the test runner (see AGENTS.md).
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:TESTINGPLATFORM_TELEMETRY_OPTOUT = '1'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repo = Split-Path $PSScriptRoot -Parent
 $appProject = Join-Path $repo 'src\App\Otools.Net.StartAsAdmin.App.csproj'

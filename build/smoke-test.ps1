@@ -12,6 +12,9 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# No usage data to Microsoft from the .NET SDK or the test runner (see AGENTS.md).
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
+$env:TESTINGPLATFORM_TELEMETRY_OPTOUT = '1'
 $repo = Split-Path $PSScriptRoot -Parent
 $exe = Join-Path $repo "src\App\bin\$Configuration\net10.0-windows\StartAsAdmin.exe"
 $logFolder = Join-Path $env:LOCALAPPDATA 'Otools\StartAsAdmin\logs'
