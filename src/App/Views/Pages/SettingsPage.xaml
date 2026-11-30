@@ -145,7 +145,7 @@
       </ui:Card>
 
       <!--  About  -->
-      <ui:Card x:Name="AboutCard" Margin="{StaticResource SectionSpacing}">
+      <ui:Card Margin="{StaticResource SectionSpacing}">
         <StackPanel>
           <Grid>
             <TextBlock Style="{StaticResource SectionTitle}" Text="About StartAsAdmin" />
@@ -155,48 +155,14 @@
                 Text="{Binding AppVersion, StringFormat=Version {0}}" />
           </Grid>
           <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" TextWrapping="Wrap">
-            StartAsAdmin starts the programs that need administrator rights when you sign in with a standard
-            account: already elevated, as your Admin account, on your own desktop, and without asking for the
-            Admin password every time. It also gives you one place for everything else that starts with Windows,
-            and shows how long startup takes.
+            StartAsAdmin starts programs that need administrator rights when you sign in with a standard account.
+            The programs start already elevated, on your own desktop. You do not have to type the Admin password
+            each time. StartAsAdmin also shows everything else that starts with Windows, and how long startup takes.
           </TextBlock>
           <TextBlock Margin="0,8,0,0" Foreground="{DynamicResource TextFillColorSecondaryBrush}" TextWrapping="Wrap">
-            StartAsAdmin is part of Otools.net: small tools built for privacy and for running on your own
-            machines. It works entirely offline: no data collection, no ads, no online account.
+            StartAsAdmin is part of Otools.net, a family of small tools that respect your privacy. It works
+            completely offline. It does not collect data, show ads or need an online account.
           </TextBlock>
-          <ui:Button
-              Margin="0,12,0,0"
-              Appearance="Transparent"
-              Command="{Binding OpenWebPageCommand}"
-              CommandParameter="{Binding OtoolsPage}"
-              Content="Otools.net on GitHub"
-              Icon="{ui:SymbolIcon Open24}" />
-
-          <TextBlock Margin="0,16,0,4" FontWeight="SemiBold" Text="More from Otools.net" />
-          <ItemsControl ItemsSource="{Binding OtherApps}">
-            <ItemsControl.ItemTemplate>
-              <DataTemplate>
-                <Grid Margin="0,4,0,0">
-                  <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                  </Grid.ColumnDefinitions>
-                  <StackPanel VerticalAlignment="Center">
-                    <TextBlock Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
-                    <TextBlock Style="{StaticResource Caption}" Text="{Binding Summary}" TextWrapping="Wrap" />
-                  </StackPanel>
-                  <ui:Button
-                      Grid.Column="1"
-                      Margin="12,0,0,0"
-                      Appearance="Transparent"
-                      Command="{Binding DataContext.OpenWebPageCommand, ElementName=AboutCard}"
-                      CommandParameter="{Binding Page}"
-                      Icon="{ui:SymbolIcon Open24}"
-                      ToolTip="{Binding Page}" />
-                </Grid>
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
         </StackPanel>
       </ui:Card>
     </StackPanel>

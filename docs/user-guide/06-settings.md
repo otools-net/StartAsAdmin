@@ -36,5 +36,5 @@ Removing an account makes tasks that use it fail until the account is added agai
 
 ## About
 
-Shows the version you are running, a short description of StartAsAdmin and links to the other
-Otools.net apps. The links open in your default browser. StartAsAdmin itself never goes online.
+Shows the version you are running and a short description of StartAsAdmin. StartAsAdmin is part of
+Otools.net. It never goes online.

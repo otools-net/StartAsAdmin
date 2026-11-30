@@ -15,21 +15,6 @@ public sealed class ShellService : IShellService
         Process.Start(new ProcessStartInfo(explorer, arguments) { UseShellExecute = false });
     }
 
-    public void OpenWebPage(Uri page)
-    {
-        ArgumentNullException.ThrowIfNull(page);
-        if (!page.IsAbsoluteUri || page.Scheme != Uri.UriSchemeHttps)
-        {
-            throw new ArgumentException("Only https web pages can be opened.", nameof(page));
-        }
-
-        // Explorer hands the URL to the default browser. Going through Explorer (instead of ShellExecute from
-        // this process) lets the already-running user shell open it, so an elevated app does not normally
-        // start the browser as administrator.
-        var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
-        Process.Start(new ProcessStartInfo(explorer, $"\"{page.AbsoluteUri}\"") { UseShellExecute = false });
-    }
-
     public string? PickExecutable(string? initialPath)
     {
         var dialog = new OpenFileDialog

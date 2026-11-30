@@ -19,7 +19,6 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly IDialogService _dialogs;
     private readonly INotificationService _notifications;
     private readonly IWizardService _wizards;
-    private readonly IShellService _shell;
     private readonly AppSession _session;
 
     [ObservableProperty]
@@ -47,7 +46,6 @@ public sealed partial class SettingsViewModel : ObservableObject
         IDialogService dialogs,
         INotificationService notifications,
         IWizardService wizards,
-        IShellService shell,
         AppSession session)
     {
         _settings = settings;
@@ -58,7 +56,6 @@ public sealed partial class SettingsViewModel : ObservableObject
         _dialogs = dialogs;
         _notifications = notifications;
         _wizards = wizards;
-        _shell = shell;
         _session = session;
         _theme = settings.Current.Theme;
         _newAccountName = settings.Current.DefaultAdminAccount ?? string.Empty;
@@ -73,10 +70,6 @@ public sealed partial class SettingsViewModel : ObservableObject
     public string InstallFolder => _installer.InstallFolder;
 
     public string AppVersion { get; } = Core.ProductVersion.Of(typeof(SettingsViewModel).Assembly);
-
-    public Uri OtoolsPage { get; } = OtoolsLinks.Organization;
-
-    public IReadOnlyList<OtoolsApp> OtherApps { get; } = OtoolsLinks.OtherApps;
 
     public bool IsServiceInstalled => ServiceState != ServiceState.NotInstalled;
 
@@ -112,24 +105,6 @@ public sealed partial class SettingsViewModel : ObservableObject
         catch (Exception ex) when (ServiceErrors.IsExpected(ex))
         {
             _notifications.ShowError("Could not read accounts", ServiceErrors.Describe(ex));
-        }
-    }
-
-    [RelayCommand]
-    private void OpenWebPage(Uri? page)
-    {
-        if (page is null)
-        {
-            return;
-        }
-
-        try
-        {
-            _shell.OpenWebPage(page);
-        }
-        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException or ArgumentException)
-        {
-            _notifications.ShowError("Could not open the web page", ex.Message);
         }
     }
 

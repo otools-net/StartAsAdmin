@@ -273,15 +273,6 @@ See [docs/user-guide/07-troubleshooting.md](docs/user-guide/07-troubleshooting.m
 
 ## About
 
-StartAsAdmin is part of **Otools.net**: small tools built for privacy and for running on your own machines.
-It works entirely offline. There is no telemetry, no ads and no online account; everything it stores stays
-on your PC, and saved passwords are encrypted so that only the StartAsAdmin service can read them.
-
-Other Otools.net apps:
-
-- [SimpleFileExplorer](https://github.com/otools-net/SimpleFileExplorer): a self-hosted web file explorer
-  for your home media library.
-- [Librarion](https://github.com/otools-net/Librarion): a self-hosted e-book library server for very large
-  collections.
-
-More at [github.com/otools-net](https://github.com/otools-net).
+StartAsAdmin is part of **Otools.net**, a family of small tools that respect your privacy. It works
+completely offline. It does not collect data, show ads or need an online account. Everything it stores stays
+on your PC. Saved passwords are encrypted, and only the StartAsAdmin service can read them.

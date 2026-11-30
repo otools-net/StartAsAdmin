@@ -16,7 +16,6 @@ public sealed class DashboardAndSettingsViewModelTests
     private readonly IStartAsAdminService _service = Substitute.For<IStartAsAdminService>();
     private readonly IServiceUninstaller _uninstaller = Substitute.For<IServiceUninstaller>();
     private readonly IDialogService _dialogs = Substitute.For<IDialogService>();
-    private readonly IShellService _shell = Substitute.For<IShellService>();
 
     [Fact]
     public async Task Dashboard_Load_FillsKpisAndCharts()
@@ -134,7 +133,7 @@ public sealed class DashboardAndSettingsViewModelTests
         var settings = Substitute.For<ISettingsService>();
         settings.Current.Returns(new AppSettings());
         var vm = new SettingsViewModel(settings, themes, Substitute.For<IServiceInstaller>(), Substitute.For<IServiceUninstaller>(), _service,
-            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), _shell, AppTestData.ElevatedSession);
+            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), AppTestData.ElevatedSession);
 
         vm.Theme = AppThemePreference.Dark;
 
@@ -198,37 +197,6 @@ public sealed class DashboardAndSettingsViewModelTests
         Assert.False(vm.IsBusy);
     }
 
-    [Fact]
-    public void Settings_About_ListsOtoolsLinksAsHttps()
-    {
-        var (vm, _, _) = CreateSettings(ServiceState.Running);
-
-        Assert.Equal(Uri.UriSchemeHttps, vm.OtoolsPage.Scheme);
-        Assert.NotEmpty(vm.OtherApps);
-        Assert.All(vm.OtherApps, app => Assert.Equal(Uri.UriSchemeHttps, app.Page.Scheme));
-    }
-
-    [Fact]
-    public void Settings_OpenWebPage_OpensThroughShell()
-    {
-        var (vm, _, _) = CreateSettings(ServiceState.Running);
-
-        vm.OpenWebPageCommand.Execute(vm.OtoolsPage);
-
-        _shell.Received(1).OpenWebPage(OtoolsLinks.Organization);
-    }
-
-    [Fact]
-    public void Settings_OpenWebPage_Failure_ShowsError()
-    {
-        var (vm, _, notifications) = CreateSettings(ServiceState.Running);
-        _shell.When(s => s.OpenWebPage(Arg.Any<Uri>())).Do(_ => throw new System.ComponentModel.Win32Exception("no browser"));
-
-        vm.OpenWebPageCommand.Execute(vm.OtoolsPage);
-
-        notifications.Received(1).ShowError("Could not open the web page", "no browser");
-    }
-
     private (SettingsViewModel Vm, ISettingsService Settings, INotificationService Notifications) CreateSettings(ServiceState state)
     {
         var settings = Substitute.For<ISettingsService>();
@@ -238,7 +206,7 @@ public sealed class DashboardAndSettingsViewModelTests
         _service.GetCredentialAccountsAsync().Returns([]);
         var notifications = Substitute.For<INotificationService>();
         var vm = new SettingsViewModel(settings, Substitute.For<IAppThemeService>(), installer, _uninstaller, _service,
-            _dialogs, notifications, Substitute.For<IWizardService>(), _shell, AppTestData.ElevatedSession);
+            _dialogs, notifications, Substitute.For<IWizardService>(), AppTestData.ElevatedSession);
         return (vm, settings, notifications);
     }
 }
