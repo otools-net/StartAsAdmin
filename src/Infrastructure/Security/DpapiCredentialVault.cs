@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Security.Principal;
 using System.Text;
 using System.Text.Json;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
@@ -69,6 +70,28 @@ public sealed class DpapiCredentialVault(string filePath) : ICredentialVault
         }
     }
 
+    public string DescribeStorage()
+    {
+        string identity;
+        using (var current = WindowsIdentity.GetCurrent())
+        {
+            identity = $"{current.Name}, impersonating: {current.ImpersonationLevel != TokenImpersonationLevel.None}";
+        }
+
+        var directory = Path.GetDirectoryName(filePath) ?? filePath;
+        string readable;
+        try
+        {
+            readable = $"{File.ReadAllBytes(filePath).Length} bytes readable";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            readable = $"{ex.GetType().Name}: {ex.Message}";
+        }
+
+        return $"Vault '{filePath}' (folder exists: {Directory.Exists(directory)}, file exists: {File.Exists(filePath)}, {readable}); thread identity {identity}.";
+    }
+
     private static string KeyOf(string accountName) => AccountName.Parse(accountName).ToKey();
 
     private static string Protect(string password) =>
@@ -77,15 +100,28 @@ public sealed class DpapiCredentialVault(string filePath) : ICredentialVault
     private static string Unprotect(string protectedPassword) =>
         Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(protectedPassword), _entropy, DataProtectionScope.CurrentUser));
 
+    /// <summary>
+    /// Reads the file and re-keys every entry from its stored account name. The keys written in the file
+    /// are not trusted: a file written by another build (or edited by hand) could use different keys, and
+    /// then <see cref="GetAccountNames"/> would list an account that <see cref="TryGetPassword"/> cannot find.
+    /// </summary>
     private Dictionary<string, StoredCredential> Load()
     {
+        var credentials = new Dictionary<string, StoredCredential>(StringComparer.Ordinal);
         if (!File.Exists(filePath))
         {
-            return new Dictionary<string, StoredCredential>(StringComparer.Ordinal);
+            return credentials;
         }
 
-        return JsonSerializer.Deserialize<Dictionary<string, StoredCredential>>(File.ReadAllText(filePath), PipeJson.IndentedOptions)
-            ?? new Dictionary<string, StoredCredential>(StringComparer.Ordinal);
+        var stored = JsonSerializer.Deserialize<Dictionary<string, StoredCredential>>(File.ReadAllText(filePath), PipeJson.IndentedOptions);
+        var valid = (stored?.Values ?? Enumerable.Empty<StoredCredential>())
+            .Where(c => !string.IsNullOrWhiteSpace(c.AccountName) && !string.IsNullOrEmpty(c.ProtectedPassword));
+        foreach (var credential in valid)
+        {
+            credentials[KeyOf(credential.AccountName)] = credential;
+        }
+
+        return credentials;
     }
 
     private void Store(Dictionary<string, StoredCredential> credentials) =>

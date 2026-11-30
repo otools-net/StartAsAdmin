@@ -84,8 +84,18 @@ public sealed partial class InteractiveProcessLauncher(
         var accountName = task.AccountName
             ?? throw new InvalidOperationException($"Task '{task.Name}' has no account configured.");
         var password = credentialVault.TryGetPassword(accountName)
-            ?? throw new InvalidOperationException($"No password is stored for '{accountName}'. Add it in Settings → Accounts.");
+            ?? throw new InvalidOperationException(DescribeMissingPassword(accountName));
         return TokenOperations.LogonAccount(AccountName.Parse(accountName), password);
+    }
+
+    /// <summary>Error text for a missing password; names the lookup key and the stored accounts (never passwords).</summary>
+    private string DescribeMissingPassword(string accountName)
+    {
+        var stored = credentialVault.GetAccountNames();
+        var storedText = stored.Count == 0
+            ? "No accounts are stored. " + credentialVault.DescribeStorage()
+            : "Stored accounts: " + string.Join(", ", stored.Select(a => $"'{a}' ({AccountName.Parse(a).ToKey()})")) + ".";
+        return $"No password is stored for '{accountName}' (looked up as {AccountName.Parse(accountName).ToKey()}). {storedText} Add it in Settings → Accounts.";
     }
 
     private static SafeTokenHandle ApplyElevation(ManagedTask task, SafeTokenHandle baseToken)

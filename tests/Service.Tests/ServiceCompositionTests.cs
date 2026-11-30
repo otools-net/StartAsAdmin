@@ -59,6 +59,28 @@ public sealed class ServiceCompositionTests : IDisposable
     }
 
     [Fact]
+    public async Task Launcher_SeesCredentialsStoredThroughTheContainerVault()
+    {
+        using var provider = BuildProvider();
+        var accountName = $@"{Environment.MachineName}\NoSuchUser{Guid.NewGuid():N}"[..40];
+        provider.GetRequiredService<ICredentialVault>().Save(accountName, "not-the-password");
+        var task = new Core.Models.ManagedTask
+        {
+            Name = "Probe",
+            ExecutablePath = @"C:\Windows\System32\notepad.exe",
+            RunAs = Core.Models.RunAsAccount.SpecificAccount,
+            AccountName = accountName,
+        };
+
+        var record = await provider.GetRequiredService<ITaskLauncher>().LaunchAsync(
+            task, new Core.Models.LaunchContext(1, DateTimeOffset.UtcNow, Core.Models.LaunchTrigger.TestRun), CancellationToken.None);
+
+        // The logon itself fails (unknown user), but the password must have been found.
+        Assert.False(record.Succeeded);
+        Assert.DoesNotContain("No password is stored", record.ErrorMessage, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void HelperVerb_InvalidSid_ReturnsFailureExitCode() =>
         Assert.Equal(1, DesktopAccessHelper.Run("not-a-sid"));
 

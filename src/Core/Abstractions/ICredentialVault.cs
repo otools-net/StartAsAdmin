@@ -13,4 +13,7 @@ public interface ICredentialVault
     bool Remove(string accountName);
 
     IReadOnlyList<string> GetAccountNames();
+
+    /// <summary>Diagnostic text about the storage as seen by the calling thread (location, readability). Never secrets.</summary>
+    string DescribeStorage();
 }

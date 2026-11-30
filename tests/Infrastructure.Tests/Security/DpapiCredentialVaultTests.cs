@@ -67,4 +67,56 @@ public sealed class DpapiCredentialVaultTests : IDisposable
         Assert.Equal("new", _vault.TryGetPassword(@".\Admin"));
         Assert.Single(_vault.GetAccountNames());
     }
+
+    [Fact]
+    public void TryGetPassword_FindsEntryStoredUnderStaleKey()
+    {
+        var accountName = $@"{Environment.MachineName}\Master";
+        _vault.Save(accountName, "pw");
+        RewriteKeys(_ => $@"{Environment.MachineName.ToLowerInvariant()}\legacy-key");
+
+        Assert.Equal([accountName], _vault.GetAccountNames());
+        Assert.Equal("pw", _vault.TryGetPassword(accountName));
+        Assert.True(_vault.Contains(@".\master"));
+    }
+
+    [Fact]
+    public void Save_ReplacesEntryStoredUnderStaleKey()
+    {
+        _vault.Save(@".\Admin", "old");
+        RewriteKeys(_ => "stale");
+
+        _vault.Save("Admin", "new");
+
+        Assert.Single(_vault.GetAccountNames());
+        Assert.Equal("new", _vault.TryGetPassword(@".\Admin"));
+    }
+
+    [Fact]
+    public void DescribeStorage_ReportsFileStateAndIdentity_WithoutSecrets()
+    {
+        Assert.Contains("file exists: False", _vault.DescribeStorage(), StringComparison.Ordinal);
+
+        _vault.Save(@".\Admin", "VeryVisiblePassword");
+        var description = _vault.DescribeStorage();
+
+        Assert.Contains("file exists: True", description, StringComparison.Ordinal);
+        Assert.Contains("bytes readable", description, StringComparison.Ordinal);
+        Assert.Contains(Environment.UserName, description, StringComparison.OrdinalIgnoreCase);
+        Assert.DoesNotContain("VeryVisiblePassword", description, StringComparison.Ordinal);
+    }
+
+    private void RewriteKeys(Func<string, string> newKey)
+    {
+        var path = _folder.File(@"secure\credentials.json");
+        var original = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+        var rewritten = new System.Text.Json.Nodes.JsonObject();
+        foreach (var (key, value) in original.ToList())
+        {
+            original.Remove(key);
+            rewritten[newKey(key)] = value;
+        }
+
+        File.WriteAllText(path, rewritten.ToJsonString());
+    }
 }
