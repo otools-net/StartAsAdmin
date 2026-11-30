@@ -4,6 +4,13 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
 `agents/local-environment.md` instead.
 
 ## Hardening (.NET runtime / event log)
+- **`[SuppressMessage]` does not silence obsoletion warnings** (SYSLIB0057 on `X509Certificate.CreateFromSignedFile`).
+  To read an Authenticode signer without obsolete APIs: `WinVerifyTrust` with `WTD_STATEACTION_VERIFY` →
+  `WTHelperProvDataFromStateData` → `WTHelperGetProvSignerFromChain` → `pasCertChain[0].pCert` →
+  `new X509Certificate2(IntPtr)`, then `WTD_STATEACTION_CLOSE`. Offsets: `pasCertChain` at 16 in
+  CRYPT_PROVIDER_SGNR, `pCert` at `IntPtr.Size` in CRYPT_PROVIDER_CERT.
+- **Most System32 binaries (notepad, cmd) are catalog-signed**, not embedded-signed: `WinVerifyTrust` on the file
+  alone fails for them. `C:\Program Files\dotnet\dotnet.exe` has an embedded signature and is a handy test file.
 - **`AppHostDotNetSearch` only changes the *published* apphost** (`_UpdateAppHostForPublish`); a Debug build's exe
   still honours `DOTNET_ROOT`. Verify on the publish output: `COREHOST_TRACE=1 COREHOST_TRACEFILE=x.txt` with a
   fake `DOTNET_ROOT`, then look for "search location options: 8" and "Using global install location".

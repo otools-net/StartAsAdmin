@@ -20,11 +20,13 @@ internal static class FilePinning
         return paths.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
+    /// <summary>Hash of every file, plus the signer when the file carries a valid Authenticode signature.</summary>
     public static IReadOnlyList<FilePin> Pin(ManagedTask task) =>
         PinnedPaths(task).Select(path =>
         {
-            using var stream = File.OpenRead(path);
-            return new FilePin(path, Hash(stream));
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            var signer = AuthenticodeSigner.TryGet(stream);
+            return new FilePin(path, Hash(stream), signer?.Subject, signer?.OriginalFileName);
         }).ToList();
 
     /// <summary>
@@ -73,7 +75,7 @@ internal static class FilePinning
             }
 
             held.Add(stream);
-            if (!string.Equals(Hash(stream), pin.Sha256, StringComparison.OrdinalIgnoreCase))
+            if (!Matches(pin, stream))
             {
                 return $"'{pin.Path}' changed since an administrator allowed it. If you updated the program yourself, "
                     + "open the task in the wizard and save it again.";
@@ -89,6 +91,20 @@ internal static class FilePinning
         var unpinned = PinnedPaths(task).FirstOrDefault(path =>
             !pins.Any(pin => string.Equals(pin.Path, path, StringComparison.OrdinalIgnoreCase)));
         return unpinned is null ? null : $"'{unpinned}' was not there when an administrator allowed this task.";
+    }
+
+    /// <summary>Same bytes; or, for a signed pin, a valid signature of the same publisher and file (an update).</summary>
+    private static bool Matches(FilePin pin, FileStream stream)
+    {
+        var hash = Hash(stream);
+        var sameBytes = pin.Accepts(hash, signer: null, originalFileName: null);
+        if (sameBytes || pin.Signer is null)
+        {
+            return sameBytes;
+        }
+
+        var signer = AuthenticodeSigner.TryGet(stream); // only for a changed, signed-pinned file
+        return pin.Accepts(hash, signer?.Subject, signer?.OriginalFileName);
     }
 
     private static string Hash(Stream stream)

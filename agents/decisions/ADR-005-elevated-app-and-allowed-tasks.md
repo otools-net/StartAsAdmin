@@ -13,8 +13,17 @@ Allowing such a task used to switch the trust check off for good: the user could
   hashes it through that handle and keeps it open until the process is created. While the handle is open the
   file cannot be written, replaced or renamed (tested); NTFS normally also blocks renaming its folder (not tested). A changed, missing or new (unpinned) script
   blocks the launch; an allowed task saved before pinning existed is blocked until it is saved again.
-- Not done: Authenticode signer pinning (would survive program updates). After an update the admin saves the
-  task again. Task Scheduler mode only gets the check at "run now"; Task Scheduler starts the process itself.
+- Signed files also pin the Authenticode signer: `WinVerifyTrust` (generic verify v2, no revocation check,
+  cache-only URL retrieval, so no network) on the held handle; the leaf certificate subject comes from the
+  verification state (`WTHelperGetProvSignerFromChain`), not from re-reading the file. A changed file is accepted
+  when validly signed by the same subject **and** with the same signed original file name (version resource).
+  Without the file name any program of the publisher — for Microsoft, `cmd.exe` — could be swapped in.
+  Residual risk: an older, validly signed version of the same program (downgrade) also matches.
+- Unsigned and catalog-signed files (most of System32) keep the hash-only pin; after an update of such a
+  program the admin saves the task again.
+- Task Scheduler mode only gets the check at "run now"; Task Scheduler starts the process itself.
+- `X509Certificate.CreateFromSignedFile` would be simpler but is obsolete (SYSLIB0057), and `SuppressMessage`
+  does not silence obsoletion warnings; reading the certificate from the WinVerifyTrust state avoids both.
 
 ## 2. The elevated app
 "Run as administrator" builds the elevated process's environment from the user's profile

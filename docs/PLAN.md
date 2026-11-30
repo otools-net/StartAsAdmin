@@ -9,7 +9,7 @@ wizard installs the service · agent env file `agents/local-environment.md`.
 Architecture: see [agents/architecture/overview.md](../agents/architecture/overview.md).
 
 Testing rule: every functionality ships with tests (see AGENTS.md rule 8).
-Current status (2026-11-30): **446 tests passing**, Release build **0 warnings**, UI smoke test passing.
+Current status (2026-11-30): **461 tests passing**, Release build **0 warnings**, UI smoke test passing.
 
 ## Phase 1 — Scaffold
 - [x] Directory.Build.props, Directory.Packages.props (CPM), global.json, .editorconfig, .gitignore
@@ -89,7 +89,10 @@ Threat: a program running as the standard user wants admin rights by adding or c
 - [x] 3. `AllowUntrustedLocation`: the service pins SHA-256 of the program + code files in the arguments at save
       (`ManagedTask.Pins`, app values ignored); each launch verifies them while holding the files open without
       write/delete sharing (`FilePinning`). Unpinned allowed tasks are blocked until saved again (ADR-005)
-- [ ] 3b. Optional: pin the Authenticode signer instead of the hash, so program updates do not need a re-save
+- [x] 3b. Signed files also pin their Authenticode signer + signed original file name (`AuthenticodeSigner`:
+      WinVerifyTrust on the held handle, offline, signer read from the verification state). A changed file still
+      matches if validly signed by the same publisher under the same file name, so updates need no re-save.
+      Unsigned and catalog-signed files keep the hash-only pin
 - [x] 4. Elevated app: `StartupHookSupport=false` + `AppHostDotNetSearch=Global` (App and Service; verified with a
       host trace and a fake `DOTNET_ROOT`); CLR-profiler variables detected → error banner (`RiskyEnvironment`);
       "Restart as administrator" elevates the Program Files copy unless the running copy is newer (`ElevationTarget`)

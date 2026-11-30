@@ -71,9 +71,12 @@ the risk — start it anyway"** in the Review step.
 
 When you allow a task this way, StartAsAdmin remembers a fingerprint (SHA-256 hash) of the program and of any
 script it runs. Before every start it checks the fingerprint and keeps the files locked while the program
-starts, so nobody can swap them in the meantime. If the program was **updated**, the check fails with
-*changed since an administrator allowed it*: open the task in the wizard and save it again to accept the new
-version.
+starts, so nobody can swap them in the meantime.
+
+If the program is **digitally signed**, StartAsAdmin also remembers the publisher. An update that is validly
+signed by the same publisher, for the same program, is accepted without any action from you. For unsigned
+programs an update fails the check with *changed since an administrator allowed it*: open the task in the
+wizard and save it again to accept the new version.
 
 The Review step also shows **notes** that do not block the task: the program is a script host (cmd,
 PowerShell, rundll32…) that runs whatever its command says; a data file in the arguments (a log or settings
