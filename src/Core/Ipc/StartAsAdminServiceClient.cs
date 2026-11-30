@@ -35,8 +35,8 @@ public sealed class StartAsAdminServiceClient(IPipeTransport transport) : IStart
     public async Task<IReadOnlyList<BootRecord>> GetBootHistoryAsync(int maxCount, CancellationToken cancellationToken = default) =>
         await QueryAsync<List<BootRecord>>(PipeRequest.Create(PipeCommand.GetBootHistory, new CountPayload(maxCount)), cancellationToken).ConfigureAwait(false);
 
-    public Task<ExecutableTrustReport> CheckExecutableAsync(string executablePath, CancellationToken cancellationToken = default) =>
-        QueryAsync<ExecutableTrustReport>(PipeRequest.Create(PipeCommand.CheckExecutable, new ExecutablePayload(executablePath)), cancellationToken);
+    public Task<ExecutableTrustReport> CheckTaskAsync(ManagedTask task, CancellationToken cancellationToken = default) =>
+        QueryAsync<ExecutableTrustReport>(PipeRequest.Create(PipeCommand.CheckTask, task), cancellationToken);
 
     private async Task<T> QueryAsync<T>(PipeRequest request, CancellationToken cancellationToken)
     {

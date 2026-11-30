@@ -125,6 +125,7 @@ public partial class App
             arguments.InteractiveUserSid ?? CurrentProcessSecurity.CurrentUserSid(),
             identity.Name,
             CurrentProcessSecurity.IsElevatedAdministrator(),
-            arguments.StartAction);
+            arguments.StartAction,
+            RiskyEnvironment.Find(Environment.GetEnvironmentVariables()));
     }
 }

@@ -82,6 +82,33 @@ public sealed class DataFolderGuardTests : IDisposable
     }
 
     [Fact]
+    public void Secure_TaskListNotMatchingItsSeal_QuarantinesAndClearsTheSeal()
+    {
+        _guard.Secure(_now);
+        var seal = new TaskListSeal(_data.TaskSealFile);
+        seal.CompleteWrite("[]"u8.ToArray());
+        File.WriteAllText(_data.TasksFile, """[{"name":"forged"}]""");
+
+        var report = _guard.Secure(_now);
+
+        Assert.NotNull(report.QuarantinedTasksFile);
+        Assert.Contains(report.Findings, f => f.Contains("seal", StringComparison.Ordinal));
+        Assert.False(seal.IsPresent);
+    }
+
+    [Fact]
+    public void Secure_TaskListMatchingItsSeal_IsKept()
+    {
+        _guard.Secure(_now);
+        File.WriteAllText(_data.TasksFile, "[]");
+        new TaskListSeal(_data.TaskSealFile).CompleteWrite(File.ReadAllBytes(_data.TasksFile));
+
+        var report = _guard.Secure(_now);
+
+        Assert.True(report.IsClean, string.Join(Environment.NewLine, report.Findings));
+    }
+
+    [Fact]
     public void Secure_TwoQuarantinesInTheSameSecond_KeepsBoth()
     {
         _guard.Secure(_now);

@@ -83,6 +83,15 @@
             </Grid>
           </Border>
 
+          <!--  Code-injection variables in the environment of the elevated app (ADR-005)  -->
+          <ui:InfoBar
+              Title="Suspicious environment variables"
+              Margin="0,0,0,8"
+              IsClosable="False"
+              IsOpen="{Binding EnvironmentWarning, Converter={StaticResource NotEmptyToBool}}"
+              Message="{Binding EnvironmentWarning}"
+              Severity="Error" />
+
           <!--  Setup not finished  -->
           <Border
               Margin="0,0,0,8"

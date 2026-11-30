@@ -13,5 +13,5 @@ public enum PipeCommand
     TestRun,
     GetLaunchHistory,
     GetBootHistory,
-    CheckExecutable,
+    CheckTask,
 }

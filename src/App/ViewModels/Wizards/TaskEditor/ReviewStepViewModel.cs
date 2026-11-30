@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Otools.Net.StartAsAdmin.Core.Dashboard;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Core.Security;
 using Otools.Net.StartAsAdmin.Core.Validation;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels.Wizards.TaskEditor;
@@ -24,18 +25,22 @@ public sealed partial class ReviewStepViewModel(TaskDraft draft, IStartAsAdminSe
 
     public ObservableCollection<string> SummaryLines { get; } = [];
 
+    /// <summary>Why a standard user could change what runs; the service refuses the task unless allowed.</summary>
     public ObservableCollection<string> TrustIssues { get; } = [];
+
+    /// <summary>Non-blocking notes: script hosts, per-user import sources, user-writable data files.</summary>
+    public ObservableCollection<string> Warnings { get; } = [];
+
+    public bool HasWarnings => Warnings.Count > 0;
 
     public override async Task OnEnteredAsync()
     {
-        BuildSummary(Draft.ToTask());
-        var report = await service.CheckExecutableAsync(Draft.ToTask().ExecutablePath);
-        TrustIssues.Clear();
-        foreach (var issue in report.Issues)
-        {
-            TrustIssues.Add(issue);
-        }
-
+        var task = Draft.ToTask();
+        BuildSummary(task);
+        var report = await service.CheckTaskAsync(task);
+        Replace(TrustIssues, report.Issues);
+        Replace(Warnings, CollectWarnings(task, report));
+        OnPropertyChanged(nameof(HasWarnings));
         IsUntrusted = !report.IsTrusted;
     }
 
@@ -49,7 +54,29 @@ public sealed partial class ReviewStepViewModel(TaskDraft draft, IStartAsAdminSe
 
         var isSafeOrAccepted = !IsUntrusted || Draft.AllowUntrustedLocation;
         return Task.FromResult(isSafeOrAccepted
-            || Fail("A standard user could replace this program and gain admin rights. Install it under Program Files, or tick 'Start it anyway'."));
+            || Fail("A standard user could change what this task runs and gain admin rights. Move the program or script under Program Files, or tick 'Start it anyway'."));
+    }
+
+    private static IEnumerable<string> CollectWarnings(ManagedTask task, ExecutableTrustReport report)
+    {
+        if (task.ImportedFrom is { } entry && StartupEntryRisk.Describe(entry) is { } importWarning)
+        {
+            yield return importWarning;
+        }
+
+        foreach (var warning in report.Warnings ?? [])
+        {
+            yield return warning;
+        }
+    }
+
+    private static void Replace(ObservableCollection<string> target, IEnumerable<string> items)
+    {
+        target.Clear();
+        foreach (var item in items)
+        {
+            target.Add(item);
+        }
     }
 
     private void BuildSummary(ManagedTask task)

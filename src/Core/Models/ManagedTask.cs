@@ -40,6 +40,19 @@ public sealed record ManagedTask
     public bool AllowUntrustedLocation { get; init; }
 
     /// <summary>
+    /// Set by the service when <see cref="AllowUntrustedLocation"/> is on: hashes of the files the task runs at
+    /// the moment the administrator saved it. A launch is refused if any of them changed. Values sent by the
+    /// app are ignored.
+    /// </summary>
+    public IReadOnlyList<FilePin>? Pins { get; init; }
+
+    /// <summary>Account that last saved the task (set by the service from the pipe caller).</summary>
+    public string? LastChangedBy { get; init; }
+
+    /// <summary>When the task was last saved (set by the service).</summary>
+    public DateTimeOffset? LastChangedAt { get; init; }
+
+    /// <summary>
     /// The Windows startup entry this task replaced and that StartAsAdmin turned off, or null.
     /// Uninstalling the service offers to turn it back on, so the program still starts afterwards.
     /// </summary>

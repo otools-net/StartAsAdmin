@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 using NSubstitute;
+using NSubstitute.ExceptionExtensions;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Infrastructure.Orchestration;
@@ -29,12 +30,22 @@ public sealed class LogonOrchestratorTests : IDisposable
             });
 
         var trust = Substitute.For<IExecutableTrustChecker>();
-        trust.Check(Arg.Any<string>()).Returns(new ExecutableTrustReport(true, []));
+        trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(true, []));
         var coordinator = new TaskLaunchCoordinator(launcher, Substitute.For<IScheduledTaskRegistrar>(), trust, _time);
         _orchestrator = new LogonOrchestrator(_repository, coordinator, _history, _time, NullLogger<LogonOrchestrator>.Instance);
     }
 
     public void Dispose() => _orchestrator.Dispose();
+
+    [Fact]
+    public async Task Logon_TaskListRefused_StartsNothingAndDoesNotThrow()
+    {
+        _repository.GetAll().Throws(new InvalidDataException("tampered"));
+
+        await _orchestrator.OnSessionLogonAsync(1, CancellationToken.None);
+
+        Assert.Empty(_launches);
+    }
 
     [Fact]
     public async Task Logon_StartsEachTaskAfterItsDelay()

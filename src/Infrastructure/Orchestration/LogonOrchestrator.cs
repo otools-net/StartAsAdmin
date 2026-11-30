@@ -54,7 +54,18 @@ public sealed partial class LogonOrchestrator(
 
     private async Task RunPlanAsync(LaunchContext context, CancellationToken cancellationToken)
     {
-        var plan = LaunchPlanner.PlanLogon(repository.GetAll());
+        IReadOnlyList<ManagedTask> plan;
+        try
+        {
+            plan = LaunchPlanner.PlanLogon(repository.GetAll());
+        }
+        catch (Exception ex) when (ex is InvalidDataException or IOException or System.Text.Json.JsonException)
+        {
+            // A tampered (or unreadable) task list starts nothing; the next service start quarantines it.
+            LogTaskListUnusable(ex, context.SessionId);
+            return;
+        }
+
         LogPlan(context.SessionId, plan.Count);
         var launches = new List<Task>(plan.Count);
         try
@@ -91,6 +102,9 @@ public sealed partial class LogonOrchestrator(
             LogLaunchFailed(task.Name, record.ErrorMessage);
         }
     }
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "Session {SessionId} signed in, but the task list cannot be used; nothing is started.")]
+    private partial void LogTaskListUnusable(Exception exception, int sessionId);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Session {SessionId} signed in: {TaskCount} task(s) to start.")]
     private partial void LogPlan(int sessionId, int taskCount);

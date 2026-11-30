@@ -10,6 +10,7 @@ public static class PipeCommandPolicy
         PipeCommand.SetCredential,
         PipeCommand.RemoveCredential,
         PipeCommand.TestRun,
+        PipeCommand.CheckTask,
     ];
 
     /// <summary>

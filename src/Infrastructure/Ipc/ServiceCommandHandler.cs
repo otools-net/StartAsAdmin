@@ -4,6 +4,7 @@ using Microsoft.Extensions.Logging;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Core.ManagedTasks;
 using Otools.Net.StartAsAdmin.Core.Parsing;
 using Otools.Net.StartAsAdmin.Core.Validation;
 using Otools.Net.StartAsAdmin.Infrastructure.Orchestration;
@@ -48,24 +49,24 @@ public sealed partial class ServiceCommandHandler(
     private Task<PipeResponse> DispatchAsync(PipeRequest request, PipeClientIdentity client, CancellationToken cancellationToken) =>
         request.Command == PipeCommand.TestRun
             ? TestRunAsync(request.GetPayload<TaskIdPayload>().TaskId, client, cancellationToken)
-            : Task.FromResult(Dispatch(request));
+            : Task.FromResult(Dispatch(request, client));
 
-    private PipeResponse Dispatch(PipeRequest request) => request.Command switch
+    private PipeResponse Dispatch(PipeRequest request, PipeClientIdentity client) => request.Command switch
     {
         PipeCommand.GetStatus => PipeResponse.Ok(statusProvider()),
         PipeCommand.GetTasks => PipeResponse.Ok(Tasks.GetAll()),
-        PipeCommand.SaveTask => SaveTask(request.GetPayload<ManagedTask>()),
-        PipeCommand.DeleteTask => DeleteTask(request.GetPayload<TaskIdPayload>().TaskId),
+        PipeCommand.SaveTask => SaveTask(request.GetPayload<ManagedTask>(), client),
+        PipeCommand.DeleteTask => DeleteTask(request.GetPayload<TaskIdPayload>().TaskId, client),
         PipeCommand.GetCredentialAccounts => PipeResponse.Ok(Vault.GetAccountNames()),
         PipeCommand.SetCredential => SetCredential(request.GetPayload<CredentialPayload>()),
         PipeCommand.RemoveCredential => PipeResponse.Ok(Vault.Remove(request.GetPayload<AccountPayload>().AccountName)),
         PipeCommand.GetLaunchHistory => PipeResponse.Ok(dependencies.History.GetRecent(request.GetPayload<CountPayload>().MaxCount)),
         PipeCommand.GetBootHistory => PipeResponse.Ok(dependencies.BootReader.GetRecentBoots(request.GetPayload<CountPayload>().MaxCount)),
-        PipeCommand.CheckExecutable => PipeResponse.Ok(dependencies.TrustChecker.Check(request.GetPayload<ExecutablePayload>().ExecutablePath)),
+        PipeCommand.CheckTask => PipeResponse.Ok(dependencies.TrustChecker.Check(request.GetPayload<ManagedTask>())),
         _ => PipeResponse.Fail($"Unknown command {request.Command}."),
     };
 
-    private PipeResponse SaveTask(ManagedTask task)
+    private PipeResponse SaveTask(ManagedTask task, PipeClientIdentity client)
     {
         var errors = ManagedTaskValidator.Validate(task);
         if (errors.Count > 0)
@@ -74,9 +75,18 @@ public sealed partial class ServiceCommandHandler(
         }
 
         var password = GetPasswordIfNeeded(task);
-        SyncScheduledTask(task, Tasks.Find(task.Id), password);
-        Tasks.Save(task);
-        return PipeResponse.Ok(task);
+        var previous = Tasks.Find(task.Id);
+        var stamped = task with
+        {
+            // Pins come from the service only: what the files contain right now, as SYSTEM sees them.
+            Pins = task.AllowUntrustedLocation ? dependencies.TrustChecker.Pin(task) : null,
+            LastChangedBy = client.UserName,
+            LastChangedAt = timeProvider.GetUtcNow(),
+        };
+        SyncScheduledTask(stamped, previous, password);
+        Tasks.Save(stamped);
+        LogTaskSaved(stamped.Name, client.UserName, TaskChanges.Describe(previous, stamped));
+        return PipeResponse.Ok(stamped);
     }
 
     private string? GetPasswordIfNeeded(ManagedTask task)
@@ -102,10 +112,17 @@ public sealed partial class ServiceCommandHandler(
         }
     }
 
-    private PipeResponse DeleteTask(Guid taskId)
+    private PipeResponse DeleteTask(Guid taskId, PipeClientIdentity client)
     {
+        var previous = Tasks.Find(taskId);
         dependencies.Registrar.Unregister(taskId);
-        return Tasks.Delete(taskId) ? PipeResponse.Ok() : PipeResponse.Fail("The task does not exist any more.");
+        if (!Tasks.Delete(taskId))
+        {
+            return PipeResponse.Fail("The task does not exist any more.");
+        }
+
+        LogTaskDeleted(previous?.Name ?? taskId.ToString(), client.UserName, previous?.CommandLine ?? string.Empty);
+        return PipeResponse.Ok();
     }
 
     private PipeResponse SetCredential(CredentialPayload credential)
@@ -157,4 +174,12 @@ public sealed partial class ServiceCommandHandler(
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Command {Command} failed.")]
     private partial void LogCommandFailed(Exception exception, PipeCommand command);
+
+    // Audit trail in the Application event log (source OtoolsStartAsAdmin): who changed which task, and how.
+    // Warning level because the event log provider drops Information entries by default.
+    [LoggerMessage(EventId = 2001, Level = LogLevel.Warning, Message = "Task '{TaskName}' saved by {UserName}. {Changes}")]
+    private partial void LogTaskSaved(string taskName, string userName, string changes);
+
+    [LoggerMessage(EventId = 2002, Level = LogLevel.Warning, Message = "Task '{TaskName}' deleted by {UserName}. It ran: {CommandLine}")]
+    private partial void LogTaskDeleted(string taskName, string userName, string commandLine);
 }

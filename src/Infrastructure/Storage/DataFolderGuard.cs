@@ -23,9 +23,28 @@ public sealed class DataFolderGuard(DataDirectory data, DataFolderTrust trust)
         compromised |= SecureChildren(new DirectoryInfo(data.RootPath), findings);
         SecureRestrictedFolder(data.SecureFolder, allowAdministrators: false, findings);
         SecureChildren(new DirectoryInfo(data.SecureFolder), findings);
+        compromised |= SealBroken(findings);
 
         var quarantined = compromised ? Quarantine(now, findings) : null;
+        if (quarantined is not null)
+        {
+            new TaskListSeal(data.TaskSealFile).Clear();
+        }
+
         return new DataFolderReport(findings, quarantined);
+    }
+
+    /// <summary>The list does not match the hash only SYSTEM can write: it was changed outside the service.</summary>
+    private bool SealBroken(List<string> findings)
+    {
+        var seal = new TaskListSeal(data.TaskSealFile);
+        if (!File.Exists(data.TasksFile) || !seal.IsPresent || seal.Matches(File.ReadAllBytes(data.TasksFile)))
+        {
+            return false;
+        }
+
+        findings.Add($"{data.TasksFile}: does not match its seal; it was changed outside StartAsAdmin.");
+        return true;
     }
 
     /// <summary>

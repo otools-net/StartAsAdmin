@@ -5,4 +5,12 @@ namespace Otools.Net.StartAsAdmin.App.Services;
 /// <param name="ProcessAccountName">Account the app runs as (the Admin account when elevated over-the-shoulder).</param>
 /// <param name="IsElevated">True when the app has administrator rights (editing allowed).</param>
 /// <param name="StartAction">What to open after start-up.</param>
-public sealed record AppSession(string InteractiveUserSid, string ProcessAccountName, bool IsElevated, StartAction StartAction);
+/// <param name="RiskyEnvironmentVariables">
+/// Variables found at start-up that can load code into a .NET process (see <see cref="RiskyEnvironment"/>).
+/// </param>
+public sealed record AppSession(
+    string InteractiveUserSid,
+    string ProcessAccountName,
+    bool IsElevated,
+    StartAction StartAction,
+    IReadOnlyList<string>? RiskyEnvironmentVariables = null);

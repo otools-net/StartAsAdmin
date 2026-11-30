@@ -89,6 +89,12 @@
               <StackPanel>
                 <TextBlock FontWeight="SemiBold" Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="{Binding Name}" />
                 <TextBlock Style="{StaticResource Caption}" Text="{Binding Command}" TextTrimming="CharacterEllipsis" />
+                <TextBlock
+                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                    Style="{StaticResource Caption}"
+                    Text="{Binding Warning}"
+                    TextWrapping="Wrap"
+                    Visibility="{Binding Warning, Converter={StaticResource NotEmptyToVisibility}}" />
               </StackPanel>
             </CheckBox>
           </DataTemplate>
@@ -207,12 +213,28 @@
         </ItemsControl>
       </ui:Card>
 
-      <StackPanel Margin="0,0,0,12" Visibility="{Binding IsUntrusted, Converter={StaticResource BoolToVisibility}}">
+      <StackPanel Margin="0,0,0,12" Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVisibility}}">
         <ui:InfoBar
-            Title="Safety warning: this program can be replaced by a standard user"
+            Title="Check that you recognise this command"
             IsClosable="False"
             IsOpen="True"
-            Message="Anyone who can change this file could get administrator rights through StartAsAdmin. Best fix: install the program under C:\Program Files."
+            Message="It will run as an administrator without a prompt."
+            Severity="Informational" />
+        <ItemsControl Margin="0,8,0,0" ItemsSource="{Binding Warnings}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Style="{StaticResource Caption}" Text="{Binding StringFormat=• {0}}" TextWrapping="Wrap" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <StackPanel Margin="0,0,0,12" Visibility="{Binding IsUntrusted, Converter={StaticResource BoolToVisibility}}">
+        <ui:InfoBar
+            Title="Safety warning: a standard user can change what this task runs"
+            IsClosable="False"
+            IsOpen="True"
+            Message="Anyone who can change the program, a script it runs, or its working folder could get administrator rights through StartAsAdmin. Best fix: keep them under C:\Program Files."
             Severity="Warning" />
         <ItemsControl Margin="0,8,0,8" ItemsSource="{Binding TrustIssues}">
           <ItemsControl.ItemTemplate>

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Otools.Net.StartAsAdmin.Core.Dashboard;
 using Otools.Net.StartAsAdmin.Core.Models;
 
@@ -17,6 +18,11 @@ public sealed class ManagedTaskItemViewModel(ManagedTask task)
     public string ModeText => Task.LaunchMode == LaunchMode.Service ? "Service (visible on desktop)" : "Task Scheduler (no UI)";
 
     public string DelayText => Task.Delay == TimeSpan.Zero ? "At logon" : $"{DurationFormatter.Format(Task.Delay)} after logon";
+
+    /// <summary>"Changed by PC\Admin on …" so an unexpected change stands out; null for tasks saved before stamping.</summary>
+    public string? ChangedText => Task.LastChangedBy is { } user && Task.LastChangedAt is { } when
+        ? $"Changed by {user} · {when.ToLocalTime().ToString("g", CultureInfo.CurrentCulture)}"
+        : null;
 
     public bool IsEnabled => Task.IsEnabled;
 

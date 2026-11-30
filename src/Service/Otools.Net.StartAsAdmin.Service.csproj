@@ -4,6 +4,13 @@
     <Description>LocalSystem service that starts managed tasks at logon without UAC prompts.</Description>
     <UserSecretsId>Otools.Net.StartAsAdmin.Service</UserSecretsId>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!--
+      Hardening for a process that runs elevated or as SYSTEM (ADR-005): a standard user can set environment
+      variables that an elevated process inherits (HKCUnvironment). Ignore DOTNET_STARTUP_HOOKS, and let the
+      published apphost find the runtime only in its global, admin-only location (never via DOTNET_ROOT).
+    -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <AppHostDotNetSearch>Global</AppHostDotNetSearch>
     <ApplicationIcon>..\App\Assets\StartAsAdmin.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>

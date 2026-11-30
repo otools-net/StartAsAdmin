@@ -10,6 +10,7 @@ public sealed class PipeCommandPolicyTests
     [InlineData(PipeCommand.SetCredential)]
     [InlineData(PipeCommand.RemoveCredential)]
     [InlineData(PipeCommand.TestRun)]
+    [InlineData(PipeCommand.CheckTask)] // reads ACLs as SYSTEM: only the elevated editor needs it
     public void StateChangingCommands_RequireElevatedAdministrator(PipeCommand command) =>
         Assert.True(PipeCommandPolicy.RequiresElevatedAdministrator(command));
 
@@ -19,7 +20,6 @@ public sealed class PipeCommandPolicyTests
     [InlineData(PipeCommand.GetCredentialAccounts)]
     [InlineData(PipeCommand.GetLaunchHistory)]
     [InlineData(PipeCommand.GetBootHistory)]
-    [InlineData(PipeCommand.CheckExecutable)]
     public void ReadCommands_AreOpenToLocalUsers(PipeCommand command) =>
         Assert.False(PipeCommandPolicy.RequiresElevatedAdministrator(command));
 

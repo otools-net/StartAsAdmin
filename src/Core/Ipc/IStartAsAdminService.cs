@@ -25,5 +25,6 @@ public interface IStartAsAdminService
 
     Task<IReadOnlyList<BootRecord>> GetBootHistoryAsync(int maxCount, CancellationToken cancellationToken = default);
 
-    Task<ExecutableTrustReport> CheckExecutableAsync(string executablePath, CancellationToken cancellationToken = default);
+    /// <summary>Checks the program, its arguments and working folder (elevated administrators only).</summary>
+    Task<ExecutableTrustReport> CheckTaskAsync(ManagedTask task, CancellationToken cancellationToken = default);
 }

@@ -159,5 +159,14 @@ public sealed class ManagedTasksViewModelTests
         Assert.Equal(@".\Admin · elevated", item.AccountText);
         Assert.Equal("Task Scheduler (no UI)", item.ModeText);
         Assert.Equal("At logon", item.DelayText);
+        Assert.Null(item.ChangedText);
+    }
+
+    [Fact]
+    public void ItemViewModel_ShowsWhoChangedTheTask()
+    {
+        var item = new ManagedTaskItemViewModel(AppTestData.Task() with { LastChangedBy = @"PC\Admin", LastChangedAt = DateTimeOffset.UnixEpoch });
+
+        Assert.StartsWith(@"Changed by PC\Admin · ", item.ChangedText, StringComparison.Ordinal);
     }
 }

@@ -30,6 +30,9 @@ public sealed class DataDirectory(string rootPath, string? vendorFolder = null)
 
     public string CredentialsFile => Path.Combine(SecureFolder, "credentials.json");
 
+    /// <summary>SHA-256 of <see cref="TasksFile"/> (see <see cref="TaskListSeal"/>); SYSTEM-only like the credentials.</summary>
+    public string TaskSealFile => Path.Combine(SecureFolder, "tasks.seal");
+
     public string LogsFolder => Path.Combine(RootPath, "logs");
 
     /// <summary>Task lists the guard quarantined that an administrator has not reviewed yet.</summary>

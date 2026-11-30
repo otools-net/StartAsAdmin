@@ -42,7 +42,11 @@ not trusted by SID: objects they create get the Administrators group as owner wh
 
 ## Consequences
 - No key management, and admins can still restore a backup (an elevated copy is owned by Administrators).
-- A signed task list (HMAC + rollback counter, key in `secure\`) stays an optional extra layer if this
-  guard ever regresses; it is not needed for the threat model.
+- Extra layer, added later: `TaskListSeal` keeps the SHA-256 of `tasks.json` in the SYSTEM-only `secure\tasks.seal`.
+  No key or HMAC is needed: the seal is stored where a standard user cannot write, which is exactly what a key
+  would have needed. The seal is two-phase (old + pending hash) so a crash mid-save never rejects the service's
+  own list. A list without a seal (upgrade) is adopted on first read. A mismatch at start quarantines the list
+  (guard) and at run time refuses it (`InvalidDataException`; logon starts nothing). Cost: an administrator can no
+  longer hand-edit or restore `tasks.json`; tasks are changed through the app.
 - The guard only protects the list itself. Programs *in* the list are covered by `ExecutableTrustChecker`
   and the follow-up items in `docs/PLAN.md` (arguments, pinned hashes, elevated-app hijacking).

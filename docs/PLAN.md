@@ -9,7 +9,7 @@ wizard installs the service · agent env file `agents/local-environment.md`.
 Architecture: see [agents/architecture/overview.md](../agents/architecture/overview.md).
 
 Testing rule: every functionality ships with tests (see AGENTS.md rule 8).
-Current status (2026-11-30): **369 tests passing**, Release build **0 warnings**, UI smoke test passing.
+Current status (2026-11-30): **446 tests passing**, Release build **0 warnings**, UI smoke test passing.
 
 ## Phase 1 — Scaffold
 - [x] Directory.Build.props, Directory.Packages.props (CPM), global.json, .editorconfig, .gitignore
@@ -80,22 +80,41 @@ Current status (2026-11-30): **369 tests passing**, Release build **0 warnings**
 Threat: a program running as the standard user wants admin rights by adding or changing a managed task.
 - [x] 1. Data folder guard: owners fixed, links removed, `Otools` parent locked against rename, possibly forged
       task list quarantined; event log + Dashboard alert (`DataFolderGuard`, `SeTakeOwnershipPrivilege`)
-- [ ] 2. Trusted program with harmful arguments (`cmd /c`, `powershell -File`, `rundll32`, `mshta`…): check
-      argument paths and working directory for user-writable files; flag script hosts; mark imports from
-      user-writable startup sources
-- [ ] 3. `AllowUntrustedLocation`: pin SHA-256 or Authenticode signer at save; verify while holding the file
-      open (no write/delete sharing) at launch
-- [ ] 4. Elevated app hijacking: `StartupHookSupport=false`; no `DOTNET_ROOT` redirection (self-contained
-      installed copy or restricted apphost search); elevate only the Program Files copy
-- [ ] 5. Compile the `StartAsAdmin:DataDirectory` override out of Release
-- [ ] 6. Optional: HMAC over the whole task list + rollback counter (key in `secure\`)
-- [ ] 7. Audit log of SaveTask/DeleteTask with caller identity and diff
+- [x] 2. Trusted program with harmful arguments (`cmd /c`, `powershell -File`, `rundll32`, `mshta`…): the trust check
+      covers the whole task (`IExecutableTrustChecker.Check(ManagedTask)`, pipe `CheckTask`, elevated only) at
+      review and before every launch. Blocks: user-writable code files in arguments (any file for script hosts),
+      not-yet-existing paths in user-writable folders, an explicit user-writable working folder, UNC paths,
+      URLs for script hosts. Warns (non-blocking): script hosts, user-writable data files, per-user import
+      sources (`StartupEntryRisk`, shown in Review and next to each first-run import candidate)
+- [x] 3. `AllowUntrustedLocation`: the service pins SHA-256 of the program + code files in the arguments at save
+      (`ManagedTask.Pins`, app values ignored); each launch verifies them while holding the files open without
+      write/delete sharing (`FilePinning`). Unpinned allowed tasks are blocked until saved again (ADR-005)
+- [ ] 3b. Optional: pin the Authenticode signer instead of the hash, so program updates do not need a re-save
+- [x] 4. Elevated app: `StartupHookSupport=false` + `AppHostDotNetSearch=Global` (App and Service; verified with a
+      host trace and a fake `DOTNET_ROOT`); CLR-profiler variables detected → error banner (`RiskyEnvironment`);
+      "Restart as administrator" elevates the Program Files copy unless the running copy is newer (`ElevationTarget`)
+- [x] 5. `StartAsAdmin:DataDirectory` override ignored when running as a Windows service (kept for console/tests)
+- [x] 6. Task list seal: SHA-256 in SYSTEM-only `secure\tasks.seal` (no HMAC key needed there), two-phase write,
+      adopted when missing; mismatch → quarantine at start, refused at run time (`TaskListSeal`)
+- [x] 7. Audit: SaveTask/DeleteTask → Warning events 2001/2002 with caller + `TaskChanges` diff; tasks stamped
+      `LastChangedBy`/`LastChangedAt`, shown on the Managed tasks page
 
 ## Verification checklist (manual, by the user)
 - [ ] Data folder guard: with the service **uninstalled and `%ProgramData%\Otools` deleted**, as the standard user
       run `mkdir %ProgramData%\Otools\StartAsAdmin` and `echo [] > %ProgramData%\Otools\StartAsAdmin\tasks.json`,
       then install the service from the app: event log shows the warnings + "moved to …quarantined-…",
       Dashboard shows *Task list quarantined*, the folders' owner is SYSTEM, and the user can no longer write there
+- [ ] Pinning: allow a task whose exe is in a user folder, save, test run works; overwrite the exe (copy another exe
+      over it) → test run fails with *changed since an administrator allowed it*; save the task again → works
+- [ ] Audit: after saving and deleting a task, Event Viewer → Application → source `OtoolsStartAsAdmin` shows events
+      2001/2002 naming your admin account and the changes; Managed tasks shows *Changed by …*
+- [ ] Elevation target: with StartAsAdmin installed, run the same-version portable exe from Downloads and click
+      *Restart as administrator*: the UAC prompt names `C:\Program Files\Otools\StartAsAdmin\StartAsAdmin.exe`
+- [ ] Environment banner: set a user variable `COR_PROFILER_PATH=x` (then remove it again), restart StartAsAdmin as
+      administrator: the red *Suspicious environment variables* banner appears
+- [ ] Argument check: a task `C:\Windows\System32\cmd.exe` with arguments `/c %USERPROFILE%\Desktop\x.bat` (expanded
+      path) shows the safety warning in Review; saved anyway without the tick, the next logon records
+      *Blocked for safety…* naming the script; the first-run import list shows the per-user note on HKCU Run entries
 - [ ] Visual check of every page in light and dark theme (Help page Markdown colours in dark mode especially)
 - [ ] First-run wizard: "Restart as administrator" resumes at step 3; service installs into Program Files and is running
 - [ ] CoreTemp as Service-mode task (Admin, elevated, 10 s delay): after sign-out/in its tray icon appears, **no UAC dialog**, Task Manager → Details shows user = Admin, Elevated = Yes

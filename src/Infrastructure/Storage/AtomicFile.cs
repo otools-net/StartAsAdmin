@@ -5,7 +5,13 @@ internal static class AtomicFile
 {
     private const string TempSuffix = ".tmp";
 
-    public static void WriteAllText(string path, string contents)
+    public static void WriteAllText(string path, string contents) =>
+        Write(path, tempPath => File.WriteAllText(tempPath, contents));
+
+    public static void WriteAllBytes(string path, byte[] contents) =>
+        Write(path, tempPath => File.WriteAllBytes(tempPath, contents));
+
+    private static void Write(string path, Action<string> writeTemp)
     {
         var directory = Path.GetDirectoryName(path);
         if (!string.IsNullOrEmpty(directory))
@@ -14,7 +20,7 @@ internal static class AtomicFile
         }
 
         var tempPath = path + TempSuffix;
-        File.WriteAllText(tempPath, contents);
+        writeTemp(tempPath);
         File.Move(tempPath, path, overwrite: true);
     }
 }

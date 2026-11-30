@@ -50,17 +50,43 @@ arrows (**↑ / ↓**) decide which starts first.
 Task Scheduler runs programs for another account in a hidden session, so a tray app would
 run but you would never see it. Use it only for tools without a user interface.
 
-## Safety check: "a standard user could replace this program"
+## Safety check: "a standard user can change what this task runs"
 
-The service starts programs as an administrator. If a standard user could change the program file (for
-example because it lives in *Downloads* or *Desktop*), anyone could swap it for something else and get
-administrator rights. StartAsAdmin therefore **refuses** such programs.
+The service starts programs as an administrator. If a standard user could change what runs, anyone
+could swap it for something else and get administrator rights. StartAsAdmin therefore **refuses** a task when
+a standard user can change:
 
-Best fix: install the program under `C:\Program Files`. If you really must, tick **"I understand the risk —
-start it anyway"** in the Review step.
+- the **program file** or its folder (for example because it lives in *Downloads* or *Desktop*);
+- a **script or library named in the arguments**, such as `cmd.exe /c C:\Users\you\start.bat`,
+  `powershell -File …\script.ps1` or `rundll32 …\plugin.dll,Start` — even when the program itself is a
+  trusted Windows tool. This includes a script that does not exist yet in a folder a user can write to;
+- an explicit **working folder** (Windows also looks there for DLLs);
+- anything on a **network share** (`\\server\…`), or a web address given to a script host such as `mshta`.
+
+The check runs when you review the task and again before **every** start, so a script that becomes
+writable later is caught too.
+
+Best fix: install the program and its scripts under `C:\Program Files`. If you really must, tick **"I understand
+the risk — start it anyway"** in the Review step.
+
+When you allow a task this way, StartAsAdmin remembers a fingerprint (SHA-256 hash) of the program and of any
+script it runs. Before every start it checks the fingerprint and keeps the files locked while the program
+starts, so nobody can swap them in the meantime. If the program was **updated**, the check fails with
+*changed since an administrator allowed it*: open the task in the wizard and save it again to accept the new
+version.
+
+The Review step also shows **notes** that do not block the task: the program is a script host (cmd,
+PowerShell, rundll32…) that runs whatever its command says; a data file in the arguments (a log or settings
+file) can be changed by a standard user; or the task came from a **per-user** startup entry, which any
+program you run could have added. The first-run wizard shows the same notes next to each program it offers
+to move. Only keep such tasks if you recognise the command.
 
 ## Edit, disable, delete
 
 - **Edit** (pencil) reopens the wizard with the current settings.
 - The **switch** on the left enables or disables a task without deleting it.
 - **Delete** removes the task (and its Task Scheduler entry, if any).
+
+Each task shows **Changed by** with the administrator account and time of the last save. Every save and
+delete is also recorded in *Event Viewer → Windows Logs → Application*, source **OtoolsStartAsAdmin**
+(events 2001 and 2002), with what changed. A change you did not make is a reason to investigate.

@@ -14,5 +14,3 @@ public sealed record AccountPayload(string AccountName);
 /// <summary>Payload of history queries.</summary>
 public sealed record CountPayload(int MaxCount);
 
-/// <summary>Payload of <see cref="PipeCommand.CheckExecutable"/>.</summary>
-public sealed record ExecutablePayload(string ExecutablePath);

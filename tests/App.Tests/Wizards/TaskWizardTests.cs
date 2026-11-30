@@ -18,7 +18,7 @@ public sealed class TaskWizardTests
     public TaskWizardTests()
     {
         _service.GetCredentialAccountsAsync().Returns([@".\Admin"]);
-        _service.CheckExecutableAsync(Arg.Any<string>()).Returns(new ExecutableTrustReport(true, []));
+        _service.CheckTaskAsync(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(true, []));
         _service.SaveTaskAsync(Arg.Any<ManagedTask>()).Returns(call => call.Arg<ManagedTask>());
     }
 
@@ -163,7 +163,7 @@ public sealed class TaskWizardTests
     [Fact]
     public async Task ReviewStep_UntrustedProgram_RequiresExplicitConsent()
     {
-        _service.CheckExecutableAsync(Arg.Any<string>()).Returns(new ExecutableTrustReport(false, ["Users can modify it."]));
+        _service.CheckTaskAsync(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(false, ["Users can modify it."]));
         var draft = TaskDraft.FromTask(AppTestData.Task());
         var step = new ReviewStepViewModel(draft, _service);
         await step.OnEnteredAsync();
@@ -174,6 +174,43 @@ public sealed class TaskWizardTests
         draft.AllowUntrustedLocation = true;
         Assert.True(await step.ValidateAsync());
         Assert.Contains(step.SummaryLines, l => l.Contains("no UAC prompt", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task ReviewStep_SendsTheWholeTaskForChecking()
+    {
+        var task = AppTestData.Task() with { Arguments = @"/c C:\Users\x\run.bat", WorkingDirectory = @"C:\Users\x" };
+        var step = new ReviewStepViewModel(TaskDraft.FromTask(task), _service);
+
+        await step.OnEnteredAsync();
+
+        await _service.Received().CheckTaskAsync(Arg.Is<ManagedTask>(t => t.Arguments == task.Arguments && t.WorkingDirectory == task.WorkingDirectory));
+    }
+
+    [Fact]
+    public async Task ReviewStep_ShowsServiceWarningsAndPerUserImportSource_WithoutBlocking()
+    {
+        _service.CheckTaskAsync(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(true, [], ["cmd.exe runs whatever its arguments tell it to."]));
+        var task = AppTestData.Task() with { ImportedFrom = AppTestData.Entry(scope: StartupScope.CurrentUser) };
+        var step = new ReviewStepViewModel(TaskDraft.FromTask(task), _service);
+
+        await step.OnEnteredAsync();
+
+        Assert.True(step.HasWarnings);
+        Assert.Equal(2, step.Warnings.Count);
+        Assert.Contains(step.Warnings, w => w.Contains("Any program you run", StringComparison.Ordinal));
+        Assert.True(await step.ValidateAsync());
+    }
+
+    [Fact]
+    public async Task ReviewStep_AllUsersImportAndCleanReport_HasNoWarnings()
+    {
+        var task = AppTestData.Task() with { ImportedFrom = AppTestData.Entry(scope: StartupScope.AllUsers) };
+        var step = new ReviewStepViewModel(TaskDraft.FromTask(task), _service);
+
+        await step.OnEnteredAsync();
+
+        Assert.False(step.HasWarnings);
     }
 
     [Theory]

@@ -20,7 +20,7 @@ public sealed class TaskLaunchCoordinatorTests
 
     public TaskLaunchCoordinatorTests()
     {
-        _trust.Check(Arg.Any<string>()).Returns(new ExecutableTrustReport(true, []));
+        _trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(true, []));
         _launcher.LaunchAsync(Arg.Any<ManagedTask>(), Arg.Any<LaunchContext>(), Arg.Any<CancellationToken>())
             .Returns(call => TestData.SuccessRecord(call.Arg<ManagedTask>(), call.Arg<LaunchContext>()));
         _coordinator = new TaskLaunchCoordinator(_launcher, _registrar, _trust, _time);
@@ -65,7 +65,7 @@ public sealed class TaskLaunchCoordinatorTests
     [Fact]
     public async Task UntrustedExecutable_IsBlocked()
     {
-        _trust.Check(Arg.Any<string>()).Returns(new ExecutableTrustReport(false, ["Users can modify it."]));
+        _trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(false, ["Users can modify it."]));
 
         var record = await _coordinator.LaunchAsync(TestData.Task(), _context, Token);
 
@@ -76,9 +76,22 @@ public sealed class TaskLaunchCoordinatorTests
     }
 
     [Fact]
+    public async Task AllowedTask_WithChangedPinnedFile_IsBlocked()
+    {
+        _trust.VerifyPins(Arg.Any<ManagedTask>()).Returns(PinCheck.Blocked("'C:\\x\\app.exe' changed"));
+
+        var record = await _coordinator.LaunchAsync(TestData.Task() with { AllowUntrustedLocation = true }, _context, Token);
+
+        Assert.False(record.Succeeded);
+        Assert.Contains("changed", record.ErrorMessage, StringComparison.Ordinal);
+        await _launcher.DidNotReceive().LaunchAsync(Arg.Any<ManagedTask>(), Arg.Any<LaunchContext>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
     public async Task UntrustedExecutable_RunsWhenExplicitlyAllowed()
     {
-        _trust.Check(Arg.Any<string>()).Returns(new ExecutableTrustReport(false, ["x"]));
+        _trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(false, ["x"]));
+        _trust.VerifyPins(Arg.Any<ManagedTask>()).Returns(new PinCheck(null, []));
 
         var record = await _coordinator.LaunchAsync(TestData.Task() with { AllowUntrustedLocation = true }, _context, Token);
 

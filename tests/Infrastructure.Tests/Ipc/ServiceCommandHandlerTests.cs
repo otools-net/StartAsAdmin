@@ -21,13 +21,14 @@ public sealed class ServiceCommandHandlerTests
     private readonly IScheduledTaskRegistrar _registrar = Substitute.For<IScheduledTaskRegistrar>();
     private readonly ITaskLauncher _launcher = Substitute.For<ITaskLauncher>();
     private readonly ILaunchHistoryStore _history = Substitute.For<ILaunchHistoryStore>();
+    private readonly IExecutableTrustChecker _trust = Substitute.For<IExecutableTrustChecker>();
     private readonly ServiceCommandHandler _handler;
 
     public ServiceCommandHandlerTests()
     {
         var time = new FakeTimeProvider(TestData.Logon);
-        var trust = Substitute.For<IExecutableTrustChecker>();
-        trust.Check(Arg.Any<string>()).Returns(new ExecutableTrustReport(true, []));
+        var trust = _trust;
+        trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(true, []));
         _launcher.LaunchAsync(Arg.Any<ManagedTask>(), Arg.Any<LaunchContext>(), Arg.Any<CancellationToken>())
             .Returns(call => TestData.SuccessRecord(call.Arg<ManagedTask>(), call.Arg<LaunchContext>()));
         _history.Add(Arg.Any<LaunchRecord>()).Returns(call => call.Arg<LaunchRecord>() with { Id = 7 });
@@ -94,6 +95,39 @@ public sealed class ServiceCommandHandlerTests
     }
 
     [Fact]
+    public async Task SaveTask_StampsCallerAndTime()
+    {
+        var response = await _handler.HandleAsync(PipeRequest.Create(PipeCommand.SaveTask, TestData.Task()), _admin, Token);
+
+        var saved = response.GetPayload<ManagedTask>();
+        Assert.Equal(@"PC\Admin", saved.LastChangedBy);
+        Assert.Equal(TestData.Logon, saved.LastChangedAt);
+    }
+
+    [Fact]
+    public async Task SaveTask_AllowedFromUnsafeLocation_PinsFilesInTheService()
+    {
+        FilePin[] pins = [new(@"C:\x\app.exe", "AB")];
+        _trust.Pin(Arg.Any<ManagedTask>()).Returns(pins);
+
+        var response = await _handler.HandleAsync(
+            PipeRequest.Create(PipeCommand.SaveTask, TestData.Task() with { AllowUntrustedLocation = true }), _admin, Token);
+
+        Assert.Equal(pins, response.GetPayload<ManagedTask>().Pins);
+    }
+
+    [Fact]
+    public async Task SaveTask_PinsSentByTheApp_AreDropped()
+    {
+        var forged = TestData.Task() with { Pins = [new(@"C:\x\app.exe", "AB")] };
+
+        var response = await _handler.HandleAsync(PipeRequest.Create(PipeCommand.SaveTask, forged), _admin, Token);
+
+        Assert.Null(response.GetPayload<ManagedTask>().Pins);
+        _trust.DidNotReceiveWithAnyArgs().Pin(default!);
+    }
+
+    [Fact]
     public async Task SaveTask_TaskSchedulerMode_RegistersScheduledTask()
     {
         var task = TestData.Task(mode: LaunchMode.TaskScheduler);
@@ -101,8 +135,8 @@ public sealed class ServiceCommandHandlerTests
         var response = await _handler.HandleAsync(PipeRequest.Create(PipeCommand.SaveTask, task), _admin, Token);
 
         Assert.True(response.Success);
-        _registrar.Received(1).Register(task, "pw");
-        _tasks.Received(1).Save(task);
+        _registrar.Received(1).Register(Arg.Is<ManagedTask>(t => t.Id == task.Id), "pw");
+        _tasks.Received(1).Save(Arg.Is<ManagedTask>(t => t.Id == task.Id));
     }
 
     [Fact]

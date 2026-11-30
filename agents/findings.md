@@ -3,6 +3,26 @@
 Add an entry whenever something cost you time. Newest at the top. Machine-specific facts go to
 `agents/local-environment.md` instead.
 
+## Hardening (.NET runtime / event log)
+- **`AppHostDotNetSearch` only changes the *published* apphost** (`_UpdateAppHostForPublish`); a Debug build's exe
+  still honours `DOTNET_ROOT`. Verify on the publish output: `COREHOST_TRACE=1 COREHOST_TRACEFILE=x.txt` with a
+  fake `DOTNET_ROOT`, then look for "search location options: 8" and "Using global install location".
+  The service's `grant-desktop-access not-a-sid` verb exits at once, which makes it a handy probe.
+- **`StartupHookSupport=false`** shows up as `System.StartupHookProvider.IsSupported: false` in `*.runtimeconfig.json`.
+  CLR profiler variables cannot be disabled from inside the process; only detected (`RiskyEnvironment`).
+- **The event log logger drops Information by default** (Microsoft.Extensions.Logging.EventLog minimum is Warning),
+  so audit entries that must reach the Application log are logged as Warning.
+- **`FileShare.Read` handle = lock against swap**: while open, the file cannot be written, deleted or renamed
+  (tested in `FilePinningTests`), and `CreateProcess` still opens it. NTFS normally also refuses to rename a
+  folder that contains an open file, but that part is not covered by a test.
+
+## Agent tooling
+- **Writing C# through a Bash heredoc can collapse `\\` to `\`** even with a quoted `<<'EOF'`: a verbatim
+  `@"\\server\share"` arrived as `@"\server\share"` and the UNC tests failed for the wrong reason. Write files
+  that contain double backslashes with the Write/Edit tools, and grep for `@"\[a-z.?]` after a heredoc.
+- **Most repo files are CRLF.** `sed`/`perl` patterns ending in `$` or `\n` silently do not match them (no error,
+  no change). Use the Edit tool for CRLF files, or match `\r?$`, and check the change with `grep` afterwards.
+
 ## Security / impersonation
 - **Pipe-client impersonation leaked into later `Task.Run` work.** Calling `WindowsIdentity` /
   `WindowsPrincipal` APIs *inside* `NamedPipeServerStream.RunAsClient` left the client's token in .NET's

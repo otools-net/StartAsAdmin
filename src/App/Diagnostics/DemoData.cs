@@ -94,7 +94,7 @@ internal static class DemoData
         public Task<IReadOnlyList<BootRecord>> GetBootHistoryAsync(int maxCount, CancellationToken cancellationToken = default) =>
             System.Threading.Tasks.Task.FromResult<IReadOnlyList<BootRecord>>([.. Boots(now).Take(maxCount)]);
 
-        public Task<ExecutableTrustReport> CheckExecutableAsync(string executablePath, CancellationToken cancellationToken = default) =>
+        public Task<ExecutableTrustReport> CheckTaskAsync(ManagedTask task, CancellationToken cancellationToken = default) =>
             System.Threading.Tasks.Task.FromResult(new ExecutableTrustReport(true, []));
 
         /// <summary>Newest first: one record per task per logon, with slightly varying start-up times.</summary>

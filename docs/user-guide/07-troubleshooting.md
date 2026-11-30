@@ -15,21 +15,41 @@ Open **Settings → StartAsAdmin service**. If it says *Not installed*, run the 
 |---|---|
 | *Windows rejected the credentials…* / *user name or password is incorrect* | The Admin password changed. Update it in **Settings → Accounts**. |
 | *No password is stored for…* | Add the account in **Settings → Accounts**. |
-| *Blocked for safety: a standard user could replace this program* | Install the program under `C:\Program Files`, or allow it explicitly in the task wizard's Review step. |
+| *Blocked for safety: a standard user could change what this task runs* | The rest of the message names the file or folder. Move the program, the script in its arguments, or the working folder under `C:\Program Files`, or allow it explicitly in the task wizard's Review step. |
+| *Blocked for safety: '…' changed since an administrator allowed it* | The task was allowed from an unsafe location and its program or script changed. If you updated it yourself, open the task and save it again; otherwise treat it as an attack. |
+| *Blocked for safety: … save it again to confirm the program* | The task was allowed from an unsafe location in an older version. Open it in the wizard and save it once. |
+| *The task list was changed outside StartAsAdmin* | Restart the service (**Settings → Stop / Start**): it sets the list aside and the Dashboard explains what to do. |
 | *…is not an administrator, so … cannot run elevated* | Choose your Admin account for this task instead of the signed-in user. |
 | *Windows could not start…* | Check the program path; the program may have been moved or uninstalled. |
 
 ## The Dashboard says "Task list quarantined"
 
 When the service starts it checks that only Windows and administrators can change its data folder
-(`C:\ProgramData\Otools\StartAsAdmin`). If a standard user could have changed the task list (for example
-because a program created that folder before StartAsAdmin was installed), the service moves the list aside
-to `tasks.json.quarantined-<date>`, starts nothing from it and repairs the folder permissions.
+(`C:\ProgramData\Otools\StartAsAdmin`), and that the task list still matches the fingerprint the service
+saved with it. If a standard user could have changed the list (for example because a program created that
+folder before StartAsAdmin was installed), or someone edited the file by hand, the service moves the list
+aside to `tasks.json.quarantined-<date>`, starts nothing from it and repairs the folder permissions.
+Always change tasks through the app: editing or restoring `tasks.json` by hand also triggers this.
 
 1. Open **Managed tasks** and re-create the tasks you want. Look at the quarantined file first (as
    administrator) if you want to see what it contained, and be suspicious of entries you do not recognise.
 2. Delete the quarantined file as administrator to clear the warning.
 3. Consider scanning the PC for malware: something may have tried to get administrator rights.
+
+## Red banner: "Suspicious environment variables"
+
+StartAsAdmin found variables such as `COR_PROFILER_PATH`, `CORECLR_PROFILER_PATH` or `DOTNET_STARTUP_HOOKS`.
+When a program is started as administrator, Windows hands it the environment of your user profile, which any
+program you run can change; these variables make .NET load extra code into it. Unless you set them yourself
+(developers sometimes do, for profiling tools), remove them in *System Properties → Environment Variables*,
+close StartAsAdmin, and scan the PC for malware before you change any task.
+
+## The administrator prompt shows a different StartAsAdmin.exe
+
+Once StartAsAdmin is installed, **Restart as administrator** starts the installed copy in
+`C:\Program Files\Otools\StartAsAdmin` instead of a copy in Downloads or on the Desktop, because a copy there
+could have been replaced by another program. A newer copy you just downloaded is still started itself, so it
+can upgrade the installation.
 
 ## I still get a UAC prompt at logon
 

@@ -42,6 +42,17 @@ public sealed class ServiceCompositionTests : IDisposable
     }
 
     [Fact]
+    public void DataDirectory_OverrideIsIgnoredWhenRunningAsAService()
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { [ServiceComposition.DataDirectoryKey] = _dataFolder })
+            .Build();
+
+        Assert.Same(DataDirectory.Default, ServiceComposition.ResolveDataDirectory(configuration, runningAsService: true));
+        Assert.Equal(_dataFolder, ServiceComposition.ResolveDataDirectory(configuration, runningAsService: false).RootPath);
+    }
+
+    [Fact]
     public void EventLogSource_IsTheServiceName()
     {
         using var provider = BuildProvider();

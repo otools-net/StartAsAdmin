@@ -16,28 +16,33 @@ public sealed class TaskLaunchCoordinator(
         ArgumentNullException.ThrowIfNull(task);
         ArgumentNullException.ThrowIfNull(context);
 
-        var blockReason = GetBlockReason(task);
-        if (blockReason is not null)
+        if (task.AllowUntrustedLocation)
         {
-            return LaunchRecord.Failed(task, context, blockReason);
+            // Allowed from an unsafe location: the files must still be the ones the administrator saw. The
+            // check holds them locked (no write/delete sharing) until the process has been created.
+            using var pins = trustChecker.VerifyPins(task);
+            return pins.BlockReason is { } pinReason
+                ? LaunchRecord.Failed(task, context, "Blocked for safety: " + pinReason)
+                : await StartAsync(task, context, cancellationToken).ConfigureAwait(false);
         }
 
-        return task.LaunchMode == LaunchMode.Service
+        var blockReason = GetBlockReason(task);
+        return blockReason is not null
+            ? LaunchRecord.Failed(task, context, blockReason)
+            : await StartAsync(task, context, cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task<LaunchRecord> StartAsync(ManagedTask task, LaunchContext context, CancellationToken cancellationToken) =>
+        task.LaunchMode == LaunchMode.Service
             ? await serviceLauncher.LaunchAsync(task, context, cancellationToken).ConfigureAwait(false)
             : RunScheduledTask(task, context);
-    }
 
     private string? GetBlockReason(ManagedTask task)
     {
-        if (task.AllowUntrustedLocation)
-        {
-            return null;
-        }
-
-        var report = trustChecker.Check(task.ExecutablePath);
+        var report = trustChecker.Check(task);
         return report.IsTrusted
             ? null
-            : "Blocked for safety: a standard user could replace this program. " + string.Join(" ", report.Issues);
+            : "Blocked for safety: a standard user could change what this task runs. " + string.Join(" ", report.Issues);
     }
 
     private LaunchRecord RunScheduledTask(ManagedTask task, LaunchContext context)

@@ -16,12 +16,16 @@ namespace Otools.Net.StartAsAdmin.Service;
 /// <summary>Dependency-injection setup of the service.</summary>
 internal static class ServiceComposition
 {
-    /// <summary>Optional configuration key to use another data folder (development only).</summary>
+    /// <summary>
+    /// Optional configuration key to use another data folder. Honoured only outside the Windows service
+    /// (console runs and tests): the real service always uses <see cref="DataDirectory.Default"/>, so no
+    /// configuration source can ever point it at a folder a standard user controls.
+    /// </summary>
     public const string DataDirectoryKey = "StartAsAdmin:DataDirectory";
 
     public static IServiceCollection AddStartAsAdminService(this IServiceCollection services, IConfiguration configuration, bool runningAsService)
     {
-        var dataDirectory = ResolveDataDirectory(configuration);
+        var dataDirectory = ResolveDataDirectory(configuration, runningAsService);
         services.AddWindowsService(options => options.ServiceName = ServiceIdentity.ServiceName);
         services.Configure<EventLogSettings>(settings => settings.SourceName = ServiceIdentity.ServiceName);
         if (runningAsService)
@@ -37,15 +41,28 @@ internal static class ServiceComposition
         return services;
     }
 
-    private static DataDirectory ResolveDataDirectory(IConfiguration configuration) =>
-        configuration[DataDirectoryKey] is { Length: > 0 } custom ? new DataDirectory(custom) : DataDirectory.Default;
+    /// <summary>Status must work even when the task list is refused (tampered): then it reports 0 tasks.</summary>
+    private static int CountTasks(IManagedTaskRepository tasks)
+    {
+        try
+        {
+            return tasks.GetAll().Count;
+        }
+        catch (InvalidDataException)
+        {
+            return 0;
+        }
+    }
+
+    internal static DataDirectory ResolveDataDirectory(IConfiguration configuration, bool runningAsService) =>
+        !runningAsService && configuration[DataDirectoryKey] is { Length: > 0 } custom ? new DataDirectory(custom) : DataDirectory.Default;
 
     private static void AddStorage(IServiceCollection services, DataDirectory data)
     {
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(data);
         services.AddSingleton(new DataFolderGuard(data, DataFolderTrust.Default));
-        services.AddSingleton<IManagedTaskRepository>(_ => new JsonManagedTaskRepository(data.TasksFile));
+        services.AddSingleton<IManagedTaskRepository>(_ => new JsonManagedTaskRepository(data.TasksFile, new TaskListSeal(data.TaskSealFile)));
         services.AddSingleton<ILaunchHistoryStore>(_ => new SqliteLaunchHistoryStore(data.HistoryDatabase));
         services.AddSingleton<ICredentialVault>(_ => new DpapiCredentialVault(data.CredentialsFile));
     }
@@ -80,7 +97,7 @@ internal static class ServiceComposition
         services.AddSingleton(provider => new ServiceCommandHandler(
             provider.GetRequiredService<ServiceCommandDependencies>(),
             () => new ServiceStatusInfo(
-                version, startedAt, provider.GetRequiredService<IManagedTaskRepository>().GetAll().Count, data.RootPath,
+                version, startedAt, CountTasks(provider.GetRequiredService<IManagedTaskRepository>()), data.RootPath,
                 data.FindQuarantinedTaskLists()),
             provider.GetRequiredService<TimeProvider>(),
             provider.GetRequiredService<ILogger<ServiceCommandHandler>>()));
