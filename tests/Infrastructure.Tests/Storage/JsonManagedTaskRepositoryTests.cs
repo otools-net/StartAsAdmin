@@ -26,6 +26,15 @@ public sealed class JsonManagedTaskRepositoryTests : IDisposable
             RunElevated = false,
             AllowUntrustedLocation = true,
             Order = 3,
+            ImportedFrom = new StartupEntry
+            {
+                Id = "reg|HKU\\S-1-5-21-1\\Run|Core Temp",
+                Name = "Core Temp",
+                Command = "\"C:\\Core Temp.exe\"",
+                Source = StartupSourceKind.Registry,
+                Scope = StartupScope.CurrentUser,
+                Location = "HKU\\S-1-5-21-1\\Run",
+            },
         };
 
         _repository.Save(task);

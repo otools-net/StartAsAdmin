@@ -8,7 +8,7 @@ public static class CommandLineSplitter
 
     /// <summary>
     /// Splits <paramref name="commandLine"/>. Handles quoted paths, and unquoted paths with spaces
-    /// such as <c>C:\Program Files\Core Temp\Core Temp.exe /min</c>. Environment variables are expanded.
+    /// such as <c>C:\Program Files\Hardware Monitor\Monitor.exe /min</c>. Environment variables are expanded.
     /// </summary>
     public static (string ExecutablePath, string Arguments) Split(string commandLine)
     {

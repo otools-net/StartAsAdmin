@@ -3,20 +3,23 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Otools.Net.StartAsAdmin.App.Services;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
 
-/// <summary>Theme, service installation and stored accounts.</summary>
+/// <summary>Theme, service installation, stored accounts and the About card.</summary>
 public sealed partial class SettingsViewModel : ObservableObject
 {
     private readonly ISettingsService _settings;
     private readonly IAppThemeService _themes;
     private readonly IServiceInstaller _installer;
+    private readonly IServiceUninstaller _uninstaller;
     private readonly IStartAsAdminService _service;
     private readonly IDialogService _dialogs;
     private readonly INotificationService _notifications;
     private readonly IWizardService _wizards;
+    private readonly IShellService _shell;
     private readonly AppSession _session;
 
     [ObservableProperty]
@@ -39,19 +42,23 @@ public sealed partial class SettingsViewModel : ObservableObject
         ISettingsService settings,
         IAppThemeService themes,
         IServiceInstaller installer,
+        IServiceUninstaller uninstaller,
         IStartAsAdminService service,
         IDialogService dialogs,
         INotificationService notifications,
         IWizardService wizards,
+        IShellService shell,
         AppSession session)
     {
         _settings = settings;
         _themes = themes;
         _installer = installer;
+        _uninstaller = uninstaller;
         _service = service;
         _dialogs = dialogs;
         _notifications = notifications;
         _wizards = wizards;
+        _shell = shell;
         _session = session;
         _theme = settings.Current.Theme;
         _newAccountName = settings.Current.DefaultAdminAccount ?? string.Empty;
@@ -65,7 +72,11 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public string InstallFolder => _installer.InstallFolder;
 
-    public string AppVersion { get; } = typeof(SettingsViewModel).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
+    public string AppVersion { get; } = Core.ProductVersion.Of(typeof(SettingsViewModel).Assembly);
+
+    public Uri OtoolsPage { get; } = OtoolsLinks.Organization;
+
+    public IReadOnlyList<OtoolsApp> OtherApps { get; } = OtoolsLinks.OtherApps;
 
     public bool IsServiceInstalled => ServiceState != ServiceState.NotInstalled;
 
@@ -105,15 +116,69 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void OpenWebPage(Uri? page)
+    {
+        if (page is null)
+        {
+            return;
+        }
+
+        try
+        {
+            _shell.OpenWebPage(page);
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException or ArgumentException)
+        {
+            _notifications.ShowError("Could not open the web page", ex.Message);
+        }
+    }
+
+    [RelayCommand]
     private Task InstallServiceAsync() =>
         RunServiceActionAsync(_installer.InstallAsync, "Service installed", "StartAsAdmin will now start your tasks at every logon.");
 
     [RelayCommand]
     private async Task UninstallServiceAsync()
     {
-        if (await _dialogs.ConfirmAsync("Uninstall the service?", "Managed tasks will no longer start at logon. Your task list is kept.", "Uninstall"))
+        var imported = await GetImportedEntriesAsync();
+        var options = await _dialogs.AskUninstallOptionsAsync(imported.Count);
+        if (options is null)
         {
-            await RunServiceActionAsync(_installer.UninstallAsync, "Service removed", "Tasks will not start at logon any more.");
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            var report = await _uninstaller.UninstallAsync(options, imported, CancellationToken.None);
+            _notifications.ShowSuccess("StartAsAdmin uninstalled", UninstallSummary.Describe(report));
+            if (report.Problems.Count > 0)
+            {
+                await _dialogs.ShowErrorAsync("Some clean-up steps failed", string.Join(Environment.NewLine + Environment.NewLine, report.Problems));
+            }
+        }
+        catch (Exception ex) when (ServiceErrors.IsExpected(ex) || ex is System.ComponentModel.Win32Exception)
+        {
+            _notifications.ShowError("Uninstall failed", ServiceErrors.Describe(ex));
+        }
+        finally
+        {
+            IsBusy = false;
+            await LoadAsync();
+        }
+    }
+
+    /// <summary>An unreadable task list must not block uninstalling: it only means nothing can be restored.</summary>
+    private async Task<IReadOnlyList<StartupEntry>> GetImportedEntriesAsync()
+    {
+        try
+        {
+            return await _uninstaller.GetImportedEntriesAsync();
+        }
+        catch (Exception ex) when (ServiceErrors.IsExpected(ex) || ex is System.Text.Json.JsonException)
+        {
+            _notifications.ShowError("Could not read the task list", $"Original startup entries cannot be turned back on automatically. {ServiceErrors.Describe(ex)}");
+            return [];
         }
     }
 

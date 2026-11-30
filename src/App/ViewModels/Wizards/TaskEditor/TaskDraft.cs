@@ -44,6 +44,9 @@ public sealed partial class TaskDraft : ObservableObject
 
     public int Order { get; private init; }
 
+    /// <summary>Kept unchanged so editing a task does not forget which startup entry it replaced.</summary>
+    public StartupEntry? ImportedFrom { get; private init; }
+
     public static TaskDraft FromTask(ManagedTask task)
     {
         ArgumentNullException.ThrowIfNull(task);
@@ -51,6 +54,7 @@ public sealed partial class TaskDraft : ObservableObject
         {
             Id = task.Id,
             Order = task.Order,
+            ImportedFrom = task.ImportedFrom,
             Name = task.Name,
             ExecutablePath = task.ExecutablePath,
             Arguments = task.Arguments,
@@ -80,5 +84,6 @@ public sealed partial class TaskDraft : ObservableObject
         Delay = TimeSpan.FromSeconds(Math.Round(DelaySeconds)),
         IsEnabled = IsEnabled,
         AllowUntrustedLocation = AllowUntrustedLocation,
+        ImportedFrom = ImportedFrom,
     };
 }

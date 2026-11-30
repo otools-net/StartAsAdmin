@@ -17,10 +17,17 @@
     <Company>Otools</Company>
     <Product>StartAsAdmin</Product>
     <Copyright>Copyright © Otools</Copyright>
-    <Version>0.1.0</Version>
+    <!--
+      Versions follow SemVer and come from git tags (MinVer): tag "v1.2.3" builds 1.2.3; commits after it build
+      1.2.4-alpha.0.N. Untagged history builds 0.1.0-alpha.0.N. See agents/conventions/versioning.md.
+    -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
+    <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="SonarAnalyzer.CSharp" PrivateAssets="all" />
+    <PackageReference Include="MinVer" PrivateAssets="all" />
   </ItemGroup>
 </Project>

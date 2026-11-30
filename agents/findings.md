@@ -94,3 +94,28 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
   templates (bars bound to normalised widths) instead.
 - Microsoft.Extensions.* 11.0 exist on NuGet but we target net10.0 → keep the 10.0.x line.
 - WPF-UI 4.x: `NavigationView` resolves pages through `INavigationViewPageProvider`; we implement it on top of the DI container.
+- **Uninstall leftovers to remember when adding features:** anything the app or service creates outside
+  ProgramData (startup entries it turns off, Task Scheduler tasks, shortcuts, event-log source) must also be
+  undone in `ServiceUninstaller` / `WindowsServiceInstaller.UninstallAsync`. Tasks remember the entry they
+  replaced in `ManagedTask.ImportedFrom`; only entries that were *on* are remembered.
+- **`sc delete` while a handle is open** (Services console, Event Viewer, Task Manager) only marks the service
+  for deletion; `sc create` then fails with 1072 until the last handle closes. `ServiceControlCommands.DescribeFailure`
+  turns that into a readable message.
+- **The service's event-log source** is registered automatically on its first log entry
+  (`Microsoft.Extensions.Logging.EventLog`); delete it with `EventLog.DeleteEventSource` on uninstall.
+- **`dotnet publish --self-contained false` + `-p:PublishSingleFile=true`** produced a *self-contained* bundle
+  (SelfContained=true in the log, 180 MB exe, WPF `*_cor3.dll` next to it). Use the flags
+  `--self-contained` / `--no-self-contained` instead (done in `build/publish.ps1`).
+- **Portable single file:** the installed copy must not be a single-file exe. A self-contained WPF single file
+  extracts native DLLs to `%TEMP%\.net\...`, which a non-elevated process of the same user can pre-plant;
+  the elevated app / SYSTEM service would load them. So the portable exe embeds the folder layout as a zip
+  (`StartAsAdmin.Payload.zip`) and Install extracts it straight into Program Files (`ZipInstallPayload`).
+- **Version numbers come from MinVer**, which sets `AssemblyVersion` to `MAJOR.0.0.0`. `AssemblyName.Version`
+  is therefore useless for display or cache keys; use `Core.ProductVersion.Of(assembly)` (informational
+  version without `+commit`). CI must check out with `fetch-depth: 0`, or MinVer sees no tags.
+- **Screenshots without seeing the screen:** `RenderTargetBitmap` of a Mica `FluentWindow` has a transparent
+  background (Mica is drawn by DWM), so `ScreenshotRunner` paints `ApplicationBackgroundBrush` under a
+  `VisualBrush` of the window content. Theme changes reset the accent to the Windows one; set
+  `ApplicationAccentColorManager.Apply(color, theme)` after `ApplicationThemeManager.Apply` for a fixed accent.
+- **Task Scheduler launches have no ready time** (`LaunchRecord.ReadyTime` is null); dashboard bars fall back
+  to start time minus logon time instead of showing 0.

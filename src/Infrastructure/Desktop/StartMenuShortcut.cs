@@ -42,6 +42,21 @@ public static class StartMenuShortcut
         }
     }
 
+    /// <summary>Removes the shortcut created by <see cref="Create"/>. Returns false when there was none.</summary>
+    public static bool Delete() => DeleteAt(ShortcutPath);
+
+    /// <summary>Deletes a shortcut file if it exists. Separate from <see cref="Delete()"/> for tests.</summary>
+    public static bool DeleteAt(string shortcutPath)
+    {
+        if (!File.Exists(shortcutPath))
+        {
+            return false;
+        }
+
+        File.Delete(shortcutPath);
+        return true;
+    }
+
     private static void Release(object? comObject)
     {
         if (comObject is not null && Marshal.IsComObject(comObject))

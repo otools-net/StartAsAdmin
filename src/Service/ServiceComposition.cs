@@ -66,7 +66,7 @@ internal static class ServiceComposition
     private static void AddPipe(IServiceCollection services, DataDirectory data)
     {
         var startedAt = DateTimeOffset.UtcNow;
-        var version = typeof(ServiceComposition).Assembly.GetName().Version?.ToString() ?? "0.0.0";
+        var version = Core.ProductVersion.Of(typeof(ServiceComposition).Assembly);
         services.AddSingleton(provider => new ServiceCommandDependencies(
             provider.GetRequiredService<IManagedTaskRepository>(),
             provider.GetRequiredService<ICredentialVault>(),

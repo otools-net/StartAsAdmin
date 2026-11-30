@@ -1,0 +1,62 @@
+# Publishes a GitHub release when a SemVer tag is pushed:
+#   git tag v1.2.0 && git push origin v1.2.0
+# Tags with a pre-release part (v1.2.0-beta.1) become pre-releases. See agents/conventions/versioning.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: windows-latest
+    steps:
+      - name: Check the tag is SemVer
+        shell: pwsh
+        run: |
+          if ('${{ github.ref_name }}' -notmatch '^v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$') {
+            throw "Tag '${{ github.ref_name }}' is not vMAJOR.MINOR.PATCH[-prerelease]."
+          }
+
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # MinVer reads the version from tags and history
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Build (Release, warnings are errors)
+        run: dotnet build Otools.Net.StartAsAdmin.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test --solution Otools.Net.StartAsAdmin.slnx --configuration Release --no-build
+
+      - name: Package
+        id: package
+        shell: pwsh
+        run: ./build/package-release.ps1
+
+      - name: Check the built version matches the tag
+        shell: pwsh
+        run: |
+          if ('v${{ steps.package.outputs.version }}' -ne '${{ github.ref_name }}') {
+            throw "Built version ${{ steps.package.outputs.version }} does not match tag ${{ github.ref_name }}."
+          }
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = '${{ steps.package.outputs.version }}'
+          $notes = (Get-Content build/release-notes.md -Raw).Replace('{version}', $version)
+          Set-Content artifacts/release-notes.md $notes -Encoding utf8
+          $extra = @()
+          if ($version.Contains('-')) { $extra += '--prerelease' }
+          $assets = (Get-ChildItem artifacts/release -File).FullName
+          gh release create '${{ github.ref_name }}' @assets --verify-tag --title "StartAsAdmin $version" --notes-file artifacts/release-notes.md --generate-notes @extra

@@ -31,6 +31,21 @@ public sealed class TaskWizardTests
     }
 
     [Fact]
+    public void TaskDraft_NewTask_OffersNoDelay() =>
+        Assert.Equal(0, new TaskDraft().DelaySeconds);
+
+    [Fact]
+    public void TaskDraft_KeepsImportedFromWhenEdited()
+    {
+        var task = AppTestData.Task() with { ImportedFrom = AppTestData.Entry() };
+        var draft = TaskDraft.FromTask(task);
+
+        draft.Name = "Renamed";
+
+        Assert.Equal(task.ImportedFrom, draft.ToTask().ImportedFrom);
+    }
+
+    [Fact]
     public void TaskDraft_TrimsInputAndDropsAccountForOtherRunAs()
     {
         var draft = TaskDraft.FromTask(AppTestData.Task());
@@ -161,6 +176,23 @@ public sealed class TaskWizardTests
         Assert.Contains(step.SummaryLines, l => l.Contains("no UAC prompt", StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(15)]
+    public async Task ReviewStep_DescribesDelay(int seconds)
+    {
+        var delay = TimeSpan.FromSeconds(seconds);
+        var draft = TaskDraft.FromTask(AppTestData.Task() with { Delay = delay });
+        var step = new ReviewStepViewModel(draft, _service);
+
+        await step.OnEnteredAsync();
+
+        var expected = seconds == 0
+            ? "Delay after logon: none, starts right away"
+            : $"Delay after logon: {Otools.Net.StartAsAdmin.Core.Dashboard.DurationFormatter.Format(delay)}";
+        Assert.Contains(expected, step.SummaryLines);
+    }
+
     [Fact]
     public async Task Finish_SavesDisablesSourceEntryAndTestRuns()
     {
@@ -179,6 +211,7 @@ public sealed class TaskWizardTests
         await wizard.NextCommand.ExecuteAsync(null);
 
         Assert.NotNull(wizard.Result);
+        Assert.Equal(entry, wizard.Result.ImportedFrom);
         await _catalog.Received(1).SetEnabledAsync(entry, false);
         Assert.True(wizard.TestRunResult?.Succeeded);
     }

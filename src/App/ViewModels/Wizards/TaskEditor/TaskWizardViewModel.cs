@@ -78,7 +78,7 @@ public sealed class TaskWizardViewModel : WizardViewModel
     protected override async Task<bool> FinishAsync()
     {
         Result = await _service.SaveTaskAsync(Draft.ToTask());
-        if (_sourceEntry is { CanDisable: true, IsEnabled: true })
+        if (_sourceEntry is not null && ManagedTaskFactory.WillBeTurnedOff(_sourceEntry))
         {
             // The original entry would still trigger the UAC prompt at logon: turn it off.
             await _catalog.SetEnabledAsync(_sourceEntry, false);

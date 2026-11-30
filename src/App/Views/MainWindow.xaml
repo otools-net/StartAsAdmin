@@ -8,6 +8,7 @@
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:Otools.Net.StartAsAdmin.App.ViewModels"
     Title="StartAsAdmin"
+    Icon="pack://application:,,,/Assets/StartAsAdmin.ico"
     Width="1180"
     Height="780"
     MinWidth="920"
@@ -26,8 +27,11 @@
 
     <ui:TitleBar
         Title="StartAsAdmin"
-        Grid.Row="0"
-        Icon="{ui:SymbolIcon ShieldCheckmark24}" />
+        Grid.Row="0">
+      <ui:TitleBar.Icon>
+        <ui:ImageIcon Source="pack://application:,,,/Assets/StartAsAdmin.png" />
+      </ui:TitleBar.Icon>
+    </ui:TitleBar>
 
     <ui:NavigationView
         x:Name="RootNavigation"

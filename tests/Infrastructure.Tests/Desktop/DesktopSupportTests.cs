@@ -102,7 +102,7 @@ public sealed class DesktopSupportTests : IDisposable
     [Fact]
     public void Installer_InstallFolderIsUnderProgramFiles()
     {
-        var installer = new WindowsServiceInstaller(_folder.Path);
+        var installer = new WindowsServiceInstaller(new FolderInstallPayload(_folder.Path));
 
         Assert.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), installer.InstallFolder, StringComparison.OrdinalIgnoreCase);
         Assert.True(Enum.IsDefined(installer.GetState()));

@@ -32,13 +32,28 @@ public sealed class ManagedTaskFactoryTests
     }
 
     [Fact]
+    public void FromStartupEntry_RemembersTheEntryItTurnsOff() =>
+        Assert.Equal(_coreTemp, ManagedTaskFactory.FromStartupEntry(_coreTemp, ".\\Admin", TimeSpan.Zero).ImportedFrom);
+
+    [Theory]
+    [InlineData(false, true)]
+    [InlineData(true, false)]
+    public void FromStartupEntry_DoesNotRememberEntriesItLeavesAlone(bool isEnabled, bool canDisable)
+    {
+        var entry = _coreTemp with { IsEnabled = isEnabled, CanDisable = canDisable };
+
+        Assert.False(ManagedTaskFactory.WillBeTurnedOff(entry));
+        Assert.Null(ManagedTaskFactory.FromStartupEntry(entry, ".\\Admin", TimeSpan.Zero).ImportedFrom);
+    }
+
+    [Fact]
     public void FromStartupEntry_RequiresAccount() =>
         Assert.ThrowsAny<ArgumentException>(() => ManagedTaskFactory.FromStartupEntry(_coreTemp, " ", TimeSpan.Zero));
 
     [Theory]
-    [InlineData(0, 10)]
-    [InlineData(1, 15)]
-    [InlineData(3, 25)]
+    [InlineData(0, 0)]
+    [InlineData(1, 5)]
+    [InlineData(3, 15)]
     public void StaggeredDelay_SpacesImportedTasks(int index, int expectedSeconds) =>
         Assert.Equal(TimeSpan.FromSeconds(expectedSeconds), ManagedTaskFactory.StaggeredDelay(index));
 }

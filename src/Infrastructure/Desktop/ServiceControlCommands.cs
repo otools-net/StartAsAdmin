@@ -30,6 +30,21 @@ public static class ServiceControlCommands
 
     public static IReadOnlyList<string> Delete() => ["delete", ServiceIdentity.ServiceName];
 
+    /// <summary>
+    /// sc.exe exit code when the previous service is deleted but still open somewhere (Services console,
+    /// Event Viewer, Task Manager): Windows only removes it after the last handle is closed.
+    /// </summary>
+    public const int ServiceMarkedForDelete = 1072;
+
+    /// <summary>User-readable message for a failed sc.exe call.</summary>
+    public static string DescribeFailure(string verb, int exitCode, string output) => exitCode switch
+    {
+        ServiceMarkedForDelete =>
+            "Windows has not finished removing the previous service. Close the Services console, Event Viewer and " +
+            "Task Manager, then try again. If it still fails, restart Windows.",
+        _ => $"sc.exe {verb} failed ({exitCode}): {output.Trim()}",
+    };
+
     /// <summary>The service path must be quoted, otherwise "C:\Program Files\..." is an unquoted-path vulnerability.</summary>
     private static string Quote(string path) => $"\"{path}\"";
 }

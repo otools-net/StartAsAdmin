@@ -103,6 +103,11 @@ public abstract partial class WizardViewModel : ObservableObject
         }
     }
 
+#if DEBUG
+    /// <summary>Debug-only (screenshots): shows a step without validating the ones before it.</summary>
+    internal Task ShowStepForPreviewAsync(int index) => GoToAsync(index);
+#endif
+
     private async Task GoToAsync(int index)
     {
         CurrentStep.IsActive = false;

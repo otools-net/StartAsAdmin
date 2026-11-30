@@ -59,7 +59,9 @@ public sealed partial class ReviewStepViewModel(TaskDraft draft, IStartAsAdminSe
         SummaryLines.Add($"Command: {task.CommandLine}");
         SummaryLines.Add($"Runs as: {task.AccountDisplay}{(task.RunElevated ? " (elevated, no UAC prompt)" : string.Empty)}");
         SummaryLines.Add($"Started by: {(task.LaunchMode == LaunchMode.Service ? "StartAsAdmin service" : "Task Scheduler")}");
-        SummaryLines.Add($"Delay after logon: {DurationFormatter.Format(task.Delay)}");
+        SummaryLines.Add(task.Delay == TimeSpan.Zero
+            ? "Delay after logon: none, starts right away"
+            : $"Delay after logon: {DurationFormatter.Format(task.Delay)}");
         SummaryLines.Add(task.IsEnabled ? "Enabled" : "Disabled (saved but not started)");
     }
 }

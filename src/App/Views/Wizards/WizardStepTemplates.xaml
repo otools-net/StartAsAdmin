@@ -116,7 +116,7 @@
             Icon="{ui:SymbolIcon FolderOpen24}" />
       </Grid>
       <TextBlock Style="{StaticResource FieldLabel}" Text="Name shown in StartAsAdmin" />
-      <ui:TextBox PlaceholderText="Core Temp" Text="{Binding Draft.Name, UpdateSourceTrigger=PropertyChanged}" />
+      <ui:TextBox PlaceholderText="Hardware monitor" Text="{Binding Draft.Name, UpdateSourceTrigger=PropertyChanged}" />
       <TextBlock Style="{StaticResource FieldLabel}" Text="Arguments (optional)" />
       <ui:TextBox PlaceholderText="/min" Text="{Binding Draft.Arguments, UpdateSourceTrigger=PropertyChanged}" />
       <TextBlock Style="{StaticResource FieldLabel}" Text="Working folder (optional — defaults to the program's folder)" />
@@ -190,7 +190,7 @@
           Minimum="0"
           SmallChange="5"
           Value="{Binding Draft.DelaySeconds, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
-      <TextBlock Margin="0,8,0,16" Style="{StaticResource Caption}" Text="10–30 seconds is a good choice for monitoring tools such as Core Temp." />
+      <TextBlock Margin="0,8,0,16" Style="{StaticResource Caption}" Text="0 starts it right after logon. Increase it if logon feels slow." />
       <CheckBox Content="Start this program at logon" IsChecked="{Binding Draft.IsEnabled}" />
     </StackPanel>
   </DataTemplate>

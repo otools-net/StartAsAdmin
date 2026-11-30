@@ -8,7 +8,7 @@ public sealed class TimingStepViewModel(TaskDraft draft) : WizardStepViewModel
     public override string Title => "Timing";
 
     public override string Description =>
-        "Wait a few seconds after logon so Windows can settle. Programs with a longer delay start later and make logon feel faster.";
+        "0 starts the program as soon as you sign in. Add a delay for programs you do not need right away; they start later and make logon feel faster.";
 
     public TaskDraft Draft { get; } = draft;
 

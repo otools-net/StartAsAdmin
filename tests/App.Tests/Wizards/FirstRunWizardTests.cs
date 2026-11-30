@@ -127,8 +127,8 @@ public sealed class FirstRunWizardTests
         var count = await step.ImportSelectedAsync(_service, @".\Admin");
 
         Assert.Equal(2, count);
-        await _service.Received(1).SaveTaskAsync(Arg.Is<ManagedTask>(t => t.Name == "A" && t.Delay == TimeSpan.FromSeconds(10) && t.AccountName == @".\Admin"));
-        await _service.Received(1).SaveTaskAsync(Arg.Is<ManagedTask>(t => t.Name == "B" && t.Delay == TimeSpan.FromSeconds(15) && t.Order == 1));
+        await _service.Received(1).SaveTaskAsync(Arg.Is<ManagedTask>(t => t.Name == "A" && t.Delay == TimeSpan.Zero && t.AccountName == @".\Admin" && t.ImportedFrom == first));
+        await _service.Received(1).SaveTaskAsync(Arg.Is<ManagedTask>(t => t.Name == "B" && t.Delay == TimeSpan.FromSeconds(5) && t.Order == 1));
         await _catalog.Received(1).SetEnabledAsync(first, false);
         await _catalog.Received(1).SetEnabledAsync(second, false);
     }

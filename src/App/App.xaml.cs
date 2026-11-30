@@ -20,7 +20,21 @@ public partial class App
         Views.Behaviors.MouseWheelScrollRouter.Register();
         var session = CreateSession(AppArguments.Parse(e.Args));
         var builder = Host.CreateApplicationBuilder();
+#if DEBUG
+        var screenshotFolder = Diagnostics.ScreenshotRunner.GetOutputFolder(e.Args);
+        if (screenshotFolder is not null)
+        {
+            // Sample data only: an administrator-mode session with a generic account name.
+            session = session with { ProcessAccountName = @"PC\Admin", IsElevated = true, StartAction = StartAction.None };
+        }
+#endif
         builder.Services.AddStartAsAdminApp(session);
+#if DEBUG
+        if (screenshotFolder is not null)
+        {
+            Diagnostics.DemoData.AddDemoData(builder.Services, TimeProvider.System);
+        }
+#endif
         _host = builder.Build();
         await _host.StartAsync();
 
@@ -34,6 +48,12 @@ public partial class App
         if (Diagnostics.SmokeTestRunner.IsRequested(e.Args))
         {
             await Diagnostics.SmokeTestRunner.RunAsync(services, mainWindow);
+            return;
+        }
+
+        if (screenshotFolder is not null)
+        {
+            await Diagnostics.ScreenshotRunner.RunAsync(services, mainWindow, screenshotFolder);
             return;
         }
 #endif
@@ -80,6 +100,10 @@ public partial class App
             new System.Diagnostics.TextWriterTraceListener(bindingLog) { TraceOutputOptions = System.Diagnostics.TraceOptions.DateTime });
         System.Diagnostics.Trace.AutoFlush = true;
     }
+
+    /// <summary>Writes a handled problem to the error log (the user is not interrupted).</summary>
+    internal static void LogError(string context, Exception exception) =>
+        WriteErrorLog(new InvalidOperationException(context, exception));
 
     private static void WriteErrorLog(Exception exception)
     {

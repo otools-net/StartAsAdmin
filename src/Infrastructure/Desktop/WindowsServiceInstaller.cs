@@ -5,7 +5,7 @@ using Otools.Net.StartAsAdmin.Core;
 namespace Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
 /// <summary>Installs the service with sc.exe after copying the binaries to Program Files.</summary>
-public sealed class WindowsServiceInstaller(string sourceFolder) : IServiceInstaller
+public sealed class WindowsServiceInstaller(IInstallPayload payload) : IServiceInstaller
 {
     private static readonly TimeSpan _statusTimeout = TimeSpan.FromSeconds(30);
 
@@ -41,7 +41,7 @@ public sealed class WindowsServiceInstaller(string sourceFolder) : IServiceInsta
             await StopAsync(cancellationToken).ConfigureAwait(false);
         }
 
-        CopyBinaries();
+        payload.DeployTo(InstallFolder);
         var registration = wasInstalled
             ? ServiceControlCommands.UpdatePath(InstalledServiceExecutable)
             : ServiceControlCommands.Create(InstalledServiceExecutable);
@@ -52,15 +52,21 @@ public sealed class WindowsServiceInstaller(string sourceFolder) : IServiceInsta
         await StartAsync(cancellationToken).ConfigureAwait(false);
     }
 
-    public async Task UninstallAsync(CancellationToken cancellationToken)
+    /// <summary>
+    /// Removes the service and everything <see cref="InstallAsync"/> created. Safe to run again: steps
+    /// whose target is already gone are skipped.
+    /// </summary>
+    public async Task<InstallFolderRemoval> UninstallAsync(CancellationToken cancellationToken)
     {
-        if (GetState() == ServiceState.NotInstalled)
+        if (GetState() != ServiceState.NotInstalled)
         {
-            return;
+            await StopAsync(cancellationToken).ConfigureAwait(false);
+            await RunServiceControlAsync(ServiceControlCommands.Delete(), cancellationToken).ConfigureAwait(false);
         }
 
-        await StopAsync(cancellationToken).ConfigureAwait(false);
-        await RunServiceControlAsync(ServiceControlCommands.Delete(), cancellationToken).ConfigureAwait(false);
+        StartMenuShortcut.Delete();
+        DeleteEventLogSource();
+        return await InstallFolderRemover.RemoveAsync(InstallFolder, AppContext.BaseDirectory, cancellationToken).ConfigureAwait(false);
     }
 
     public Task StartAsync(CancellationToken cancellationToken) =>
@@ -82,16 +88,13 @@ public sealed class WindowsServiceInstaller(string sourceFolder) : IServiceInsta
     private static ServiceController? FindController() =>
         ServiceController.GetServices().FirstOrDefault(s => s.ServiceName == ServiceIdentity.ServiceName);
 
-    private void CopyBinaries()
+    /// <summary>The service's event-log source is registered on its first log entry (Application log).</summary>
+    private static void DeleteEventLogSource()
     {
-        var source = Path.GetFullPath(sourceFolder);
-        var target = Path.GetFullPath(InstallFolder);
-        if (string.Equals(source.TrimEnd('\\'), target.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
+        if (EventLog.SourceExists(ServiceIdentity.ServiceName))
         {
-            return;
+            EventLog.DeleteEventSource(ServiceIdentity.ServiceName);
         }
-
-        DirectoryCopier.Copy(source, target);
     }
 
     private static async Task RunServiceControlAsync(IReadOnlyList<string> arguments, CancellationToken cancellationToken)
@@ -107,7 +110,7 @@ public sealed class WindowsServiceInstaller(string sourceFolder) : IServiceInsta
         await process.WaitForExitAsync(cancellationToken).ConfigureAwait(false);
         if (process.ExitCode != 0)
         {
-            throw new InvalidOperationException($"sc.exe {arguments[0]} failed ({process.ExitCode}): {output.Trim()}");
+            throw new InvalidOperationException(ServiceControlCommands.DescribeFailure(arguments[0], process.ExitCode, output));
         }
     }
 }

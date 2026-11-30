@@ -13,7 +13,7 @@ public sealed class InfoStepViewModel(string title, string description, IReadOnl
         "Welcome",
         "StartAsAdmin starts your admin tools at logon without asking for the admin password.",
         [
-            "You normally sign in with a standard account. Programs such as Core Temp need administrator rights, so Windows asks for the Admin password at every logon.",
+            "You normally sign in with a standard account. Programs such as hardware monitors or fan controllers need administrator rights, so Windows asks for the Admin password at every logon.",
             "StartAsAdmin fixes that: a small Windows service starts those programs for you, already elevated, so no prompt appears.",
             "This wizard takes about two minutes. You can run it again any time from Settings.",
         ]);

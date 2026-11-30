@@ -6,8 +6,8 @@ namespace Otools.Net.StartAsAdmin.Core.ManagedTasks;
 /// <summary>Creates managed tasks with sensible defaults.</summary>
 public static class ManagedTaskFactory
 {
-    /// <summary>Default delay after logon: lets the desktop settle before admin tools start.</summary>
-    public static readonly TimeSpan DefaultDelay = TimeSpan.FromSeconds(10);
+    /// <summary>Default delay after logon: start right away. Users can add a delay per task.</summary>
+    public static readonly TimeSpan DefaultDelay = TimeSpan.Zero;
 
     /// <summary>
     /// Converts an existing startup entry into a task that runs elevated as <paramref name="adminAccount"/>
@@ -28,7 +28,18 @@ public static class ManagedTaskFactory
             RunElevated = true,
             LaunchMode = LaunchMode.Service,
             Delay = delay,
+            ImportedFrom = WillBeTurnedOff(entry) ? entry : null,
         };
+    }
+
+    /// <summary>
+    /// True when converting the entry turns the original off. Only those are remembered: an entry that
+    /// was already off (or cannot be turned off) must not be switched on when the service is uninstalled.
+    /// </summary>
+    public static bool WillBeTurnedOff(StartupEntry entry)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        return entry is { CanDisable: true, IsEnabled: true };
     }
 
     /// <summary>Delays for several imported tasks: the default delay, then 5 s apart so they do not start all at once.</summary>

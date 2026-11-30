@@ -1,0 +1,18 @@
+<!-- StartAsAdmin app icon (master, used for 32 px and up). Green tile with a power symbol whose stem
+     is an upward arrow: the app starts programs with Windows, with elevated rights.
+     StartAsAdmin.small.svg is the bolder variant for 16-24 px. The .ico/.png next to this file are
+     generated from the same geometry by build/make-icon.ps1. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tile" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="url(#tile)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M177.15 115.59 A60 60 0 1 1 78.85 115.59" stroke-width="22"/>
+    <path d="M128 146 V84" stroke-width="22"/>
+  </g>
+  <path d="M128 34 L156 80 H100 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+</svg>

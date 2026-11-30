@@ -33,7 +33,10 @@ dotnet build Otools.Net.StartAsAdmin.slnx -c Release # zero-warning gate
 dotnet test --solution Otools.Net.StartAsAdmin.slnx   # Microsoft.Testing.Platform runner (global.json)
 ./build/smoke-test.ps1                                # Debug UI smoke test: renders all pages + wizard steps, reports binding errors
 ./build/publish.ps1 [-SelfContained]                  # artifacts/publish/StartAsAdmin (app + service\ + Help\)
+./build/publish.ps1 -Portable [-SelfContained]        # artifacts/publish/StartAsAdmin-portable/StartAsAdmin.exe (single file)
 bash build/diag.sh <project|slnx>                     # build and print unique warnings/errors only
+./build/package-release.ps1 [-SkipSelfContained]          # artifacts/release: versioned exe + zip + SHA256SUMS (what a release publishes)
+./agents/tools/screenshots.ps1                        # refresh README screenshots in docs/images (sample data)
 ```
 
 Verifying UI changes without seeing the screen: after a Debug build run `./build/smoke-test.ps1`. It exits
@@ -51,6 +54,8 @@ non-zero and prints `logs\binding-errors.log` / `app-errors.log` if any binding 
 | Security model | [agents/architecture/security.md](agents/architecture/security.md) |
 | Coding standards / Sonar | [agents/conventions/coding-standards.md](agents/conventions/coding-standards.md) |
 | Git workflow | [agents/conventions/git-workflow.md](agents/conventions/git-workflow.md) |
+| Versioning (SemVer from git tags), CI and releases | [agents/conventions/versioning.md](agents/conventions/versioning.md) |
+| Reusable agent tools (screenshots, …) — new tools go here | [agents/tools/](agents/tools/README.md) |
 | Startup sources (registry, folders, tasks) | [agents/domain/startup-sources.md](agents/domain/startup-sources.md) |
 | Architecture decisions | [agents/decisions/](agents/decisions/) |
 | User documentation | [README.md](README.md), [docs/user-guide/](docs/user-guide/) |

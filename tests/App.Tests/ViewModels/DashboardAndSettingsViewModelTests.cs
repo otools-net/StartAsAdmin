@@ -14,6 +14,9 @@ public sealed class DashboardAndSettingsViewModelTests
 {
     private static readonly DateTimeOffset _now = new(2026, 11, 30, 12, 0, 0, TimeSpan.Zero);
     private readonly IStartAsAdminService _service = Substitute.For<IStartAsAdminService>();
+    private readonly IServiceUninstaller _uninstaller = Substitute.For<IServiceUninstaller>();
+    private readonly IDialogService _dialogs = Substitute.For<IDialogService>();
+    private readonly IShellService _shell = Substitute.For<IShellService>();
 
     [Fact]
     public async Task Dashboard_Load_FillsKpisAndCharts()
@@ -105,13 +108,100 @@ public sealed class DashboardAndSettingsViewModelTests
         var themes = Substitute.For<IAppThemeService>();
         var settings = Substitute.For<ISettingsService>();
         settings.Current.Returns(new AppSettings());
-        var vm = new SettingsViewModel(settings, themes, Substitute.For<IServiceInstaller>(), _service,
-            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), AppTestData.ElevatedSession);
+        var vm = new SettingsViewModel(settings, themes, Substitute.For<IServiceInstaller>(), Substitute.For<IServiceUninstaller>(), _service,
+            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), _shell, AppTestData.ElevatedSession);
 
         vm.Theme = AppThemePreference.Dark;
 
         themes.Received(1).Apply(AppThemePreference.Dark);
         settings.Received(1).Update(Arg.Any<Func<AppSettings, AppSettings>>());
+    }
+
+    [Fact]
+    public async Task Settings_Uninstall_Cancelled_ChangesNothing()
+    {
+        var (vm, _, _) = CreateSettings(ServiceState.Running);
+        var imported = new[] { AppTestData.Entry() };
+        _uninstaller.GetImportedEntriesAsync().Returns(imported);
+        _dialogs.AskUninstallOptionsAsync(1).Returns((UninstallOptions?)null);
+
+        await vm.UninstallServiceCommand.ExecuteAsync(null);
+
+        await _uninstaller.DidNotReceiveWithAnyArgs().UninstallAsync(default!, default!, default);
+    }
+
+    [Fact]
+    public async Task Settings_Uninstall_PassesChoicesAndReportsProblems()
+    {
+        var (vm, _, notifications) = CreateSettings(ServiceState.Running);
+        var imported = new[] { AppTestData.Entry() };
+        var options = new UninstallOptions(RestoreStartupEntries: true, DeleteData: false);
+        _uninstaller.GetImportedEntriesAsync().Returns(imported);
+        _dialogs.AskUninstallOptionsAsync(1).Returns(options);
+        _uninstaller.UninstallAsync(options, imported, Arg.Any<CancellationToken>())
+            .Returns(new UninstallReport { StartupEntriesRestored = 1, Problems = ["Remove the Task Scheduler tasks: denied"] });
+
+        await vm.UninstallServiceCommand.ExecuteAsync(null);
+
+        notifications.Received(1).ShowSuccess("StartAsAdmin uninstalled", Arg.Is<string>(s => s.Contains("1 original startup entry turned back on", StringComparison.Ordinal)));
+        await _dialogs.Received(1).ShowErrorAsync("Some clean-up steps failed", Arg.Is<string>(s => s.Contains("denied", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public async Task Settings_Uninstall_UnreadableTaskList_StillOffersUninstallWithoutRestore()
+    {
+        var (vm, _, notifications) = CreateSettings(ServiceState.Running);
+        _uninstaller.GetImportedEntriesAsync().ThrowsAsync(new UnauthorizedAccessException());
+
+        await vm.UninstallServiceCommand.ExecuteAsync(null);
+
+        notifications.Received(1).ShowError("Could not read the task list", Arg.Any<string>());
+        await _dialogs.Received(1).AskUninstallOptionsAsync(0);
+    }
+
+    [Fact]
+    public async Task Settings_Uninstall_ServiceRemovalFails_ShowsError()
+    {
+        var (vm, _, notifications) = CreateSettings(ServiceState.Running);
+        _uninstaller.GetImportedEntriesAsync().Returns([]);
+        _dialogs.AskUninstallOptionsAsync(0).Returns(new UninstallOptions(false, false));
+        _uninstaller.UninstallAsync(default!, default!, default).ReturnsForAnyArgs<Task<UninstallReport>>(_ => throw new InvalidOperationException("sc.exe delete failed"));
+
+        await vm.UninstallServiceCommand.ExecuteAsync(null);
+
+        notifications.Received(1).ShowError("Uninstall failed", "sc.exe delete failed");
+        Assert.False(vm.IsBusy);
+    }
+
+    [Fact]
+    public void Settings_About_ListsOtoolsLinksAsHttps()
+    {
+        var (vm, _, _) = CreateSettings(ServiceState.Running);
+
+        Assert.Equal(Uri.UriSchemeHttps, vm.OtoolsPage.Scheme);
+        Assert.NotEmpty(vm.OtherApps);
+        Assert.All(vm.OtherApps, app => Assert.Equal(Uri.UriSchemeHttps, app.Page.Scheme));
+    }
+
+    [Fact]
+    public void Settings_OpenWebPage_OpensThroughShell()
+    {
+        var (vm, _, _) = CreateSettings(ServiceState.Running);
+
+        vm.OpenWebPageCommand.Execute(vm.OtoolsPage);
+
+        _shell.Received(1).OpenWebPage(OtoolsLinks.Organization);
+    }
+
+    [Fact]
+    public void Settings_OpenWebPage_Failure_ShowsError()
+    {
+        var (vm, _, notifications) = CreateSettings(ServiceState.Running);
+        _shell.When(s => s.OpenWebPage(Arg.Any<Uri>())).Do(_ => throw new System.ComponentModel.Win32Exception("no browser"));
+
+        vm.OpenWebPageCommand.Execute(vm.OtoolsPage);
+
+        notifications.Received(1).ShowError("Could not open the web page", "no browser");
     }
 
     private (SettingsViewModel Vm, ISettingsService Settings, INotificationService Notifications) CreateSettings(ServiceState state)
@@ -122,8 +212,8 @@ public sealed class DashboardAndSettingsViewModelTests
         installer.GetState().Returns(state);
         _service.GetCredentialAccountsAsync().Returns([]);
         var notifications = Substitute.For<INotificationService>();
-        var vm = new SettingsViewModel(settings, Substitute.For<IAppThemeService>(), installer, _service,
-            Substitute.For<IDialogService>(), notifications, Substitute.For<IWizardService>(), AppTestData.ElevatedSession);
+        var vm = new SettingsViewModel(settings, Substitute.For<IAppThemeService>(), installer, _uninstaller, _service,
+            _dialogs, notifications, Substitute.For<IWizardService>(), _shell, AppTestData.ElevatedSession);
         return (vm, settings, notifications);
     }
 }

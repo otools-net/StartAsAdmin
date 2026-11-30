@@ -4,6 +4,7 @@
     <Description>LocalSystem service that starts managed tasks at logon without UAC prompts.</Description>
     <UserSecretsId>Otools.Net.StartAsAdmin.Service</UserSecretsId>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\App\Assets\StartAsAdmin.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Infrastructure\Otools.Net.StartAsAdmin.Infrastructure.csproj" />

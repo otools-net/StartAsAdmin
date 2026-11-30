@@ -64,7 +64,7 @@ public sealed record DashboardSnapshot
     private static List<TimingBar> BuildLaunchBars(List<LaunchRecord> launches)
     {
         var bars = launches
-            .Select(r => new { r.TaskName, Value = r.TimeSinceLogon ?? TimeSpan.Zero, r.Succeeded, r.ErrorMessage })
+            .Select(r => new { r.TaskName, Value = r.TimeSinceLogon ?? (r.StartedTime - r.LogonTime) ?? TimeSpan.Zero, r.Succeeded, r.ErrorMessage })
             .OrderByDescending(r => r.Value)
             .ToList();
         var max = bars.Count == 0 ? TimeSpan.Zero : bars.Max(b => b.Value);

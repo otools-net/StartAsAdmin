@@ -9,7 +9,7 @@ public sealed partial class ProgramStepViewModel(TaskDraft draft, IShellService 
     public override string Title => "Program";
 
     public override string Description =>
-        "Choose the program StartAsAdmin should start for you, for example C:\\Program Files\\Core Temp\\Core Temp.exe.";
+        "Choose the program StartAsAdmin should start for you, for example C:\\Program Files\\Hardware Monitor\\Monitor.exe.";
 
     public TaskDraft Draft { get; } = draft;
 

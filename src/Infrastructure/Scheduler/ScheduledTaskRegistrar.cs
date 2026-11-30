@@ -37,6 +37,31 @@ public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduled
         folder?.DeleteTask(TaskNameFor(taskId), exceptionOnNotExists: false);
     }
 
+    /// <summary>
+    /// Deletes every task in <see cref="FolderPath"/>, the folder itself and its <c>\Otools</c> parent when
+    /// that ends up empty. Used on uninstall: these tasks would otherwise keep starting programs at logon.
+    /// </summary>
+    /// <returns>Number of tasks deleted.</returns>
+    public int RemoveAll()
+    {
+        using var folder = TryGetFolder();
+        if (folder is null)
+        {
+            return 0;
+        }
+
+        var names = folder.Tasks.Select(t => t.Name).ToList();
+        foreach (var name in names)
+        {
+            folder.DeleteTask(name, exceptionOnNotExists: false);
+        }
+
+        var parentPath = FolderPath[..FolderPath.LastIndexOf('\\')];
+        taskService.RootFolder.DeleteFolder(FolderPath.TrimStart('\\'), exceptionOnNotExists: false);
+        DeleteFolderIfEmpty(parentPath);
+        return names.Count;
+    }
+
     public void RunNow(Guid taskId)
     {
         using var task = taskService.GetTask($@"{FolderPath}\{TaskNameFor(taskId)}")
@@ -75,6 +100,29 @@ public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduled
 
     private TaskFolder EnsureFolder() =>
         TryGetFolder() ?? taskService.RootFolder.CreateFolder(FolderPath.TrimStart('\\'), exceptionOnExists: false);
+
+    private void DeleteFolderIfEmpty(string path)
+    {
+        TaskFolder? folder;
+        try
+        {
+            folder = taskService.GetFolder(path);
+        }
+        catch (FileNotFoundException)
+        {
+            return;
+        }
+
+        using (folder)
+        {
+            if (folder is null || folder.Tasks.Count > 0 || folder.SubFolders.Count > 0)
+            {
+                return;
+            }
+        }
+
+        taskService.RootFolder.DeleteFolder(path.TrimStart('\\'), exceptionOnNotExists: false);
+    }
 
     private TaskFolder? TryGetFolder()
     {

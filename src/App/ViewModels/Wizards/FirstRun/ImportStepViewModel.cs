@@ -11,7 +11,7 @@ public sealed class ImportStepViewModel(IStartupCatalog catalog) : WizardStepVie
     public override string Title => "Move existing programs";
 
     public override string Description =>
-        "Tick the programs that ask for the admin password at logon (for example Core Temp). They will start through StartAsAdmin instead and their original entry is turned off. You can skip this.";
+        "Tick the programs that ask for the admin password at logon. They will start through StartAsAdmin instead and their original entry is turned off. You can skip this.";
 
     public ObservableCollection<ImportCandidate> Candidates { get; } = [];
 

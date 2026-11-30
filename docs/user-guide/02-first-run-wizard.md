@@ -56,10 +56,10 @@ account, you can leave the field empty.
 ## Step 6 — Move existing programs (optional)
 
 The list shows programs that already start with Windows. Tick the ones that ask for the Admin password at
-logon (for example Core Temp). For each ticked program StartAsAdmin:
+logon. For each ticked program StartAsAdmin:
 
 - creates a managed task running as your Admin account, elevated, through the service;
-- spaces them out (10 s, 15 s, 20 s… after logon) so they do not all start at once;
+- spaces them out (0 s, 5 s, 10 s… after logon) so they do not all start at once;
 - turns the original startup entry **off** (it is not deleted, you can turn it back on).
 
 Tick nothing to skip this step.

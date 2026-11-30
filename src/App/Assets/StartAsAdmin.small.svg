@@ -1,0 +1,17 @@
+<!-- StartAsAdmin app icon, small-size variant (16-24 px frames and the 32 px title-bar PNG).
+     Same design as StartAsAdmin.svg with 2 px strokes at 16 px and a wider ring opening, so the
+     arrowhead stays clear of the ring ends. Generated into the .ico/.png by build/make-icon.ps1. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tile" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="48" fill="url(#tile)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M178.33 133.45 A56 56 0 1 1 77.67 133.45" stroke-width="32"/>
+    <path d="M128 154 V104" stroke-width="32"/>
+  </g>
+  <path d="M128 30 L158 98 H98 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+</svg>

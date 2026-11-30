@@ -75,6 +75,17 @@ public sealed class DashboardSnapshotTests
     }
 
     [Fact]
+    public void Create_LaunchWithoutReadyTime_ShowsItsStartTime()
+    {
+        // Task Scheduler launches have no ready time: the bar shows when the program was started instead of 0.
+        var scheduled = Launch("scheduled", _todayLogon, 0) with { StartedTime = _todayLogon.AddSeconds(30), ReadyTime = null };
+
+        var snapshot = DashboardSnapshot.Create([scheduled], [], [], _now);
+
+        Assert.Equal(TimeSpan.FromSeconds(30), Assert.Single(snapshot.LastLogonBars).Value);
+    }
+
+    [Fact]
     public void Create_BootBarsAreOldestFirstAndLastBootIsNewest()
     {
         var boots = new[]

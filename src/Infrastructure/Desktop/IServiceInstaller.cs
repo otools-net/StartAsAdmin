@@ -11,8 +11,11 @@ public interface IServiceInstaller
     /// <summary>Copies the binaries to <see cref="InstallFolder"/>, registers the service (auto start) and starts it.</summary>
     Task InstallAsync(CancellationToken cancellationToken);
 
-    /// <summary>Stops and unregisters the service. Files and settings are kept.</summary>
-    Task UninstallAsync(CancellationToken cancellationToken);
+    /// <summary>
+    /// Stops and unregisters the service, then removes the Start menu shortcut, the event-log source and
+    /// the <see cref="InstallFolder"/> copy. Task list, history and passwords (ProgramData) are kept.
+    /// </summary>
+    Task<InstallFolderRemoval> UninstallAsync(CancellationToken cancellationToken);
 
     Task StartAsync(CancellationToken cancellationToken);
 

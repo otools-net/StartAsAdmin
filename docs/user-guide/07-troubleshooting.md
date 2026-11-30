@@ -41,6 +41,11 @@ Edit the task and choose **StartAsAdmin service**.
 ## Uninstall completely
 
 1. **Settings → Uninstall** (administrator mode).
-2. Delete `C:\Program Files\Otools\StartAsAdmin` and `C:\ProgramData\Otools\StartAsAdmin`.
-3. Delete the Start menu shortcut *StartAsAdmin* if it is still there.
-4. Turn your programs' original startup entries back on if you want the old behaviour.
+2. Keep **Turn the original startup entries back on** ticked and tick **Also delete the task list, launch
+   history and saved passwords**.
+3. Close StartAsAdmin. The only things left are your own app settings and the backups of deleted startup
+   entries in `%LOCALAPPDATA%\Otools\StartAsAdmin`; delete that folder by hand if you do not need them.
+
+**"Windows has not finished removing the previous service"** when installing right after an uninstall:
+close the Services console, Event Viewer and Task Manager (they keep the old service open), then try
+again, or restart Windows.

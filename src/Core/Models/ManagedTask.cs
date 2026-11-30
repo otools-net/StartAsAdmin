@@ -39,6 +39,12 @@ public sealed record ManagedTask
     /// </summary>
     public bool AllowUntrustedLocation { get; init; }
 
+    /// <summary>
+    /// The Windows startup entry this task replaced and that StartAsAdmin turned off, or null.
+    /// Uninstalling the service offers to turn it back on, so the program still starts afterwards.
+    /// </summary>
+    public StartupEntry? ImportedFrom { get; init; }
+
     /// <summary>Folder used as working directory when the program starts.</summary>
     [JsonIgnore]
     public string EffectiveWorkingDirectory =>

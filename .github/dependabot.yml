@@ -1,0 +1,14 @@
+# Weekly update PRs for GitHub Actions and NuGet packages (central versions in Directory.Packages.props).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      nuget:
+        patterns: ['*']

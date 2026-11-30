@@ -8,4 +8,7 @@ public interface IShellService
 
     /// <summary>Asks the user for an executable. Returns null when cancelled.</summary>
     string? PickExecutable(string? initialPath);
+
+    /// <summary>Opens an https web page in the user's default browser.</summary>
+    void OpenWebPage(Uri page);
 }

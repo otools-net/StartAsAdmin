@@ -17,13 +17,13 @@ Editing needs **administrator mode** and a running service.
 
 Click **Add task**. The wizard has five steps:
 
-1. **Program** — click **Browse…** and pick the program (e.g. `C:\Program Files\Core Temp\Core Temp.exe`).
+1. **Program** — click **Browse…** and pick the program (e.g. `C:\Program Files\Hardware Monitor\Monitor.exe`).
    The name is filled in for you. Add arguments such as `/min` if the program supports them.
 2. **Account** — keep **A specific account** and choose your Admin account. If its password is not stored
    yet, type it here; it is verified with Windows. Keep **Run elevated** ticked.
 3. **Launch mode** — keep **StartAsAdmin service** for anything with a window or tray icon.
    Choose **Task Scheduler** only for background tools (see below).
-4. **Timing** — 10–30 seconds is a good delay for monitoring tools.
+4. **Timing** — the delay after logon. The default 0 starts the program right away; add a few seconds for programs you do not need immediately.
 5. **Review** — check the summary. Leave **Start it now to test** ticked to try it immediately.
    Click **Save task**.
 
@@ -47,7 +47,7 @@ arrows (**↑ / ↓**) decide which starts first.
 | Runs as the signed-in user | yes | no |
 | Timing on the dashboard | start + ready time | start time only |
 
-Task Scheduler runs programs for another account in a hidden session, so a tray app like Core Temp would
+Task Scheduler runs programs for another account in a hidden session, so a tray app would
 run but you would never see it. Use it only for tools without a user interface.
 
 ## Safety check: "a standard user could replace this program"
