@@ -28,6 +28,22 @@ public sealed class MainAndHelpViewModelTests
     }
 
     [Fact]
+    public void Main_DismissSetup_HidesBannerUntilNextRefresh()
+    {
+        var settings = Substitute.For<ISettingsService>();
+        settings.Current.Returns(new AppSettings { FirstRunCompleted = false });
+        var vm = new MainWindowViewModel(AppTestData.ElevatedSession, Substitute.For<IElevationService>(), Substitute.For<IServiceInstaller>(),
+            settings, Substitute.For<IWizardService>(), Substitute.For<INotificationService>());
+        vm.RefreshSetupState();
+
+        vm.DismissSetupCommand.Execute(null);
+        Assert.False(vm.IsSetupRequired);
+
+        vm.RefreshSetupState();
+        Assert.True(vm.IsSetupRequired);
+    }
+
+    [Fact]
     public void Main_ReadOnlyModeExplainsHowToEdit()
     {
         var vm = new MainWindowViewModel(AppTestData.ReadOnlySession, Substitute.For<IElevationService>(), Substitute.For<IServiceInstaller>(),

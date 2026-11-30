@@ -40,6 +40,10 @@ public sealed partial class MainWindowViewModel(
         }
     }
 
+    /// <summary>Hides the "finish setup" banner until the next refresh (it comes back while setup is unfinished).</summary>
+    [RelayCommand]
+    private void DismissSetup() => IsSetupRequired = false;
+
     [RelayCommand]
     private void RunSetup()
     {

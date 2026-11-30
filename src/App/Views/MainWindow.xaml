@@ -38,34 +38,90 @@
         PaneDisplayMode="Left">
       <ui:NavigationView.Header>
         <StackPanel Margin="42,12,42,0">
-          <!--  Read-only vs administrator mode  -->
-          <ui:InfoBar
-              Title="{Binding ModeTitle}"
+          <!--
+            Banners with an action button. WPF-UI's InfoBar neither renders Content nor honours Padding,
+            so these are plain grids that reuse the InfoBar brushes: icon | title + message | action.
+          -->
+
+          <!--  Read-only mode: offer to restart elevated  -->
+          <Border
               Margin="0,0,0,8"
-              IsClosable="False"
-              IsOpen="{Binding IsReadOnly}"
-              Message="{Binding ModeMessage}"
-              Severity="Informational">
-            <ui:Button
-                Appearance="Primary"
-                Command="{Binding RestartElevatedCommand}"
-                Content="Restart as administrator"
-                Icon="{ui:SymbolIcon ShieldKeyhole24}" />
-          </ui:InfoBar>
+              Padding="16,12"
+              Background="{DynamicResource InfoBarInformationalSeverityBackgroundBrush}"
+              BorderBrush="{DynamicResource InfoBarInformationalSeverityBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="4"
+              Visibility="{Binding IsReadOnly, Converter={StaticResource BoolToVisibility}}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <ui:SymbolIcon
+                  Margin="0,0,12,0"
+                  VerticalAlignment="Center"
+                  Filled="True"
+                  Foreground="{DynamicResource SystemFillColorAttentionBrush}"
+                  Symbol="Info24" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock FontWeight="SemiBold" Text="{Binding ModeTitle}" />
+                <TextBlock Text="{Binding ModeMessage}" TextWrapping="Wrap" />
+              </StackPanel>
+              <ui:Button
+                  Grid.Column="2"
+                  Margin="16,0,0,0"
+                  VerticalAlignment="Center"
+                  Appearance="Primary"
+                  Command="{Binding RestartElevatedCommand}"
+                  Content="Restart as administrator"
+                  Icon="{ui:SymbolIcon ShieldKeyhole24}" />
+            </Grid>
+          </Border>
 
           <!--  Setup not finished  -->
-          <ui:InfoBar
-              Title="Finish setting up StartAsAdmin"
+          <Border
               Margin="0,0,0,8"
-              IsClosable="True"
-              IsOpen="{Binding IsSetupRequired}"
-              Message="The service that starts your programs without UAC prompts is not installed yet."
-              Severity="Warning">
-            <ui:Button
-                Command="{Binding RunSetupCommand}"
-                Content="Open setup wizard"
-                Icon="{ui:SymbolIcon Rocket24}" />
-          </ui:InfoBar>
+              Padding="16,12,8,12"
+              Background="{DynamicResource InfoBarWarningSeverityBackgroundBrush}"
+              BorderBrush="{DynamicResource InfoBarWarningSeverityBorderBrush}"
+              BorderThickness="1"
+              CornerRadius="4"
+              Visibility="{Binding IsSetupRequired, Converter={StaticResource BoolToVisibility}}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <ui:SymbolIcon
+                  Margin="0,0,12,0"
+                  VerticalAlignment="Center"
+                  Filled="True"
+                  Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                  Symbol="Warning24" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock FontWeight="SemiBold" Text="Finish setting up StartAsAdmin" />
+                <TextBlock Text="The service that starts your programs without UAC prompts is not installed yet." TextWrapping="Wrap" />
+              </StackPanel>
+              <ui:Button
+                  Grid.Column="2"
+                  Margin="16,0,0,0"
+                  VerticalAlignment="Center"
+                  Command="{Binding RunSetupCommand}"
+                  Content="Open setup wizard"
+                  Icon="{ui:SymbolIcon Rocket24}" />
+              <ui:Button
+                  Grid.Column="3"
+                  Margin="4,0,0,0"
+                  VerticalAlignment="Center"
+                  Appearance="Transparent"
+                  Command="{Binding DismissSetupCommand}"
+                  Icon="{ui:SymbolIcon Dismiss24}"
+                  ToolTip="Hide until next start" />
+            </Grid>
+          </Border>
         </StackPanel>
       </ui:NavigationView.Header>
 
