@@ -17,6 +17,7 @@ public partial class App
     private async void OnStartup(object sender, StartupEventArgs e)
     {
         TraceBindingErrorsInDebugBuilds();
+        Views.Behaviors.MouseWheelScrollRouter.Register();
         var session = CreateSession(AppArguments.Parse(e.Args));
         var builder = Host.CreateApplicationBuilder();
         builder.Services.AddStartAsAdminApp(session);

@@ -7,6 +7,7 @@
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:Otools.Net.StartAsAdmin.App.ViewModels"
     x:Name="Root"
+    ScrollViewer.CanContentScroll="False"
     Title="Startup entries"
     d:DataContext="{d:DesignInstance Type=vm:StartupEntriesViewModel}"
     mc:Ignorable="d">

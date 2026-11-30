@@ -14,6 +14,7 @@
         <ui:ThemesDictionary Theme="Dark" />
         <ui:ControlsDictionary />
         <ResourceDictionary Source="/Views/Styles.xaml" />
+        <ResourceDictionary Source="/Views/MarkdownStyle.xaml" />
       </ResourceDictionary.MergedDictionaries>
 
       <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
