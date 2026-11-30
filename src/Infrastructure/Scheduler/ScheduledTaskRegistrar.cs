@@ -1,0 +1,90 @@
+using Microsoft.Win32.TaskScheduler;
+using Otools.Net.StartAsAdmin.Core.Abstractions;
+using Otools.Net.StartAsAdmin.Core.Models;
+
+namespace Otools.Net.StartAsAdmin.Infrastructure.Scheduler;
+
+/// <summary>
+/// Registers Task Scheduler-mode managed tasks under <see cref="FolderPath"/>. "Run with highest
+/// privileges" plus stored credentials lets Windows start them elevated without a UAC dialog.
+/// </summary>
+public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduledTaskRegistrar
+{
+    /// <summary>Task Scheduler folder that holds every task created by StartAsAdmin.</summary>
+    public const string FolderPath = @"\Otools\StartAsAdmin";
+
+    private const string SystemAccount = "SYSTEM";
+    private const string Author = "Otools StartAsAdmin";
+
+    /// <summary>Name of the scheduled task for a managed task (based on the id so renames keep the link).</summary>
+    public static string TaskNameFor(Guid taskId) => $"StartAsAdmin-{taskId:N}";
+
+    public void Register(ManagedTask task, string? password)
+    {
+        ArgumentNullException.ThrowIfNull(task);
+        var (userId, logonType) = ResolvePrincipal(task, password);
+
+        using var definition = taskService.NewTask();
+        Configure(definition, task);
+        using var folder = EnsureFolder();
+        using var registered = folder.RegisterTaskDefinition(
+            TaskNameFor(task.Id), definition, TaskCreation.CreateOrUpdate, userId, password, logonType);
+    }
+
+    public void Unregister(Guid taskId)
+    {
+        using var folder = TryGetFolder();
+        folder?.DeleteTask(TaskNameFor(taskId), exceptionOnNotExists: false);
+    }
+
+    public void RunNow(Guid taskId)
+    {
+        using var task = taskService.GetTask($@"{FolderPath}\{TaskNameFor(taskId)}")
+            ?? throw new InvalidOperationException("The scheduled task does not exist. Save the task again to recreate it.");
+        using var running = task.Run();
+    }
+
+    /// <summary>Fills a task definition from a managed task. Public for tests.</summary>
+    public static void Configure(TaskDefinition definition, ManagedTask task)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+        ArgumentNullException.ThrowIfNull(task);
+        definition.RegistrationInfo.Author = Author;
+        definition.RegistrationInfo.Description = $"{task.Name} — managed by StartAsAdmin. Edit it in the StartAsAdmin app.";
+        definition.Principal.RunLevel = task.RunElevated ? TaskRunLevel.Highest : TaskRunLevel.LUA;
+        definition.Settings.Enabled = task.IsEnabled;
+        definition.Settings.DisallowStartIfOnBatteries = false;
+        definition.Settings.StopIfGoingOnBatteries = false;
+        definition.Settings.ExecutionTimeLimit = TimeSpan.Zero;
+        definition.Settings.MultipleInstances = TaskInstancesPolicy.IgnoreNew;
+        definition.Triggers.Add(new LogonTrigger { Delay = task.Delay });
+        definition.Actions.Add(new ExecAction(task.ExecutablePath, NullIfEmpty(task.Arguments), task.EffectiveWorkingDirectory));
+    }
+
+    private static (string UserId, TaskLogonType LogonType) ResolvePrincipal(ManagedTask task, string? password) => task.RunAs switch
+    {
+        RunAsAccount.LocalSystem => (SystemAccount, TaskLogonType.ServiceAccount),
+        RunAsAccount.SpecificAccount when !string.IsNullOrEmpty(password) && task.AccountName is not null
+            => (task.AccountName, TaskLogonType.Password),
+        RunAsAccount.SpecificAccount => throw new InvalidOperationException(
+            $"No stored password for '{task.AccountName}'. Add the account in Settings first."),
+        _ => throw new InvalidOperationException("Task Scheduler mode cannot run as the signed-in user. Use Service mode."),
+    };
+
+    private static string? NullIfEmpty(string value) => string.IsNullOrWhiteSpace(value) ? null : value;
+
+    private TaskFolder EnsureFolder() =>
+        TryGetFolder() ?? taskService.RootFolder.CreateFolder(FolderPath.TrimStart('\\'), exceptionOnExists: false);
+
+    private TaskFolder? TryGetFolder()
+    {
+        try
+        {
+            return taskService.GetFolder(FolderPath);
+        }
+        catch (FileNotFoundException)
+        {
+            return null;
+        }
+    }
+}

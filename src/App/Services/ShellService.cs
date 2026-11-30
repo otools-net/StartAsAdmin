@@ -1,0 +1,33 @@
+using System.Diagnostics;
+using Microsoft.Win32;
+
+namespace Otools.Net.StartAsAdmin.App.Services;
+
+/// <summary>Explorer and file dialogs.</summary>
+public sealed class ShellService : IShellService
+{
+    private const string ExecutableFilter = "Programs (*.exe;*.bat;*.cmd)|*.exe;*.bat;*.cmd|All files (*.*)|*.*";
+
+    public void ShowInExplorer(string path)
+    {
+        var explorer = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+        var arguments = File.Exists(path) ? $"/select,\"{path}\"" : $"\"{path}\"";
+        Process.Start(new ProcessStartInfo(explorer, arguments) { UseShellExecute = false });
+    }
+
+    public string? PickExecutable(string? initialPath)
+    {
+        var dialog = new OpenFileDialog
+        {
+            Title = "Choose the program to start",
+            Filter = ExecutableFilter,
+            CheckFileExists = true,
+        };
+        if (!string.IsNullOrWhiteSpace(initialPath) && Directory.Exists(Path.GetDirectoryName(initialPath)))
+        {
+            dialog.InitialDirectory = Path.GetDirectoryName(initialPath);
+        }
+
+        return dialog.ShowDialog() == true ? dialog.FileName : null;
+    }
+}

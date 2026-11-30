@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Description>StartAsAdmin desktop application.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>StartAsAdmin</AssemblyName>
+    <RootNamespace>Otools.Net.StartAsAdmin.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Infrastructure\Otools.Net.StartAsAdmin.Infrastructure.csproj" />
+    <!-- Build-order only: the service binaries are copied into .\service\ after build. -->
+    <ProjectReference Include="..\Service\Otools.Net.StartAsAdmin.Service.csproj"
+                      ReferenceOutputAssembly="false" Private="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Otools.Net.StartAsAdmin.App.Tests" />
+    <!-- WPF projects do not import System.IO implicitly (clash with System.Windows.Shapes.Path). -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="WPF-UI" />
+    <PackageReference Include="MdXaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\docs\user-guide\*.md" Link="Help\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CopyServiceBinaries" AfterTargets="Build">
+    <ItemGroup>
+      <ServiceBinaries Include="..\Service\bin\$(Configuration)\$(TargetFramework)\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ServiceBinaries)"
+          DestinationFiles="@(ServiceBinaries->'$(OutDir)service\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

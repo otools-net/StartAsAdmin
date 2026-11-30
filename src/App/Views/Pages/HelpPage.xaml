@@ -1,0 +1,42 @@
+<Page
+    x:Class="Otools.Net.StartAsAdmin.App.Views.Pages.HelpPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:mdxam="clr-namespace:MdXaml;assembly=MdXaml"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    xmlns:vm="clr-namespace:Otools.Net.StartAsAdmin.App.ViewModels"
+    Title="Help"
+    d:DataContext="{d:DesignInstance Type=vm:HelpViewModel}"
+    mc:Ignorable="d">
+  <Grid Margin="{StaticResource PageMargin}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="260" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <StackPanel Grid.ColumnSpan="2">
+      <TextBlock Style="{StaticResource PageTitle}" Text="Help" />
+      <TextBlock Style="{StaticResource PageSubtitle}" Text="The user guide: setup, managed tasks, startup entries, dashboard and troubleshooting." />
+    </StackPanel>
+
+    <ui:Card Grid.Row="1" Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Stretch">
+      <ListBox
+          DisplayMemberPath="Title"
+          ItemsSource="{Binding Topics}"
+          SelectedItem="{Binding SelectedTopic}" />
+    </ui:Card>
+
+    <ui:Card Grid.Row="1" Grid.Column="1" VerticalAlignment="Stretch" VerticalContentAlignment="Stretch">
+      <mdxam:MarkdownScrollViewer
+          Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+          Markdown="{Binding Content}"
+          VerticalScrollBarVisibility="Auto" />
+    </ui:Card>
+  </Grid>
+</Page>

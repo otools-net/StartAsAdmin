@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Domain models, abstractions and IPC contracts for StartAsAdmin.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Otools.Net.StartAsAdmin.Core.Tests" />
+  </ItemGroup>
+</Project>

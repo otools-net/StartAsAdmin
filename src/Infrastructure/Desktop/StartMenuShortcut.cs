@@ -1,0 +1,52 @@
+using System.Runtime.InteropServices;
+
+namespace Otools.Net.StartAsAdmin.Infrastructure.Desktop;
+
+/// <summary>Creates the "StartAsAdmin" shortcut in the all-users Start menu.</summary>
+public static class StartMenuShortcut
+{
+    private const string ShortcutName = "StartAsAdmin.lnk";
+
+    public static string ShortcutPath =>
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), ShortcutName);
+
+    /// <summary>Best effort: returns false when the shortcut could not be written.</summary>
+    public static bool Create(string targetPath)
+    {
+        var shellType = Type.GetTypeFromProgID("WScript.Shell");
+        if (shellType is null)
+        {
+            return false;
+        }
+
+        dynamic? shell = null;
+        dynamic? shortcut = null;
+        try
+        {
+            shell = Activator.CreateInstance(shellType);
+            shortcut = shell!.CreateShortcut(ShortcutPath);
+            shortcut.TargetPath = targetPath;
+            shortcut.WorkingDirectory = Path.GetDirectoryName(targetPath);
+            shortcut.Description = "Start programs as administrator at logon, without UAC prompts";
+            shortcut.Save();
+            return true;
+        }
+        catch (Exception ex) when (ex is COMException or UnauthorizedAccessException)
+        {
+            return false;
+        }
+        finally
+        {
+            Release(shortcut);
+            Release(shell);
+        }
+    }
+
+    private static void Release(object? comObject)
+    {
+        if (comObject is not null && Marshal.IsComObject(comObject))
+        {
+            Marshal.FinalReleaseComObject(comObject);
+        }
+    }
+}

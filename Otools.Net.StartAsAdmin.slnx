@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/App/Otools.Net.StartAsAdmin.App.csproj" />
+    <Project Path="src/Core/Otools.Net.StartAsAdmin.Core.csproj" />
+    <Project Path="src/Infrastructure/Otools.Net.StartAsAdmin.Infrastructure.csproj" />
+    <Project Path="src/Service/Otools.Net.StartAsAdmin.Service.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/App.Tests/Otools.Net.StartAsAdmin.App.Tests.csproj" />
+    <Project Path="tests/Core.Tests/Otools.Net.StartAsAdmin.Core.Tests.csproj" />
+    <Project Path="tests/Infrastructure.Tests/Otools.Net.StartAsAdmin.Infrastructure.Tests.csproj" />
+    <Project Path="tests/Service.Tests/Otools.Net.StartAsAdmin.Service.Tests.csproj" />
+  </Folder>
+</Solution>
