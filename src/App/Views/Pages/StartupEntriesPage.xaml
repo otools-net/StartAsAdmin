@@ -134,7 +134,11 @@
             </DataTemplate>
           </DataGridTemplateColumn.CellTemplate>
         </DataGridTemplateColumn>
-        <DataGridTemplateColumn Width="Auto" Header="{x:Static res:Strings.Entries_Actions}">
+        <!--
+          Fixed width, not Auto: star columns are laid out before rows are realized, so an Auto column only grows to
+          fit its three buttons afterwards and spills past the grid's right edge. 3 icon buttons (~38px) + gaps + padding.
+        -->
+        <DataGridTemplateColumn Width="140" CanUserResize="False" Header="{x:Static res:Strings.Entries_Actions}">
           <DataGridTemplateColumn.CellTemplate>
             <DataTemplate>
               <StackPanel Orientation="Horizontal">
