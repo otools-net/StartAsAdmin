@@ -1,13 +1,25 @@
 namespace Otools.Net.StartAsAdmin.Infrastructure.Storage;
 
 /// <summary>Locations of the files the service owns.</summary>
-public sealed class DataDirectory(string rootPath)
+/// <param name="rootPath">The data folder.</param>
+/// <param name="vendorFolder">
+/// The parent folder the guard also locks down (<c>%ProgramData%\Otools</c>), or null for a custom
+/// data folder whose parent is not ours to change.
+/// </param>
+public sealed class DataDirectory(string rootPath, string? vendorFolder = null)
 {
+    /// <summary>Prefix of a task list moved aside because it could have been forged.</summary>
+    public const string QuarantinePrefix = "tasks.json.quarantined-";
+
+    private static readonly string _defaultVendorFolder = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Otools");
+
     /// <summary><c>%ProgramData%\Otools\StartAsAdmin</c>.</summary>
-    public static DataDirectory Default { get; } = new(Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Otools", "StartAsAdmin"));
+    public static DataDirectory Default { get; } = new(Path.Combine(_defaultVendorFolder, "StartAsAdmin"), _defaultVendorFolder);
 
     public string RootPath { get; } = rootPath;
+
+    public string? VendorFolder { get; } = vendorFolder;
 
     public string TasksFile => Path.Combine(RootPath, "tasks.json");
 
@@ -19,4 +31,10 @@ public sealed class DataDirectory(string rootPath)
     public string CredentialsFile => Path.Combine(SecureFolder, "credentials.json");
 
     public string LogsFolder => Path.Combine(RootPath, "logs");
+
+    /// <summary>Task lists the guard quarantined that an administrator has not reviewed yet.</summary>
+    public IReadOnlyList<string> FindQuarantinedTaskLists() =>
+        Directory.Exists(RootPath)
+            ? Directory.GetFiles(RootPath, QuarantinePrefix + "*").Order(StringComparer.OrdinalIgnoreCase).ToList()
+            : [];
 }

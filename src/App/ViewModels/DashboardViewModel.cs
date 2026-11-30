@@ -21,6 +21,10 @@ public sealed partial class DashboardViewModel(IStartAsAdminService service, Tim
     [ObservableProperty]
     private string? _errorMessage;
 
+    /// <summary>Shown when the service moved a possibly forged task list aside (see ADR-004).</summary>
+    [ObservableProperty]
+    private string? _quarantineMessage;
+
     [ObservableProperty]
     private string _lastBootText = "—";
 
@@ -59,6 +63,8 @@ public sealed partial class DashboardViewModel(IStartAsAdminService service, Tim
             var tasks = await service.GetTasksAsync();
             var launches = await service.GetLaunchHistoryAsync(HistorySize);
             var boots = await service.GetBootHistoryAsync(BootHistorySize);
+            var status = await service.GetStatusAsync();
+            QuarantineMessage = DescribeQuarantine(status?.QuarantinedTaskLists);
             Apply(DashboardSnapshot.Create(launches, boots, tasks, timeProvider.GetUtcNow()), launches);
         }
         catch (Exception ex) when (ServiceErrors.IsExpected(ex))
@@ -88,6 +94,12 @@ public sealed partial class DashboardViewModel(IStartAsAdminService service, Tim
         OnPropertyChanged(nameof(HasLastLogonBars));
         OnPropertyChanged(nameof(HasBootBars));
     }
+
+    internal static string? DescribeQuarantine(IReadOnlyList<string>? files) =>
+        files is { Count: > 0 }
+            ? $"A standard user may have changed the task list, so the service set it aside and starts nothing from it: {string.Join(", ", files)}. "
+              + "Check your managed tasks and re-create the ones you want. An administrator can delete the quarantined file afterwards to clear this warning."
+            : null;
 
     private static string FormatWhen(DateTimeOffset time) => time.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);
 

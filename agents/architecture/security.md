@@ -13,7 +13,10 @@ The service runs as **LocalSystem** and can start any program as an administrato
    They are verified with `LogonUser` before being stored.
 4. **Install location** — the service binary must live in `%ProgramFiles%` (admin-only write),
    never in the user's profile or a build folder, otherwise the user could replace the SYSTEM binary.
-5. **Data folder** — `%ProgramData%\Otools\StartAsAdmin` is re-ACLed to SYSTEM + Administrators on service start.
+5. **Data folder** — `%ProgramData%\Otools\StartAsAdmin` is re-ACLed to SYSTEM + Administrators on service start
+   by `DataFolderGuard`, which also fixes **owners** (a user who pre-created the folder would otherwise keep
+   control), removes links, locks the `Otools` parent against delete/rename, and quarantines a task list a
+   standard user could have written. See [ADR-004](../decisions/ADR-004-data-folder-integrity.md).
    Uninstall with "delete data" removes it from the elevated app, after the service is stopped:
    `RestrictedFolderDeleter` enables `SeTakeOwnershipPrivilege`, takes ownership of the SYSTEM-only
    `secure\` folder and grants Administrators before deleting — nothing an elevated admin does not already have.

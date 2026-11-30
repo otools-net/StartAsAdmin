@@ -44,6 +44,7 @@ internal static class ServiceComposition
     {
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(data);
+        services.AddSingleton(new DataFolderGuard(data, DataFolderTrust.Default));
         services.AddSingleton<IManagedTaskRepository>(_ => new JsonManagedTaskRepository(data.TasksFile));
         services.AddSingleton<ILaunchHistoryStore>(_ => new SqliteLaunchHistoryStore(data.HistoryDatabase));
         services.AddSingleton<ICredentialVault>(_ => new DpapiCredentialVault(data.CredentialsFile));
@@ -78,7 +79,9 @@ internal static class ServiceComposition
             provider.GetRequiredService<IExecutableTrustChecker>()));
         services.AddSingleton(provider => new ServiceCommandHandler(
             provider.GetRequiredService<ServiceCommandDependencies>(),
-            () => new ServiceStatusInfo(version, startedAt, provider.GetRequiredService<IManagedTaskRepository>().GetAll().Count, data.RootPath),
+            () => new ServiceStatusInfo(
+                version, startedAt, provider.GetRequiredService<IManagedTaskRepository>().GetAll().Count, data.RootPath,
+                data.FindQuarantinedTaskLists()),
             provider.GetRequiredService<TimeProvider>(),
             provider.GetRequiredService<ILogger<ServiceCommandHandler>>()));
     }

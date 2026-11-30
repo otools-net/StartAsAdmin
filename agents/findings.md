@@ -119,3 +119,15 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
   `ApplicationAccentColorManager.Apply(color, theme)` after `ApplicationThemeManager.Apply` for a fixed accent.
 - **Task Scheduler launches have no ready time** (`LaunchRecord.ReadyTime` is null); dashboard bars fall back
   to start time minus logon time instead of showing 0.
+- **Replacing an ACL does not change the owner, and the owner can always rewrite the ACL** (implicit
+  READ_CONTROL + WRITE_DAC). Any user can create folders in `%ProgramData%` and owns them, so a folder a
+  SYSTEM service "secures" by ACL alone may still be controlled by the user who pre-created it.
+  `DataFolderGuard` sets the owner first (needs `SeTakeOwnershipPrivilege` enabled), then the ACL. With
+  .NET, a fresh `FileSecurity`/`DirectorySecurity` persists only the sections you changed, so `SetOwner`
+  alone writes only the owner — needed because WRITE_DAC is not granted until you are the owner.
+- **`%TEMP%` on this kind of machine can grant other specific accounts full control** (inherited ACEs for
+  another local user SID). Security tests that inspect inherited ACLs must work in a sandbox folder with a
+  protected ACL, or they see "untrusted" entries that have nothing to do with the code under test.
+- **Junctions need no privilege** (`mklink /J`), unlike symbolic links: a standard user can plant one, and
+  tests can create one. `File.GetAttributes` reads the link itself; `Directory.Delete(path, false)` on a
+  junction removes only the link.

@@ -45,6 +45,14 @@
           Message="{Binding ErrorMessage}"
           Severity="Warning" />
 
+      <ui:InfoBar
+          Title="Task list quarantined"
+          Margin="{StaticResource SectionSpacing}"
+          IsClosable="False"
+          IsOpen="{Binding QuarantineMessage, Converter={StaticResource NotEmptyToBool}}"
+          Message="{Binding QuarantineMessage}"
+          Severity="Error" />
+
       <!--  KPI tiles  -->
       <UniformGrid Margin="{StaticResource SectionSpacing}" Columns="4">
         <ui:Card Margin="0,0,8,0" VerticalAlignment="Stretch">

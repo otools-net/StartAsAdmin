@@ -19,6 +19,18 @@ Open **Settings → StartAsAdmin service**. If it says *Not installed*, run the 
 | *…is not an administrator, so … cannot run elevated* | Choose your Admin account for this task instead of the signed-in user. |
 | *Windows could not start…* | Check the program path; the program may have been moved or uninstalled. |
 
+## The Dashboard says "Task list quarantined"
+
+When the service starts it checks that only Windows and administrators can change its data folder
+(`C:\ProgramData\Otools\StartAsAdmin`). If a standard user could have changed the task list (for example
+because a program created that folder before StartAsAdmin was installed), the service moves the list aside
+to `tasks.json.quarantined-<date>`, starts nothing from it and repairs the folder permissions.
+
+1. Open **Managed tasks** and re-create the tasks you want. Look at the quarantined file first (as
+   administrator) if you want to see what it contained, and be suspicious of entries you do not recognise.
+2. Delete the quarantined file as administrator to clear the warning.
+3. Consider scanning the PC for malware: something may have tried to get administrator rights.
+
 ## I still get a UAC prompt at logon
 
 The original startup entry is probably still enabled. Open **Startup entries**, find the program and switch

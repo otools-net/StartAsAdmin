@@ -5,7 +5,10 @@ namespace Otools.Net.StartAsAdmin.Infrastructure.Launching;
 /// <summary>Enables the privileges LocalSystem holds but keeps disabled by default.</summary>
 public static class ServicePrivileges
 {
-    /// <summary>Needed by CreateProcessAsUser (assign token, quota) and LoadUserProfile (backup, restore).</summary>
+    /// <summary>
+    /// Needed by CreateProcessAsUser (assign token, quota), LoadUserProfile (backup, restore) and the
+    /// data folder guard (take ownership of objects a standard user created).
+    /// </summary>
     public static IReadOnlyList<string> Required { get; } =
     [
         "SeTcbPrivilege",
@@ -13,6 +16,7 @@ public static class ServicePrivileges
         "SeIncreaseQuotaPrivilege",
         "SeBackupPrivilege",
         "SeRestorePrivilege",
+        "SeTakeOwnershipPrivilege",
     ];
 
     /// <summary>Enables every required privilege. Returns the names that could not be enabled.</summary>

@@ -9,7 +9,7 @@ wizard installs the service · agent env file `agents/local-environment.md`.
 Architecture: see [agents/architecture/overview.md](../agents/architecture/overview.md).
 
 Testing rule: every functionality ships with tests (see AGENTS.md rule 8).
-Current status (2026-11-30): **286 tests passing**, Release build **0 warnings**, UI smoke test passing.
+Current status (2026-11-30): **369 tests passing**, Release build **0 warnings**, UI smoke test passing.
 
 ## Phase 1 — Scaffold
 - [x] Directory.Build.props, Directory.Packages.props (CPM), global.json, .editorconfig, .gitignore
@@ -76,7 +76,26 @@ Current status (2026-11-30): **286 tests passing**, Release build **0 warnings**
 - [ ] First push to GitHub: check the CI run passes on `windows-latest`, then tag `v0.1.0` (or `v1.0.0`) to test the release workflow
 - [ ] Add a LICENSE (sibling Otools.net apps use MIT)
 
+## Phase 8 — Hardening against a local standard-user attacker (ADR-004)
+Threat: a program running as the standard user wants admin rights by adding or changing a managed task.
+- [x] 1. Data folder guard: owners fixed, links removed, `Otools` parent locked against rename, possibly forged
+      task list quarantined; event log + Dashboard alert (`DataFolderGuard`, `SeTakeOwnershipPrivilege`)
+- [ ] 2. Trusted program with harmful arguments (`cmd /c`, `powershell -File`, `rundll32`, `mshta`…): check
+      argument paths and working directory for user-writable files; flag script hosts; mark imports from
+      user-writable startup sources
+- [ ] 3. `AllowUntrustedLocation`: pin SHA-256 or Authenticode signer at save; verify while holding the file
+      open (no write/delete sharing) at launch
+- [ ] 4. Elevated app hijacking: `StartupHookSupport=false`; no `DOTNET_ROOT` redirection (self-contained
+      installed copy or restricted apphost search); elevate only the Program Files copy
+- [ ] 5. Compile the `StartAsAdmin:DataDirectory` override out of Release
+- [ ] 6. Optional: HMAC over the whole task list + rollback counter (key in `secure\`)
+- [ ] 7. Audit log of SaveTask/DeleteTask with caller identity and diff
+
 ## Verification checklist (manual, by the user)
+- [ ] Data folder guard: with the service **uninstalled and `%ProgramData%\Otools` deleted**, as the standard user
+      run `mkdir %ProgramData%\Otools\StartAsAdmin` and `echo [] > %ProgramData%\Otools\StartAsAdmin\tasks.json`,
+      then install the service from the app: event log shows the warnings + "moved to …quarantined-…",
+      Dashboard shows *Task list quarantined*, the folders' owner is SYSTEM, and the user can no longer write there
 - [ ] Visual check of every page in light and dark theme (Help page Markdown colours in dark mode especially)
 - [ ] First-run wizard: "Restart as administrator" resumes at step 3; service installs into Program Files and is running
 - [ ] CoreTemp as Service-mode task (Admin, elevated, 10 s delay): after sign-out/in its tray icon appears, **no UAC dialog**, Task Manager → Details shows user = Admin, Elevated = Yes

@@ -6,12 +6,13 @@ using Otools.Net.StartAsAdmin.Infrastructure.Storage;
 namespace Otools.Net.StartAsAdmin.Service;
 
 /// <summary>
-/// One-time start-up work: secure the data folder, enable privileges, and catch up on a logon that
+/// One-time start-up work: enable privileges, secure the data folder, and catch up on a logon that
 /// happened before the service was running (fast auto-logon after boot).
 /// </summary>
 internal sealed partial class ServiceBootstrapper(
-    DataDirectory dataDirectory,
+    DataFolderGuard dataFolderGuard,
     LogonOrchestrator orchestrator,
+    TimeProvider timeProvider,
     IHostApplicationLifetime applicationLifetime,
     ILogger<ServiceBootstrapper> logger) : IHostedService
 {
@@ -26,18 +27,28 @@ internal sealed partial class ServiceBootstrapper(
             return Task.CompletedTask;
         }
 
-        SecureDataFolder();
+        // Privileges first: the guard needs SeTakeOwnershipPrivilege for objects a user created.
         EnablePrivileges();
+        SecureDataFolder();
         CatchUpOnEarlyLogon();
         return Task.CompletedTask;
     }
 
     public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
+    /// <summary>Runs before the pipe server and the orchestrator read anything (hosted services start in order).</summary>
     private void SecureDataFolder()
     {
-        SecureDirectory.EnsureRestricted(dataDirectory.RootPath, allowAdministrators: true);
-        SecureDirectory.EnsureRestricted(dataDirectory.SecureFolder, allowAdministrators: false);
+        var report = dataFolderGuard.Secure(timeProvider.GetUtcNow());
+        foreach (var finding in report.Findings)
+        {
+            LogDataFolderFinding(finding);
+        }
+
+        if (report.QuarantinedTasksFile is { } quarantined)
+        {
+            LogTaskListQuarantined(quarantined);
+        }
     }
 
     private void EnablePrivileges()
@@ -67,4 +78,10 @@ internal sealed partial class ServiceBootstrapper(
 
     [LoggerMessage(Level = LogLevel.Information, Message = "User already signed in to session {SessionId} shortly after boot; starting logon tasks.")]
     private partial void LogCatchUp(int sessionId);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Data folder was not secure: {Finding}")]
+    private partial void LogDataFolderFinding(string finding);
+
+    [LoggerMessage(Level = LogLevel.Error, Message = "The task list could have been changed by a standard user and was moved to {QuarantinedFile}. No task starts from it. Review it, then re-create the tasks in the app.")]
+    private partial void LogTaskListQuarantined(string quarantinedFile);
 }

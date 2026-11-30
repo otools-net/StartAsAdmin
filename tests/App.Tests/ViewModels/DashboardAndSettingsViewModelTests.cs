@@ -42,6 +42,31 @@ public sealed class DashboardAndSettingsViewModelTests
     }
 
     [Fact]
+    public async Task Dashboard_QuarantinedTaskList_ShowsWarningWithTheFile()
+    {
+        const string quarantined = @"C:\ProgramData\Otools\StartAsAdmin\tasks.json.quarantined-20261130-120000";
+        _service.GetTasksAsync().Returns([]);
+        _service.GetStatusAsync().Returns(new ServiceStatusInfo("1.0", _now, 0, @"C:\data", [quarantined]));
+        var vm = new DashboardViewModel(_service, new FakeTimeProvider(_now));
+
+        await vm.LoadAsync();
+
+        Assert.Contains(quarantined, vm.QuarantineMessage, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Dashboard_NothingQuarantined_ShowsNoWarning()
+    {
+        _service.GetTasksAsync().Returns([]);
+        _service.GetStatusAsync().Returns(new ServiceStatusInfo("1.0", _now, 0, @"C:\data"));
+        var vm = new DashboardViewModel(_service, new FakeTimeProvider(_now));
+
+        await vm.LoadAsync();
+
+        Assert.Null(vm.QuarantineMessage);
+    }
+
+    [Fact]
     public async Task Dashboard_ServiceDown_ShowsError()
     {
         _service.GetTasksAsync().ThrowsAsync(new ServiceUnavailableException("not running"));
