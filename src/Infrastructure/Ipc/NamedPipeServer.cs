@@ -1,4 +1,6 @@
 using System.IO.Pipes;
+using System.Security.Principal;
+using Microsoft.Win32.SafeHandles;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Otools.Net.StartAsAdmin.Core.Ipc;
@@ -95,7 +97,12 @@ public sealed partial class NamedPipeServer(
             {
                 var request = await PipeProtocol.ReadAsync<PipeRequest>(server, timeout.Token).ConfigureAwait(false);
                 var client = PipeClientIdentityResolver.Resolve(server);
-                var response = await handleRequest(request, client, timeout.Token).ConfigureAwait(false);
+
+                // Defence in depth: the handler and everything it starts (Task.Run included) run as the
+                // service's own identity, never as the client (InvalidHandle = the process token).
+                var response = await WindowsIdentity.RunImpersonatedAsync(
+                    SafeAccessTokenHandle.InvalidHandle,
+                    () => handleRequest(request, client, timeout.Token)).ConfigureAwait(false);
                 await PipeProtocol.WriteAsync(server, response, timeout.Token).ConfigureAwait(false);
             }
             catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException or OperationCanceledException or UnauthorizedAccessException)

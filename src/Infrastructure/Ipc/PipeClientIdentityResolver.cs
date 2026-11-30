@@ -12,22 +12,21 @@ public static class PipeClientIdentityResolver
     public static PipeClientIdentity Resolve(NamedPipeServerStream pipe)
     {
         ArgumentNullException.ThrowIfNull(pipe);
-        var userName = "unknown";
-        var isElevatedAdministrator = false;
+        // Impersonate the client only long enough to copy its token. Everything else happens after
+        // RevertToSelf: identity work done while impersonating can leave the client's token in the
+        // async context, and later Task.Run work (the launcher) then ran as the client instead of SYSTEM.
+        WindowsIdentity? identity = null;
+        pipe.RunAsClient(() => identity = WindowsIdentity.GetCurrent(ifImpersonating: true));
 
-        // Impersonate the client briefly: a UAC-filtered token has Administrators as deny-only, so
-        // IsInRole(Administrator) is true only for an elevated administrator.
-        pipe.RunAsClient(() =>
+        using (identity)
         {
-            using var identity = WindowsIdentity.GetCurrent(ifImpersonating: true);
-            if (identity is not null)
-            {
-                userName = identity.Name;
-                isElevatedAdministrator = new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
-            }
-        });
-
-        return new PipeClientIdentity(userName, isElevatedAdministrator, GetClientSession(pipe));
+            // A UAC-filtered token has Administrators as deny-only, so IsInRole(Administrator) is true
+            // only for an elevated administrator.
+            return new PipeClientIdentity(
+                identity?.Name ?? "unknown",
+                identity is not null && new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator),
+                GetClientSession(pipe));
+        }
     }
 
     private static int GetClientSession(NamedPipeServerStream pipe) =>

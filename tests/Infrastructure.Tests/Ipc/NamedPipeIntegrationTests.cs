@@ -80,6 +80,37 @@ public sealed class NamedPipeIntegrationTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task Handler_NeverRunsUnderTheClientsImpersonationToken()
+    {
+        // Regression: the launcher (Task.Run inside the handler) ran as the pipe client and could not read
+        // the SYSTEM-only credential vault. Handlers must run as the service's own identity.
+        var server = new NamedPipeServer(
+            _pipeName,
+            async (_, _, _) =>
+            {
+                var here = ImpersonationLevelOfCurrentThread();
+                var inTaskRun = await Task.Run(ImpersonationLevelOfCurrentThread, CancellationToken.None);
+                return PipeResponse.Ok($"{here}|{inTaskRun}");
+            },
+            NullLogger<NamedPipeServer>.Instance,
+            SecurityForCurrentUser());
+        _serverTask = server.RunAsync(_serverStop.Token);
+        var transport = new NamedPipeTransport(_pipeName, verifyServerOwner: false, TimeSpan.FromSeconds(5));
+
+        for (var i = 0; i < 5; i++)
+        {
+            var response = await transport.SendAsync(new PipeRequest(PipeCommand.GetStatus), Token);
+            Assert.Equal($"{TokenImpersonationLevel.None}|{TokenImpersonationLevel.None}", response.GetPayload<string>());
+        }
+    }
+
+    private static TokenImpersonationLevel ImpersonationLevelOfCurrentThread()
+    {
+        using var identity = WindowsIdentity.GetCurrent();
+        return identity.ImpersonationLevel;
+    }
+
+    [Fact]
     public async Task Server_HandlesSeveralClientsInSequence()
     {
         var calls = 0;

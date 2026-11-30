@@ -19,3 +19,7 @@ The service runs as **LocalSystem** and can start any program as an administrato
    `FirstPipeInstance` (fails and logs if the name is taken), and the app (`NamedPipeTransport`) refuses
    any pipe whose **owner** is not SYSTEM or Administrators (`PipeSecurityFactory.IsTrustedServerOwner`).
    Clients get `ReadPermissions` so they can read the owner, but never `CreateNewInstance`.
+7. **No work under the client's token** — the service impersonates a pipe client only to copy its token
+   (`PipeClientIdentityResolver`), and runs every request handler under the process identity
+   (`WindowsIdentity.RunImpersonatedAsync(SafeAccessTokenHandle.InvalidHandle, …)` in `NamedPipeServer`).
+   Otherwise async work started by a handler can inherit the caller's identity (see findings.md).
