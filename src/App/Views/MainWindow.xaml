@@ -77,7 +77,7 @@
                   Grid.Column="2"
                   Margin="16,0,0,0"
                   VerticalAlignment="Center"
-                  Appearance="Primary"
+                  Style="{StaticResource ElevateButton}"
                   Command="{Binding RestartElevatedCommand}"
                   Content="{x:Static res:Strings.Common_RestartAsAdministrator}"
                   Icon="{ui:SymbolIcon ShieldKeyhole24}" />
@@ -169,6 +169,32 @@
     <ui:SnackbarPresenter
         x:Name="SnackbarPresenter"
         Grid.Row="1"
-        VerticalAlignment="Bottom" />
+        VerticalAlignment="Bottom">
+      <ui:SnackbarPresenter.Resources>
+        <!--
+          The snackbar's close button takes the snackbar's Appearance (Danger, Success). WPF-UI draws those buttons
+          as a transparent box with the gradient elevation border and no hover, which looks like a second, odd
+          button. Make it a plain icon button with a subtle hover instead.
+        -->
+        <Style BasedOn="{StaticResource {x:Type ui:Button}}" TargetType="{x:Type ui:Button}">
+          <Style.Triggers>
+            <Trigger Property="Appearance" Value="Danger">
+              <Setter Property="BorderBrush" Value="Transparent" />
+              <Setter Property="MouseOverBorderBrush" Value="Transparent" />
+              <Setter Property="PressedBorderBrush" Value="Transparent" />
+              <Setter Property="MouseOverBackground" Value="#26FFFFFF" />
+              <Setter Property="PressedBackground" Value="#14FFFFFF" />
+            </Trigger>
+            <Trigger Property="Appearance" Value="Success">
+              <Setter Property="BorderBrush" Value="Transparent" />
+              <Setter Property="MouseOverBorderBrush" Value="Transparent" />
+              <Setter Property="PressedBorderBrush" Value="Transparent" />
+              <Setter Property="MouseOverBackground" Value="#26FFFFFF" />
+              <Setter Property="PressedBackground" Value="#14FFFFFF" />
+            </Trigger>
+          </Style.Triggers>
+        </Style>
+      </ui:SnackbarPresenter.Resources>
+    </ui:SnackbarPresenter>
   </Grid>
 </ui:FluentWindow>

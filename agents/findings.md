@@ -194,3 +194,9 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
   not hit-testable, so `DragOver` stops firing between cards and the drop line flickers. `DragReorder` sets
   `Transparent` when no background is set. It also skips presses that start on a `ButtonBase` (WPF-UI's
   `ToggleSwitch` is one) or a text box, so the buttons on a card still click normally.
+- **WPF-UI 4.3 `ui:Button` with `Appearance` Danger, Success, Caution or Info is a transparent box** with the
+  gradient elevation border and no hover colour; only Primary, Secondary, Dark and Light are filled. The
+  Snackbar's close button takes the snackbar's `Appearance`, so it looked odd: `MainWindow.xaml` restyles it in
+  `SnackbarPresenter.Resources`. The appearance brushes come from *template* triggers, which win over style
+  setters but lose to *style* triggers, so a custom-coloured button sets its brushes in a style trigger
+  (see `ElevateButton` in `App.xaml`).

@@ -17,6 +17,32 @@
         <ResourceDictionary Source="/Views/MarkdownStyle.xaml" />
       </ResourceDictionary.MergedDictionaries>
 
+      <!--
+        "Restart as administrator": the one action that unlocks the app, so it stands out in amber, the colour of
+        the Windows UAC shield. WPF-UI's template triggers for Appearance win over style setters, so the brushes
+        are set in a style trigger (which outranks template triggers).
+      -->
+      <Style
+          x:Key="ElevateButton"
+          BasedOn="{StaticResource {x:Type ui:Button}}"
+          TargetType="{x:Type ui:Button}">
+        <Setter Property="Appearance" Value="Caution" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Padding" Value="14,7,14,8" />
+        <Style.Triggers>
+          <Trigger Property="Appearance" Value="Caution">
+            <Setter Property="Background" Value="#FFB900" />
+            <Setter Property="MouseOverBackground" Value="#FFC83D" />
+            <Setter Property="PressedBackground" Value="#E6A700" />
+            <Setter Property="Foreground" Value="#1A1A1A" />
+            <Setter Property="PressedForeground" Value="#3A3A3A" />
+            <Setter Property="BorderBrush" Value="#D99D00" />
+            <Setter Property="MouseOverBorderBrush" Value="#D99D00" />
+            <Setter Property="PressedBorderBrush" Value="#C48E00" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+
       <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
       <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
       <converters:NotEmptyToBooleanConverter x:Key="NotEmptyToBool" />

@@ -55,7 +55,7 @@
         <TextBlock Style="{StaticResource BodyText}" Text="{x:Static res:Strings.Step_StartAsAdminRestartsAdministratorRightsWindows}" />
         <ui:Button
             Margin="0,8,0,0"
-            Appearance="Primary"
+            Style="{StaticResource ElevateButton}"
             Command="{Binding RestartCommand}"
             Content="{x:Static res:Strings.Common_RestartAsAdministrator}"
             Icon="{ui:SymbolIcon ShieldKeyhole24}" />
