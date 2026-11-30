@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using Otools.Net.StartAsAdmin.Core;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 using Otools.Net.StartAsAdmin.Core.Models;
 
@@ -8,9 +9,9 @@ namespace Otools.Net.StartAsAdmin.Infrastructure.Startup;
 /// <summary>Keeps a JSON copy (and the shortcut file) of every deleted startup entry, so deletes can be undone by hand.</summary>
 public sealed class StartupEntryBackup(string backupFolder, TimeProvider timeProvider)
 {
-    /// <summary><c>%LOCALAPPDATA%\Otools\StartAsAdmin\Backups</c>.</summary>
+    /// <summary><c>%LOCALAPPDATA%\Otools.net\StartAsAdmin\Backups</c>.</summary>
     public static string DefaultFolder { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Otools", "StartAsAdmin", "Backups");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), ServiceIdentity.VendorFolderName, "StartAsAdmin", "Backups");
 
     public string Save(StartupEntry entry)
     {

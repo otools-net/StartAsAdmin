@@ -1,6 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
@@ -21,11 +23,11 @@ public sealed partial class MainWindowViewModel(
 
     public bool IsReadOnly => !session.IsElevated;
 
-    public string ModeTitle => session.IsElevated ? "Administrator mode" : "Read-only mode";
+    public string ModeTitle => session.IsElevated ? Strings.Main_ModeAdminTitle : Strings.Main_ModeReadOnlyTitle;
 
     public string ModeMessage => session.IsElevated
-        ? $"Running as {session.ProcessAccountName}. You can change startup entries and managed tasks."
-        : "You can look around. To change anything, restart StartAsAdmin as administrator (asks for the admin password once).";
+        ? UiText.Format(Strings.Main_ModeAdminMessage, session.ProcessAccountName)
+        : Strings.Main_ModeReadOnlyMessage;
 
     /// <summary>
     /// Shown in administrator mode when the environment could have loaded foreign code into this process
@@ -33,9 +35,7 @@ public sealed partial class MainWindowViewModel(
     /// </summary>
     public string? EnvironmentWarning =>
         session.IsElevated && session.RiskyEnvironmentVariables is { Count: > 0 } names
-            ? $"These environment variables can make Windows load extra code into StartAsAdmin while it runs as administrator: "
-              + $"{string.Join(", ", names)}. If you did not set them yourself, remove them (System Properties → Environment Variables), "
-              + "close StartAsAdmin and scan the PC for malware before changing tasks."
+            ? UiText.Format(Strings.Main_EnvironmentWarning, string.Join(", ", names))
             : null;
 
     /// <summary>Recomputes whether the service still needs to be installed or the wizard finished.</summary>
@@ -47,7 +47,7 @@ public sealed partial class MainWindowViewModel(
     {
         if (!elevation.RestartElevated(StartAction.None))
         {
-            notifications.ShowError("Still read-only", "The administrator prompt was cancelled.");
+            notifications.ShowError(Strings.Main_StillReadOnly, Strings.Common_PromptCancelled);
         }
     }
 

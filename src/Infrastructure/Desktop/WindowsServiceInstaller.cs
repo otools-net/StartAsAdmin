@@ -10,7 +10,7 @@ public sealed class WindowsServiceInstaller(IInstallPayload payload) : IServiceI
     private static readonly TimeSpan _statusTimeout = TimeSpan.FromSeconds(30);
 
     public string InstallFolder { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Otools", "StartAsAdmin");
+        Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), ServiceIdentity.VendorFolderName, "StartAsAdmin");
 
     private string InstalledServiceExecutable =>
         Path.Combine(InstallFolder, ServiceIdentity.BinariesFolderName, ServiceIdentity.ExecutableName);

@@ -17,7 +17,7 @@ This page lists everything Windows starts at logon, from all the usual places:
   Use this for programs that ask for the Admin password at logon.
 - **Show in Explorer** (folder icon) — opens the shortcut's folder or the file's location.
 - **Delete** — removes the entry. A backup (a small `.json` file, plus a copy of the shortcut) is saved to
-  `%LOCALAPPDATA%\Otools\StartAsAdmin\Backups` so you can restore it by hand.
+  `%LOCALAPPDATA%\Otools.net\StartAsAdmin\Backups` so you can restore it by hand.
 
 Use **Search** and the **source filter** to find entries quickly.
 

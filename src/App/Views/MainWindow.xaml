@@ -2,6 +2,7 @@
     x:Class="Otools.Net.StartAsAdmin.App.Views.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="clr-namespace:Otools.Net.StartAsAdmin.App.Resources"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:pages="clr-namespace:Otools.Net.StartAsAdmin.App.Views.Pages"
@@ -78,14 +79,14 @@
                   VerticalAlignment="Center"
                   Appearance="Primary"
                   Command="{Binding RestartElevatedCommand}"
-                  Content="Restart as administrator"
+                  Content="{x:Static res:Strings.Common_RestartAsAdministrator}"
                   Icon="{ui:SymbolIcon ShieldKeyhole24}" />
             </Grid>
           </Border>
 
           <!--  Code-injection variables in the environment of the elevated app (ADR-005)  -->
           <ui:InfoBar
-              Title="Suspicious environment variables"
+              Title="{x:Static res:Strings.Main_SuspiciousEnvironmentVariables}"
               Margin="0,0,0,8"
               IsClosable="False"
               IsOpen="{Binding EnvironmentWarning, Converter={StaticResource NotEmptyToBool}}"
@@ -115,15 +116,15 @@
                   Foreground="{DynamicResource SystemFillColorCautionBrush}"
                   Symbol="Warning24" />
               <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock FontWeight="SemiBold" Text="Finish setting up StartAsAdmin" />
-                <TextBlock Text="The service that starts your programs without UAC prompts is not installed yet." TextWrapping="Wrap" />
+                <TextBlock FontWeight="SemiBold" Text="{x:Static res:Strings.Main_FinishSettingUpStartAsAdmin}" />
+                <TextBlock Text="{x:Static res:Strings.Main_ServiceStartsProgramsWithoutUAC}" TextWrapping="Wrap" />
               </StackPanel>
               <ui:Button
                   Grid.Column="2"
                   Margin="16,0,0,0"
                   VerticalAlignment="Center"
                   Command="{Binding RunSetupCommand}"
-                  Content="Open setup wizard"
+                  Content="{x:Static res:Strings.Main_OpenSetupWizard}"
                   Icon="{ui:SymbolIcon Rocket24}" />
               <ui:Button
                   Grid.Column="3"
@@ -132,7 +133,7 @@
                   Appearance="Transparent"
                   Command="{Binding DismissSetupCommand}"
                   Icon="{ui:SymbolIcon Dismiss24}"
-                  ToolTip="Hide until next start" />
+                  ToolTip="{x:Static res:Strings.Main_HideUntilNextStart}" />
             </Grid>
           </Border>
         </StackPanel>
@@ -140,28 +141,28 @@
 
       <ui:NavigationView.MenuItems>
         <ui:NavigationViewItem
-            Content="Dashboard"
+            Content="{x:Static res:Strings.Common_Dashboard}"
             Icon="{ui:SymbolIcon DataBarVertical24}"
             TargetPageType="{x:Type pages:DashboardPage}" />
         <ui:NavigationViewItem
-            Content="Managed tasks"
+            Content="{x:Static res:Strings.Common_ManagedTasks}"
             Icon="{ui:SymbolIcon ShieldCheckmark24}"
             TargetPageType="{x:Type pages:ManagedTasksPage}" />
         <ui:NavigationViewItem
-            Content="Startup entries"
+            Content="{x:Static res:Strings.Common_StartupEntries}"
             Icon="{ui:SymbolIcon AppsList24}"
             TargetPageType="{x:Type pages:StartupEntriesPage}" />
       </ui:NavigationView.MenuItems>
 
       <ui:NavigationView.FooterMenuItems>
         <ui:NavigationViewItem
-            Content="Help"
-            Icon="{ui:SymbolIcon BookQuestionMark24}"
-            TargetPageType="{x:Type pages:HelpPage}" />
-        <ui:NavigationViewItem
-            Content="Settings"
+            Content="{x:Static res:Strings.Common_Settings}"
             Icon="{ui:SymbolIcon Settings24}"
             TargetPageType="{x:Type pages:SettingsPage}" />
+        <ui:NavigationViewItem
+            Content="{x:Static res:Strings.Common_Help}"
+            Icon="{ui:SymbolIcon BookQuestionMark24}"
+            TargetPageType="{x:Type pages:HelpPage}" />
       </ui:NavigationView.FooterMenuItems>
     </ui:NavigationView>
 

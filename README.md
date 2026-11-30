@@ -12,6 +12,8 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
 ![Offline](https://img.shields.io/badge/telemetry-none-10893E)
 
+**English** · [Español](README.es.md) · [Русский](README.ru.md)
+
 [**Download**](https://github.com/otools-net/StartAsAdmin/releases/latest) ·
 [User guide](docs/user-guide/01-getting-started.md) ·
 [How it works](#how-it-works) ·
@@ -63,7 +65,7 @@ Windows asks for the Admin password **only while you set StartAsAdmin up**, neve
 
 ### 🛡️ Managed tasks
 Programs that start elevated at logon as your Admin account, with **no UAC prompt**. Per-program delay and
-order, enable/disable switch, and a **Test run** button that starts the program right now exactly as at logon.
+order (drag and drop the cards), enable/disable switch, and a **Test run** button that starts the program right now exactly as at logon.
 
 </td>
 <td width="50%" valign="top">
@@ -101,7 +103,8 @@ standard user could replace are blocked. The app refuses to talk to a fake servi
 <td valign="top">
 
 ### 🎨 At home on Windows 11
-Fluent design with Mica, light and dark themes, a built-in user guide, and a portable single-file download.
+Fluent design with Mica, light and dark themes, English, Spanish and Russian (app and user guide), a built-in
+user guide, and a portable single-file download.
 Works fully offline: no telemetry, no ads, no account.
 
 </td>
@@ -156,7 +159,7 @@ Works fully offline: no telemetry, no ads, no account.
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.png">
   <img src="docs/images/settings-light.png" alt="Settings: theme, service, stored accounts and about">
 </picture>
-<p align="center"><b>Settings</b>: theme, service and stored accounts</p>
+<p align="center"><b>Settings</b>: theme, language, service and stored accounts</p>
 </td>
 </tr>
 </table>
@@ -168,7 +171,7 @@ Works fully offline: no telemetry, no ads, no account.
    `-portable-selfcontained.exe` (no runtime needed) and run it.
 2. The **setup wizard** opens:
    1. **Restart as administrator**: Windows asks for the Admin password *once*, because you are configuring StartAsAdmin.
-   2. **Install service**: copies StartAsAdmin to `C:\Program Files\Otools\StartAsAdmin` and starts the service.
+   2. **Install service**: copies StartAsAdmin to `C:\Program Files\Otools.net\StartAsAdmin` and starts the service.
    3. **Admin account**: e.g. `.\Admin` and its password (verified, stored encrypted).
    4. **Move existing programs**: tick the ones that prompt for the password at logon.
 3. Sign out and back in. Your programs start, **with no prompt**.
@@ -235,7 +238,7 @@ Requires the .NET 10 SDK and git (the version is computed from git tags).
 dotnet build Otools.Net.StartAsAdmin.slnx                 # Debug
 dotnet build Otools.Net.StartAsAdmin.slnx -c Release      # zero-warning gate (warnings are errors)
 dotnet test  --solution Otools.Net.StartAsAdmin.slnx      # unit + integration tests
-./build/smoke-test.ps1                                    # renders every page/wizard step, reports binding errors
+./build/smoke-test.ps1                                    # renders every page/wizard step in en, es and ru, reports binding errors
 ./build/publish.ps1 [-SelfContained]                      # artifacts/publish/StartAsAdmin (folder)
 ./build/publish.ps1 -Portable [-SelfContained]            # artifacts/publish/StartAsAdmin-portable/StartAsAdmin.exe (one file)
 ./build/package-release.ps1                               # artifacts/release: the release files above
@@ -243,7 +246,7 @@ dotnet test  --solution Otools.Net.StartAsAdmin.slnx      # unit + integration t
 
 **Portable build**: a single `StartAsAdmin.exe` that runs from anywhere (USB stick, Downloads). It embeds
 the normal folder layout as a zip; **Install service** extracts that layout into
-`C:\Program Files\Otools\StartAsAdmin`, so the installed copy is an ordinary folder.
+`C:\Program Files\Otools.net\StartAsAdmin`, so the installed copy is an ordinary folder.
 
 **Versions** come from git tags via [MinVer](https://github.com/adamralph/minver): tag `v1.2.0` builds
 `1.2.0`, later commits build `1.2.1-alpha.0.N`. Pushing a `v*.*.*` tag runs the
@@ -252,7 +255,8 @@ Every push and pull request runs [CI](.github/workflows/ci.yml). Details:
 [agents/conventions/versioning.md](agents/conventions/versioning.md).
 
 The solution uses central package management (`Directory.Packages.props`), SonarAnalyzer.CSharp and the
-.NET analyzers with `TreatWarningsAsErrors` in Release.
+.NET analyzers with `TreatWarningsAsErrors` in Release. UI text lives in `.resx` files (English, Spanish and
+Russian): see [agents/conventions/localization.md](agents/conventions/localization.md).
 
 | Path | Contents |
 |---|---|
@@ -261,7 +265,7 @@ The solution uses central package management (`Directory.Packages.props`), Sonar
 | `src/Service` | The Windows service (Generic Host) |
 | `src/App` | WPF app (WPF-UI, MVVM), wizards, pages |
 | `tests/<Project>.Tests` | xUnit v3 tests for every project |
-| `docs/` | User guide, screenshots and the implementation plan ([docs/PLAN.md](docs/PLAN.md)) |
+| `docs/` | User guide (`docs/user-guide`, `es/`, `ru/`), screenshots and the implementation plan ([docs/PLAN.md](docs/PLAN.md)) |
 | `agents/` | Knowledge base for AI agents: start at [AGENTS.md](AGENTS.md) |
 
 </details>
@@ -269,10 +273,14 @@ The solution uses central package management (`Directory.Packages.props`), Sonar
 ## Troubleshooting
 
 See [docs/user-guide/07-troubleshooting.md](docs/user-guide/07-troubleshooting.md). Service messages are in
-*Event Viewer → Application* (source **OtoolsStartAsAdmin**).
+*Event Viewer → Application* (source **Otools.net.StartAsAdmin**).
 
 ## About
 
 StartAsAdmin is part of **Otools.net**, a family of small tools that respect your privacy. It works
 completely offline. It does not collect data, show ads or need an online account. Everything it stores stays
 on your PC. Saved passwords are encrypted, and only the StartAsAdmin service can read them.
+
+## License
+
+StartAsAdmin is free software under the [MIT License](LICENSE).

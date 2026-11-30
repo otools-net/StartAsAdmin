@@ -3,8 +3,10 @@ namespace Otools.Net.StartAsAdmin.App.Services;
 /// <summary>
 /// Which StartAsAdmin.exe "Restart as administrator" should start. A copy in a folder a standard user can
 /// write to (Downloads, Desktop) could have been swapped by malware, which would then get the administrator's
-/// UAC approval. Once StartAsAdmin is installed, the Program Files copy is elevated instead, unless the current
-/// copy is newer (running a new portable exe is how an administrator upgrades). See ADR-005.
+/// UAC approval. Once StartAsAdmin is installed, the Program Files copy is elevated instead when the current copy
+/// is older or its version is unknown. The same or a newer version elevates the current copy: running a portable
+/// exe is how an administrator upgrades or repairs, and a version number proves nothing anyway (whoever swaps the
+/// file can stamp any version on it). See ADR-005.
 /// </summary>
 public static class ElevationTarget
 {
@@ -21,7 +23,7 @@ public static class ElevationTarget
             return currentPath;
         }
 
-        var currentIsNewer = currentVersion is not null && (installedVersion is null || currentVersion > installedVersion);
-        return currentIsNewer ? currentPath : installedPath;
+        var currentIsNotOlder = currentVersion is not null && (installedVersion is null || currentVersion >= installedVersion);
+        return currentIsNotOlder ? currentPath : installedPath;
     }
 }

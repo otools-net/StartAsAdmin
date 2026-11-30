@@ -1,7 +1,11 @@
 namespace Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
-/// <summary>Reads the Markdown user guide shipped next to the app (docs/user-guide → Help\).</summary>
-public sealed class HelpLibrary(string helpFolder)
+/// <summary>
+/// Reads the Markdown user guide shipped next to the app (docs/user-guide → Help\). English pages are in the
+/// folder itself; translations in a sub-folder per language (Help\es\, Help\ru\) with the same file names. A page
+/// that is not translated yet is shown in English.
+/// </summary>
+public sealed class HelpLibrary(string helpFolder, string? language = null)
 {
     private const string HeadingPrefix = "# ";
 
@@ -15,6 +19,7 @@ public sealed class HelpLibrary(string helpFolder)
 
         return Directory.EnumerateFiles(helpFolder, "*.md")
             .Order(StringComparer.OrdinalIgnoreCase)
+            .Select(Translated)
             .Select(path => new HelpTopic(Path.GetFileNameWithoutExtension(path), ReadTitle(path), path))
             .ToList();
     }
@@ -30,6 +35,17 @@ public sealed class HelpLibrary(string helpFolder)
         GetTopics().FirstOrDefault(t =>
             string.Equals(t.Id, idOrSlug, StringComparison.OrdinalIgnoreCase)
             || t.Id.EndsWith("-" + idOrSlug, StringComparison.OrdinalIgnoreCase));
+
+    private string Translated(string englishPath)
+    {
+        if (string.IsNullOrEmpty(language))
+        {
+            return englishPath;
+        }
+
+        var translated = Path.Combine(helpFolder, language, Path.GetFileName(englishPath));
+        return File.Exists(translated) ? translated : englishPath;
+    }
 
     private static string ReadTitle(string path)
     {

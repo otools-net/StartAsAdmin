@@ -1,10 +1,15 @@
+using System.Globalization;
 using System.Security.Principal;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
 using Otools.Net.StartAsAdmin.App.Views;
+using Otools.Net.StartAsAdmin.Core;
+using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
+using Otools.Net.StartAsAdmin.Infrastructure.Folders;
 using Otools.Net.StartAsAdmin.Infrastructure.Security;
 
 namespace Otools.Net.StartAsAdmin.App;
@@ -13,6 +18,43 @@ namespace Otools.Net.StartAsAdmin.App;
 public partial class App
 {
     private IHost? _host;
+
+    /// <summary>
+    /// Chooses the UI language here, at the root of the UI thread, before any window exists. Set inside the async
+    /// Startup handler it would only apply to that handler's own async flow: bindings, converters and commands
+    /// run later outside it and would fall back to the thread's original language (see agents/findings.md).
+    /// </summary>
+    public App() => AppLanguage.Apply(ResolveLanguage(Environment.GetCommandLineArgs()[1..]));
+
+    private static CultureInfo ResolveLanguage(IReadOnlyList<string> args)
+    {
+        var arguments = AppArguments.Parse(args);
+        var saved = ReadSavedLanguage(arguments);
+#if DEBUG
+        // Smoke test and screenshots: "--language" wins over the saved choice, so every language can be checked.
+        if (Diagnostics.SmokeTestRunner.IsRequested(args) || Diagnostics.ScreenshotRunner.GetOutputFolder(args) is not null)
+        {
+            saved = null;
+        }
+#endif
+        return AppLanguage.Resolve(saved, arguments.Language, CultureInfo.CurrentUICulture);
+    }
+
+    /// <summary>The language saved in the interactive user's settings (the same file the settings service reads later).</summary>
+    private static string? ReadSavedLanguage(AppArguments arguments)
+    {
+        try
+        {
+            var sid = arguments.InteractiveUserSid ?? CurrentProcessSecurity.CurrentUserSid();
+            return new AppSettingsStore(AppSettingsStore.PathForProfile(UserProfilePaths.GetProfilePath(sid))).Load().Language;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException)
+        {
+            // Not worth failing the start for: the app opens in the Windows display language instead.
+            LogError("Could not read the saved UI language", ex);
+            return null;
+        }
+    }
 
     private async void OnStartup(object sender, StartupEventArgs e)
     {
@@ -58,7 +100,8 @@ public partial class App
         }
 #endif
 
-        if (session.StartAction == StartAction.FirstRunWizard || !services.GetRequiredService<ISettingsService>().Current.FirstRunCompleted)
+        if (session.StartAction is StartAction.FirstRunWizard or StartAction.FirstRunWizardWelcome
+            || !services.GetRequiredService<ISettingsService>().Current.FirstRunCompleted)
         {
             mainWindow.OpenFirstRunWizard(resumeAfterElevation: session.StartAction == StartAction.FirstRunWizard);
         }
@@ -73,15 +116,15 @@ public partial class App
         }
     }
 
-    /// <summary><c>%LOCALAPPDATA%\Otools\StartAsAdmin\logs\app-errors.log</c>; mentioned in the troubleshooting guide.</summary>
+    /// <summary><c>%LOCALAPPDATA%\Otools.net\StartAsAdmin\logs\app-errors.log</c>; mentioned in the troubleshooting guide.</summary>
     public static string ErrorLogPath { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Otools", "StartAsAdmin", "logs", "app-errors.log");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), ServiceIdentity.VendorFolderName, "StartAsAdmin", "logs", "app-errors.log");
 
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         // Last-resort guard: log and show the problem instead of closing the window without a word.
         WriteErrorLog(e.Exception);
-        System.Windows.MessageBox.Show(e.Exception.Message, "StartAsAdmin – unexpected error", MessageBoxButton.OK, MessageBoxImage.Error);
+        System.Windows.MessageBox.Show(e.Exception.Message, Strings.App_UnexpectedError, MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }
 

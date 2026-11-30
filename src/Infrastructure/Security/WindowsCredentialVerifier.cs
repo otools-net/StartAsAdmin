@@ -1,7 +1,9 @@
 using System.ComponentModel;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Parsing;
 using Otools.Net.StartAsAdmin.Infrastructure.Launching;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Security;
 
@@ -15,7 +17,7 @@ public sealed class WindowsCredentialVerifier : ICredentialVerifier
             using var token = TokenOperations.LogonAccount(AccountName.Parse(accountName), password);
             return TokenOperations.CanElevate(token)
                 ? null
-                : $"'{accountName}' is valid but is not an administrator, so programs cannot run elevated with it.";
+                : UiText.Format(InfrastructureStrings.Account_NotAdministrator, accountName);
         }
         catch (Win32Exception ex)
         {

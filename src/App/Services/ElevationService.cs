@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Windows;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 using Otools.Net.StartAsAdmin.Infrastructure.Security;
@@ -26,11 +27,7 @@ public sealed class ElevationService(AppSession session, IServiceInstaller insta
             UseShellExecute = true,
             Verb = RunAsVerb,
         };
-        foreach (var argument in AppArguments.ForElevatedRestart(session.InteractiveUserSid, startAction))
-        {
-            startInfo.ArgumentList.Add(argument);
-        }
-
+        AddRestartArguments(startInfo, startAction, CultureInfo.CurrentUICulture.Name);
         try
         {
             Process.Start(startInfo);
@@ -42,6 +39,27 @@ public sealed class ElevationService(AppSession session, IServiceInstaller insta
 
         Application.Current.Shutdown();
         return true;
+    }
+
+    public void Restart(StartAction startAction, string? language)
+    {
+        // Same exe, no "runas": an elevated app starts an elevated copy, a standard one a standard copy.
+        var startInfo = new ProcessStartInfo(Environment.ProcessPath ?? throw new InvalidOperationException("Unknown app path."))
+        {
+            UseShellExecute = false,
+        };
+        // The new language, not the current one: an explicit --language would override "same as Windows".
+        AddRestartArguments(startInfo, startAction, language);
+        Process.Start(startInfo);
+        Application.Current.Shutdown();
+    }
+
+    private void AddRestartArguments(ProcessStartInfo startInfo, StartAction startAction, string? language)
+    {
+        foreach (var argument in AppArguments.ForElevatedRestart(session.InteractiveUserSid, startAction, language))
+        {
+            startInfo.ArgumentList.Add(argument);
+        }
     }
 
     private string ResolveTarget()

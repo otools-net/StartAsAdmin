@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_NotAdministrator" xml:space="preserve"><value>'{0}' is valid but is not an administrator, so programs cannot run elevated with it.</value></data>
+  <data name="Entry_RunOnceCannotDisable" xml:space="preserve"><value>'{0}' is a RunOnce entry. Windows cannot disable it, only delete it.</value></data>
+  <data name="Launch_BlockedPin" xml:space="preserve"><value>Blocked for safety: {0}</value></data>
+  <data name="Launch_BlockedUntrusted" xml:space="preserve"><value>Blocked for safety: a standard user could change what this task runs. {0}</value></data>
+  <data name="Launch_CouldNotStart" xml:space="preserve"><value>Windows could not start {0}: {1}</value></data>
+  <data name="Launch_CredentialsRejected" xml:space="preserve"><value>Windows rejected the credentials of '{0}': {1}</value></data>
+  <data name="Launch_NoAccountsStored" xml:space="preserve"><value>No accounts are stored. {0}</value></data>
+  <data name="Launch_NoPassword" xml:space="preserve"><value>No password is stored for '{0}' (looked up as {1}). {2} Add it in Settings → Accounts.</value></data>
+  <data name="Launch_NotAdministrator" xml:space="preserve"><value>{0} is not an administrator, so '{1}' cannot run elevated. Choose the Admin account instead.</value></data>
+  <data name="Launch_StoredAccounts" xml:space="preserve"><value>Stored accounts: {0}.</value></data>
+  <data name="Pin_CannotOpen" xml:space="preserve"><value>'{0}' cannot be opened to check it ({1}).</value></data>
+  <data name="Pin_Changed" xml:space="preserve"><value>'{0}' changed since an administrator allowed it. If you updated the program yourself, open the task in the wizard and save it again.</value></data>
+  <data name="Pin_NewFile" xml:space="preserve"><value>'{0}' was not there when an administrator allowed this task.</value></data>
+  <data name="Pin_NotPinnedYet" xml:space="preserve"><value>This task was allowed from an unsafe location before StartAsAdmin pinned its files. Open it in the task wizard and save it again to confirm the program.</value></data>
+  <data name="Pipe_AdminRequired" xml:space="preserve"><value>This action needs administrator rights. Use "Restart as administrator" in StartAsAdmin.</value></data>
+  <data name="Pipe_ConnectionLost" xml:space="preserve"><value>The connection to the StartAsAdmin service was lost.</value></data>
+  <data name="Pipe_ServiceNotRunning" xml:space="preserve"><value>The StartAsAdmin service is not running. Install or start it from Settings.</value></data>
+  <data name="Pipe_UnknownAccount" xml:space="preserve"><value>an unknown account</value></data>
+  <data name="Pipe_UntrustedServer" xml:space="preserve"><value>Refusing to talk to the pipe: it was created by {0}, not by the StartAsAdmin service.</value></data>
+  <data name="Scheduler_NoSignedInUser" xml:space="preserve"><value>Task Scheduler mode cannot run as the signed-in user. Use Service mode.</value></data>
+  <data name="Scheduler_TaskDescription" xml:space="preserve"><value>{0} — managed by StartAsAdmin. Edit it in the StartAsAdmin app.</value></data>
+  <data name="Scheduler_TaskMissing" xml:space="preserve"><value>The scheduled task does not exist. Save the task again to recreate it.</value></data>
+  <data name="Service_MarkedForDelete" xml:space="preserve"><value>Windows has not finished removing the previous service. Close the Services console, Event Viewer and Task Manager, then try again. If it still fails, restart Windows.</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>Start programs as administrator at logon, without UAC prompts</value></data>
+  <data name="Task_NoPasswordStored" xml:space="preserve"><value>No password is stored for '{0}'. Add the account in Settings first.</value></data>
+  <data name="Task_NotFound" xml:space="preserve"><value>The task does not exist any more.</value></data>
+  <data name="Tasks_Tampered" xml:space="preserve"><value>The task list was changed outside StartAsAdmin, so no task is started from it. Restart the service: it moves the list aside and shows it on the Dashboard.</value></data>
+  <data name="Trust_ArgumentFinding" xml:space="preserve"><value>Argument '{0}': {1}</value></data>
+  <data name="Trust_InternetCode" xml:space="preserve"><value>The arguments load code from the internet ('{0}').</value></data>
+  <data name="Trust_NetworkPath" xml:space="preserve"><value>The arguments refer to the network location '{0}'; its permissions cannot be checked.</value></data>
+  <data name="Trust_PathCanBeCreated" xml:space="preserve"><value>'{0}' does not exist yet, and a standard user could create it.</value></data>
+  <data name="Trust_PermissionsUnreadable" xml:space="preserve"><value>its permissions could not be checked ({0})</value></data>
+  <data name="Trust_ProgramMissing" xml:space="preserve"><value>The program file does not exist.</value></data>
+  <data name="Trust_ScriptHost" xml:space="preserve"><value>{0} runs whatever its arguments tell it to, as an administrator. Only keep this task if you recognise the command.</value></data>
+  <data name="Trust_UntrustedOwner" xml:space="preserve"><value>{0} owns '{1}' and can change its permissions.</value></data>
+  <data name="Trust_UntrustedWriter" xml:space="preserve"><value>{0} can modify '{1}'.</value></data>
+  <data name="Trust_WorkingFolderFinding" xml:space="preserve"><value>Working folder: {0}</value></data>
+</root>

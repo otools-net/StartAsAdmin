@@ -29,7 +29,8 @@ public sealed class ManagedTaskTests
     [Theory]
     [InlineData(RunAsAccount.CurrentUser, null, "Signed-in user")]
     [InlineData(RunAsAccount.LocalSystem, null, "SYSTEM")]
-    [InlineData(RunAsAccount.SpecificAccount, ".\\Admin", ".\\Admin")]
+    [InlineData(RunAsAccount.SpecificAccount, ".\\Admin", "Admin")]
+    [InlineData(RunAsAccount.SpecificAccount, "CONTOSO\\jane", "CONTOSO\\jane")]
     public void AccountDisplay_DescribesAccount(RunAsAccount runAs, string? account, string expected) =>
         Assert.Equal(expected, (_task with { RunAs = runAs, AccountName = account }).AccountDisplay);
 

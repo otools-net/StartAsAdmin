@@ -10,4 +10,7 @@ public sealed record AppSettings
 
     /// <summary>Admin account suggested in wizards (name only, never a password).</summary>
     public string? DefaultAdminAccount { get; init; }
+
+    /// <summary>UI language code ("en", "es", "ru"); null follows the Windows display language.</summary>
+    public string? Language { get; init; }
 }

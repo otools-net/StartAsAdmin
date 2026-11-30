@@ -1,4 +1,6 @@
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Core.Resources;
 
 namespace Otools.Net.StartAsAdmin.Core.Validation;
 
@@ -26,11 +28,11 @@ public static class ManagedTaskValidator
     {
         if (string.IsNullOrWhiteSpace(task.Name))
         {
-            errors.Add("Enter a name for the task.");
+            errors.Add(CoreStrings.Validation_NameMissing);
         }
         else if (task.Name.Length > MaxNameLength)
         {
-            errors.Add($"The name can have at most {MaxNameLength} characters.");
+            errors.Add(UiText.Format(CoreStrings.Validation_NameTooLong, MaxNameLength));
         }
     }
 
@@ -38,11 +40,11 @@ public static class ManagedTaskValidator
     {
         if (string.IsNullOrWhiteSpace(task.ExecutablePath))
         {
-            errors.Add("Choose the program to start.");
+            errors.Add(CoreStrings.Validation_ProgramMissing);
         }
         else if (!Path.IsPathFullyQualified(task.ExecutablePath))
         {
-            errors.Add("The program path must be a full path, for example C:\\Program Files\\App\\app.exe.");
+            errors.Add(CoreStrings.Validation_ProgramNotFullPath);
         }
     }
 
@@ -50,7 +52,7 @@ public static class ManagedTaskValidator
     {
         if (task.Delay < TimeSpan.Zero || task.Delay > MaxDelay)
         {
-            errors.Add($"The delay must be between 0 seconds and {MaxDelay.TotalMinutes:0} minutes.");
+            errors.Add(UiText.Format(CoreStrings.Validation_DelayOutOfRange, MaxDelay.TotalMinutes));
         }
     }
 
@@ -58,12 +60,12 @@ public static class ManagedTaskValidator
     {
         if (task.RunAs == RunAsAccount.SpecificAccount && string.IsNullOrWhiteSpace(task.AccountName))
         {
-            errors.Add("Enter the account the program runs as, for example .\\Admin.");
+            errors.Add(CoreStrings.Validation_AccountMissing);
         }
 
         if (task.LaunchMode == LaunchMode.TaskScheduler && task.RunAs == RunAsAccount.CurrentUser)
         {
-            errors.Add("Task Scheduler mode needs a specific account or SYSTEM. Use Service mode for the signed-in user.");
+            errors.Add(CoreStrings.Validation_SchedulerNeedsAccount);
         }
     }
 }

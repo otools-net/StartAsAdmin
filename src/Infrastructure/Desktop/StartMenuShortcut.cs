@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
@@ -27,7 +28,7 @@ public static class StartMenuShortcut
             shortcut = shell!.CreateShortcut(ShortcutPath);
             shortcut.TargetPath = targetPath;
             shortcut.WorkingDirectory = Path.GetDirectoryName(targetPath);
-            shortcut.Description = "Start programs as administrator at logon, without UAC prompts";
+            shortcut.Description = InfrastructureStrings.Shortcut_Description;
             shortcut.Save();
             return true;
         }

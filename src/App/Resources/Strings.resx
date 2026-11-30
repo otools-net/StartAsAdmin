@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_UnexpectedError" xml:space="preserve"><value>StartAsAdmin – unexpected error</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common_Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Common_Enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Common_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Common_ManagedTasks" xml:space="preserve"><value>Managed tasks</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Common_Program" xml:space="preserve"><value>Program</value></data>
+  <data name="Common_PromptCancelled" xml:space="preserve"><value>The administrator prompt was cancelled.</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Common_RestartAsAdministrator" xml:space="preserve"><value>Restart as administrator</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Common_SomethingWentWrong" xml:space="preserve"><value>Something went wrong</value></data>
+  <data name="Common_StartupEntries" xml:space="preserve"><value>Startup entries</value></data>
+  <data name="Common_UnknownError" xml:space="preserve"><value>Unknown error</value></data>
+  <data name="Dashboard_AfterLogon" xml:space="preserve"><value>After logon</value></data>
+  <data name="Dashboard_AfterLogonAt" xml:space="preserve"><value>After logon {0}</value></data>
+  <data name="Dashboard_AllProgramsReady" xml:space="preserve"><value>All programs ready</value></data>
+  <data name="Dashboard_BootDurationHistory" xml:space="preserve"><value>Boot duration history</value></data>
+  <data name="Dashboard_BootTimingUnavailable" xml:space="preserve"><value>Boot timing is not available</value></data>
+  <data name="Dashboard_DashboardDataAvailable" xml:space="preserve"><value>Dashboard data is not available</value></data>
+  <data name="Dashboard_DesktopAfter" xml:space="preserve"><value>Desktop after {0} · {1}</value></data>
+  <data name="Dashboard_EnabledTasks" xml:space="preserve"><value>Enabled tasks</value></data>
+  <data name="Dashboard_Failures7Days" xml:space="preserve"><value>Failures (7 days)</value></data>
+  <data name="Dashboard_HelpAboutDashboard" xml:space="preserve"><value>Help about the dashboard</value></data>
+  <data name="Dashboard_HowLongWindowsManagedPrograms" xml:space="preserve"><value>How long Windows and your managed programs took to start.</value></data>
+  <data name="Dashboard_LastBoot" xml:space="preserve"><value>Last boot</value></data>
+  <data name="Dashboard_NoBootMeasured" xml:space="preserve"><value>No boot measured yet</value></data>
+  <data name="Dashboard_NoLogonRecorded" xml:space="preserve"><value>No logon recorded yet</value></data>
+  <data name="Dashboard_NoManagedProgramHasStarted" xml:space="preserve"><value>No managed program has started at logon yet. Sign out and back in after adding a task.</value></data>
+  <data name="Dashboard_ProgramsAfterLastLogon" xml:space="preserve"><value>Programs after the last logon</value></data>
+  <data name="Dashboard_Quarantine" xml:space="preserve"><value>A standard user may have changed the task list, so the service set it aside and starts nothing from it: {0}. Check your managed tasks and re-create the ones you want. An administrator can delete the quarantined file afterwards to clear this warning.</value></data>
+  <data name="Dashboard_RecentLaunches" xml:space="preserve"><value>Recent launches</value></data>
+  <data name="Dashboard_Result" xml:space="preserve"><value>Result</value></data>
+  <data name="Dashboard_SeeRecentLaunchesBelow" xml:space="preserve"><value>See recent launches below</value></data>
+  <data name="Dashboard_StartedAtEveryLogon" xml:space="preserve"><value>Started at every logon</value></data>
+  <data name="Dashboard_StartTime" xml:space="preserve"><value>Start time</value></data>
+  <data name="Dashboard_TaskListQuarantined" xml:space="preserve"><value>Task list quarantined</value></data>
+  <data name="Dashboard_Trigger" xml:space="preserve"><value>Trigger</value></data>
+  <data name="Dashboard_When" xml:space="preserve"><value>When</value></data>
+  <data name="Dashboard_WindowsHasReportedBootTimings" xml:space="preserve"><value>Windows has not reported boot timings yet (Diagnostics-Performance log), or the service is not running.</value></data>
+  <data name="Entries_Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Entries_Command" xml:space="preserve"><value>Command</value></data>
+  <data name="Entries_CouldNotChange" xml:space="preserve"><value>Could not change the entry</value></data>
+  <data name="Entries_DeleteBackupKept" xml:space="preserve"><value>Delete (a backup is kept)</value></data>
+  <data name="Entries_DeletedMessage" xml:space="preserve"><value>Backup saved to {0}</value></data>
+  <data name="Entries_DeletedTitle" xml:space="preserve"><value>Entry deleted</value></data>
+  <data name="Entries_DeleteMessage" xml:space="preserve"><value>'{0}' will no longer start with Windows. A backup is saved so it can be restored by hand.</value></data>
+  <data name="Entries_DeleteTitle" xml:space="preserve"><value>Delete startup entry?</value></data>
+  <data name="Entries_EverythingWindowsStartsAtLogon" xml:space="preserve"><value>Everything Windows starts at logon: Run keys, Startup folders and scheduled tasks. Turning an entry off here also turns it off in Task Manager.</value></data>
+  <data name="Entries_HelpAboutStartupEntries" xml:space="preserve"><value>Help about startup entries</value></data>
+  <data name="Entries_MovedMessage" xml:space="preserve"><value>'{0}' now starts elevated without a UAC prompt.</value></data>
+  <data name="Entries_MovedTitle" xml:space="preserve"><value>Moved to StartAsAdmin</value></data>
+  <data name="Entries_MoveStartAsAdminStartElevatedWithout" xml:space="preserve"><value>Move to StartAsAdmin: start it elevated without a UAC prompt</value></data>
+  <data name="Entries_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Entries_On" xml:space="preserve"><value>On</value></data>
+  <data name="Entries_ScopeAllUsers" xml:space="preserve"><value>All users</value></data>
+  <data name="Entries_ScopeThisUser" xml:space="preserve"><value>This user</value></data>
+  <data name="Entries_SearchByNameCommand" xml:space="preserve"><value>Search by name or command</value></data>
+  <data name="Entries_ShowExplorer" xml:space="preserve"><value>Show in Explorer</value></data>
+  <data name="Entries_SomeSourcesCouldRead" xml:space="preserve"><value>Some sources could not be read</value></data>
+  <data name="Entries_Source" xml:space="preserve"><value>Source</value></data>
+  <data name="Entries_SourceRegistry" xml:space="preserve"><value>Registry</value></data>
+  <data name="Entries_SourceRegistry32" xml:space="preserve"><value>Registry (32-bit)</value></data>
+  <data name="Entries_SourceStartupFolder" xml:space="preserve"><value>Startup folder</value></data>
+  <data name="Entries_SourceTaskScheduler" xml:space="preserve"><value>Task Scheduler</value></data>
+  <data name="Entries_StartEntryWindows" xml:space="preserve"><value>Start this entry with Windows</value></data>
+  <data name="Entries_Summary" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Entries_SummaryCount" xml:space="preserve"><value>{0} entry|{0} entries</value></data>
+  <data name="Entries_SummaryEnabled" xml:space="preserve"><value>{0} enabled|{0} enabled</value></data>
+  <data name="Enum_AppThemePreference_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Enum_AppThemePreference_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Enum_AppThemePreference_System" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Enum_StartupSourceFilter_All" xml:space="preserve"><value>All sources</value></data>
+  <data name="Enum_StartupSourceFilter_Registry" xml:space="preserve"><value>Registry</value></data>
+  <data name="Enum_StartupSourceFilter_ScheduledTask" xml:space="preserve"><value>Task Scheduler</value></data>
+  <data name="Enum_StartupSourceFilter_StartupFolder" xml:space="preserve"><value>Startup folder</value></data>
+  <data name="Error_AccessDenied" xml:space="preserve"><value>Access denied. Restart StartAsAdmin as administrator to change this.</value></data>
+  <data name="FirstRun_AdminAccountDescription" xml:space="preserve"><value>Enter the administrator account that your admin tools should run as. The password is checked with Windows and stored encrypted.</value></data>
+  <data name="FirstRun_AdminAccountMissing" xml:space="preserve"><value>Enter the account name, for example .\Admin or MYPC\Admin.</value></data>
+  <data name="FirstRun_AdminPasswordMissing" xml:space="preserve"><value>Enter the password of the Admin account.</value></data>
+  <data name="FirstRun_CompleteMessage" xml:space="preserve"><value>{0} program now starts through StartAsAdmin.|{0} programs now start through StartAsAdmin.</value></data>
+  <data name="FirstRun_CompleteTitle" xml:space="preserve"><value>Setup complete</value></data>
+  <data name="FirstRun_Done1" xml:space="preserve"><value>Sign out and back in to see your programs start without a prompt.</value></data>
+  <data name="FirstRun_Done2" xml:space="preserve"><value>Managed tasks: add, edit, test or reorder programs.</value></data>
+  <data name="FirstRun_Done3" xml:space="preserve"><value>Startup entries: see everything else that starts with Windows and turn items off.</value></data>
+  <data name="FirstRun_Done4" xml:space="preserve"><value>Dashboard: how long each program took to start after logon.</value></data>
+  <data name="FirstRun_DoneDescription" xml:space="preserve"><value>StartAsAdmin is ready.</value></data>
+  <data name="FirstRun_DoneTitle" xml:space="preserve"><value>Done</value></data>
+  <data name="FirstRun_ElevationCancelled" xml:space="preserve"><value>The administrator prompt was cancelled. Try again when you are ready.</value></data>
+  <data name="FirstRun_ElevationDescription" xml:space="preserve"><value>Installing the service needs administrator rights once. Windows will ask for the Admin account's password.</value></data>
+  <data name="FirstRun_ElevationRequired" xml:space="preserve"><value>Click 'Restart as administrator' first. The wizard continues where you left off.</value></data>
+  <data name="FirstRun_ElevationTitle" xml:space="preserve"><value>Administrator rights</value></data>
+  <data name="FirstRun_How1" xml:space="preserve"><value>1. The StartAsAdmin service runs in the background as SYSTEM, installed in Program Files.</value></data>
+  <data name="FirstRun_How2" xml:space="preserve"><value>2. It stores the Admin account's password encrypted, readable only by SYSTEM. The password is never shown again.</value></data>
+  <data name="FirstRun_How3" xml:space="preserve"><value>3. When you sign in, it waits each program's delay and starts it as the Admin account, elevated, on your desktop. Tray icons appear as usual.</value></data>
+  <data name="FirstRun_How4" xml:space="preserve"><value>4. Windows asks for the Admin password only now, while you configure StartAsAdmin, never at logon.</value></data>
+  <data name="FirstRun_HowDescription" xml:space="preserve"><value>What happens at every logon, and what you will be asked now.</value></data>
+  <data name="FirstRun_HowSafety" xml:space="preserve"><value>Safety: only an administrator can change the task list, and programs that a standard user could replace are blocked unless you allow them.</value></data>
+  <data name="FirstRun_HowTitle" xml:space="preserve"><value>How it works</value></data>
+  <data name="FirstRun_ImportDescription" xml:space="preserve"><value>Tick the programs that ask for the admin password at logon. They will start through StartAsAdmin instead and their original entry is turned off. You can skip this.</value></data>
+  <data name="FirstRun_ImportTitle" xml:space="preserve"><value>Move existing programs</value></data>
+  <data name="FirstRun_InstallDescription" xml:space="preserve"><value>StartAsAdmin is copied to {0} (only administrators can change files there) and the service is set to start automatically.</value></data>
+  <data name="FirstRun_InstallRequired" xml:space="preserve"><value>Click 'Install service' and wait until it reports that it is running.</value></data>
+  <data name="FirstRun_InstallTitle" xml:space="preserve"><value>Install the service</value></data>
+  <data name="FirstRun_StateChecking" xml:space="preserve"><value>Checking the service…</value></data>
+  <data name="FirstRun_StateNotInstalled" xml:space="preserve"><value>The service is not installed yet.</value></data>
+  <data name="FirstRun_StateRunning" xml:space="preserve"><value>The service is installed and running.</value></data>
+  <data name="FirstRun_StateStopped" xml:space="preserve"><value>The service is installed but stopped.</value></data>
+  <data name="FirstRun_Title" xml:space="preserve"><value>Set up StartAsAdmin</value></data>
+  <data name="FirstRun_LanguageHint" xml:space="preserve"><value>StartAsAdmin restarts in the language you choose. You can change it later in Settings.</value></data>
+  <data name="FirstRun_Welcome1" xml:space="preserve"><value>You normally sign in with a standard account. Programs such as hardware monitors or fan controllers need administrator rights, so Windows asks for the Admin password at every logon.</value></data>
+  <data name="FirstRun_Welcome2" xml:space="preserve"><value>StartAsAdmin fixes that: a small Windows service starts those programs for you, already elevated, so no prompt appears.</value></data>
+  <data name="FirstRun_Welcome3" xml:space="preserve"><value>This wizard takes about two minutes. You can run it again any time from Settings.</value></data>
+  <data name="FirstRun_WelcomeDescription" xml:space="preserve"><value>StartAsAdmin starts your admin tools at logon without asking for the admin password.</value></data>
+  <data name="FirstRun_WelcomeTitle" xml:space="preserve"><value>Welcome</value></data>
+  <data name="Help_GuideNotFound" xml:space="preserve"><value>The user guide was not found next to the application.</value></data>
+  <data name="Help_UserGuideSetupManagedTasks" xml:space="preserve"><value>The user guide: setup, managed tasks, startup entries, dashboard and troubleshooting.</value></data>
+  <data name="Launch_Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Launch_Started" xml:space="preserve"><value>Started</value></data>
+  <data name="Launch_TriggerLogon" xml:space="preserve"><value>Logon</value></data>
+  <data name="Launch_TriggerTestRun" xml:space="preserve"><value>Test run</value></data>
+  <data name="Main_EnvironmentWarning" xml:space="preserve"><value>These environment variables can make Windows load extra code into StartAsAdmin while it runs as administrator: {0}. If you did not set them yourself, remove them (System Properties → Environment Variables), close StartAsAdmin and scan the PC for malware before changing tasks.</value></data>
+  <data name="Main_FinishSettingUpStartAsAdmin" xml:space="preserve"><value>Finish setting up StartAsAdmin</value></data>
+  <data name="Main_HideUntilNextStart" xml:space="preserve"><value>Hide until next start</value></data>
+  <data name="Main_ModeAdminMessage" xml:space="preserve"><value>Running as {0}. You can change startup entries and managed tasks.</value></data>
+  <data name="Main_ModeAdminTitle" xml:space="preserve"><value>Administrator mode</value></data>
+  <data name="Main_ModeReadOnlyMessage" xml:space="preserve"><value>You can look around. To change anything, restart StartAsAdmin as administrator (asks for the admin password once).</value></data>
+  <data name="Main_ModeReadOnlyTitle" xml:space="preserve"><value>Read-only mode</value></data>
+  <data name="Main_OpenSetupWizard" xml:space="preserve"><value>Open setup wizard</value></data>
+  <data name="Main_ServiceStartsProgramsWithoutUAC" xml:space="preserve"><value>The service that starts your programs without UAC prompts is not installed yet.</value></data>
+  <data name="Main_StillReadOnly" xml:space="preserve"><value>Still read-only</value></data>
+  <data name="Main_SuspiciousEnvironmentVariables" xml:space="preserve"><value>Suspicious environment variables</value></data>
+  <data name="Review_Command" xml:space="preserve"><value>Command: {0}</value></data>
+  <data name="Review_Delay" xml:space="preserve"><value>Delay after logon: {0}</value></data>
+  <data name="Review_Disabled" xml:space="preserve"><value>Disabled (saved but not started)</value></data>
+  <data name="Review_Name" xml:space="preserve"><value>Name: {0}</value></data>
+  <data name="Review_NoDelay" xml:space="preserve"><value>Delay after logon: none, starts right away</value></data>
+  <data name="Review_RunsAs" xml:space="preserve"><value>Runs as: {0}</value></data>
+  <data name="Review_RunsAsElevated" xml:space="preserve"><value>Runs as: {0} (elevated, no UAC prompt)</value></data>
+  <data name="Review_StartedByScheduler" xml:space="preserve"><value>Started by: Task Scheduler</value></data>
+  <data name="Review_StartedByService" xml:space="preserve"><value>Started by: StartAsAdmin service</value></data>
+  <data name="Settings_AboutDescription" xml:space="preserve"><value>StartAsAdmin starts programs that need administrator rights when you sign in with a standard account. The programs start already elevated, on your own desktop. You do not have to type the Admin password each time. StartAsAdmin also shows everything else that starts with Windows, and how long startup takes.</value></data>
+  <data name="Settings_AboutOtools" xml:space="preserve"><value>StartAsAdmin is part of Otools.net, a family of small tools that respect your privacy. It works completely offline. It does not collect data, show ads or need an online account.</value></data>
+  <data name="Settings_AboutStartAsAdmin" xml:space="preserve"><value>About StartAsAdmin</value></data>
+  <data name="Settings_AccountEGAdmin" xml:space="preserve"><value>User name, e.g. Admin</value></data>
+  <data name="Settings_AccountNotSaved" xml:space="preserve"><value>Account not saved</value></data>
+  <data name="Settings_AccountNameHint" xml:space="preserve"><value>A user of this computer: just the name (Admin). A domain account: DOMAIN\user or user@domain.</value></data>
+  <data name="Settings_Accounts" xml:space="preserve"><value>Accounts</value></data>
+  <data name="Settings_AddAccount" xml:space="preserve"><value>Add account</value></data>
+  <data name="Settings_AccountSavedMessage" xml:space="preserve"><value>The password was verified and stored encrypted by the service.</value></data>
+  <data name="Settings_AccountSavedTitle" xml:space="preserve"><value>Account saved</value></data>
+  <data name="Settings_AppearanceBackgroundServiceAccountsTasks" xml:space="preserve"><value>Appearance, language, the background service and the accounts your tasks run as.</value></data>
+  <data name="Settings_ChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="Settings_ChangingServiceNeedsAdministratorMode" xml:space="preserve"><value>Changing the service needs administrator mode.</value></data>
+  <data name="Settings_CleanupFailed" xml:space="preserve"><value>Some clean-up steps failed</value></data>
+  <data name="Settings_CouldNotReadAccounts" xml:space="preserve"><value>Could not read accounts</value></data>
+  <data name="Settings_CouldNotReadTaskList" xml:space="preserve"><value>Could not read the task list</value></data>
+  <data name="Settings_CouldNotReadTaskListMessage" xml:space="preserve"><value>Original startup entries cannot be turned back on automatically. {0}</value></data>
+  <data name="Settings_CouldNotRemove" xml:space="preserve"><value>Could not remove</value></data>
+  <data name="Settings_EnterAccountAndPassword" xml:space="preserve"><value>Enter the account name and its password.</value></data>
+  <data name="Settings_FollowWindowsAlwaysUseLight" xml:space="preserve"><value>Follow Windows, or always use light or dark.</value></data>
+  <data name="Settings_HelpAboutSettings" xml:space="preserve"><value>Help about settings</value></data>
+  <data name="Settings_Installed0" xml:space="preserve"><value>Installed in {0}</value></data>
+  <data name="Settings_InstallUpdate" xml:space="preserve"><value>Install / update</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LanguageDescription" xml:space="preserve"><value>The language of StartAsAdmin and its user guide.</value></data>
+  <data name="Settings_LanguageWindows" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="Settings_PasswordsVerifiedWindowsStoredEncrypted" xml:space="preserve"><value>Passwords are verified with Windows and stored encrypted by the service (readable only by SYSTEM). They are never shown again.</value></data>
+  <data name="Settings_RemoveAccountMessage" xml:space="preserve"><value>Tasks that run as '{0}' will fail until it is added again.</value></data>
+  <data name="Settings_RemoveAccountTitle" xml:space="preserve"><value>Remove account?</value></data>
+  <data name="Settings_RemoveButton" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_RemoveStoredPassword" xml:space="preserve"><value>Remove stored password</value></data>
+  <data name="Settings_RestartMessage" xml:space="preserve"><value>The new language is used after StartAsAdmin restarts.</value></data>
+  <data name="Settings_RestartNow" xml:space="preserve"><value>Restart now</value></data>
+  <data name="Settings_RestartTitle" xml:space="preserve"><value>Restart StartAsAdmin?</value></data>
+  <data name="Settings_RunSetupWizard" xml:space="preserve"><value>Run setup wizard</value></data>
+  <data name="Settings_ServiceActionFailed" xml:space="preserve"><value>Service action failed</value></data>
+  <data name="Settings_ServiceInstalledMessage" xml:space="preserve"><value>StartAsAdmin will now start your tasks at every logon.</value></data>
+  <data name="Settings_ServiceInstalledTitle" xml:space="preserve"><value>Service installed</value></data>
+  <data name="Settings_ServiceStarted" xml:space="preserve"><value>Service started</value></data>
+  <data name="Settings_ServiceStopped" xml:space="preserve"><value>Service stopped</value></data>
+  <data name="Settings_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Settings_StartAsAdminService" xml:space="preserve"><value>StartAsAdmin service</value></data>
+  <data name="Settings_StateNotInstalled" xml:space="preserve"><value>Not installed</value></data>
+  <data name="Settings_StateRunning" xml:space="preserve"><value>Running</value></data>
+  <data name="Settings_StateStarting" xml:space="preserve"><value>Starting…</value></data>
+  <data name="Settings_StateStopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Settings_StateStopping" xml:space="preserve"><value>Stopping…</value></data>
+  <data name="Settings_StateUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Settings_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Settings_Uninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="Settings_UninstalledTitle" xml:space="preserve"><value>StartAsAdmin uninstalled</value></data>
+  <data name="Settings_UninstallFailed" xml:space="preserve"><value>Uninstall failed</value></data>
+  <data name="Settings_VerifySave" xml:space="preserve"><value>Verify and save</value></data>
+  <data name="Settings_Version0" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Shell_FilterAllFiles" xml:space="preserve"><value>All files</value></data>
+  <data name="Shell_FilterPrograms" xml:space="preserve"><value>Programs</value></data>
+  <data name="Shell_PickProgramTitle" xml:space="preserve"><value>Choose the program to start</value></data>
+  <data name="Step_0StartsRightAfterLogon" xml:space="preserve"><value>0 starts it right after logon. Increase it if logon feels slow.</value></data>
+  <data name="Step_AdminAccount" xml:space="preserve"><value>Admin account</value></data>
+  <data name="Step_AnyoneWhoCanChangeProgram" xml:space="preserve"><value>Anyone who can change the program, a script it runs, or its working folder could get administrator rights through StartAsAdmin. Best fix: keep them under C:\Program Files.</value></data>
+  <data name="Step_ArgumentsOptional" xml:space="preserve"><value>Arguments (optional)</value></data>
+  <data name="Step_Browse" xml:space="preserve"><value>Browse…</value></data>
+  <data name="Step_CheckRecogniseCommand" xml:space="preserve"><value>Check that you recognise this command</value></data>
+  <data name="Step_ClickNextInstallService" xml:space="preserve"><value>Click Next to install the service.</value></data>
+  <data name="Step_CProgramFilesAppApp" xml:space="preserve"><value>C:\Program Files\App\app.exe</value></data>
+  <data name="Step_DelayAfterLogonSeconds" xml:space="preserve"><value>Delay after logon (seconds)</value></data>
+  <data name="Step_HardwareMonitor" xml:space="preserve"><value>Hardware monitor</value></data>
+  <data name="Step_HighestRightsNoUserProfile" xml:space="preserve"><value>Highest rights, no user profile. Only for tools that are designed for it.</value></data>
+  <data name="Step_IfSignStandardAccountProgram" xml:space="preserve"><value>If you sign in with a standard account, the program cannot run elevated as you. Choose your Admin account instead.</value></data>
+  <data name="Step_InstallService" xml:space="preserve"><value>Install service</value></data>
+  <data name="Step_IUnderstandRiskStartAnyway" xml:space="preserve"><value>I understand the risk — start it anyway</value></data>
+  <data name="Step_NameShownStartAsAdmin" xml:space="preserve"><value>Name shown in StartAsAdmin</value></data>
+  <data name="Step_NoStartupEntriesCanMoved" xml:space="preserve"><value>No startup entries that can be moved were found.</value></data>
+  <data name="Step_OnlyWorksAdministrators" xml:space="preserve"><value>Only works for administrators</value></data>
+  <data name="Step_PasswordAccountAlreadyStoredLeave" xml:space="preserve"><value>A password for this account is already stored. Leave the password empty to keep it.</value></data>
+  <data name="Step_PasswordCheckedWindowsStoredEncrypted" xml:space="preserve"><value>Password (checked with Windows and stored encrypted)</value></data>
+  <data name="Step_ProgramAppearsDesktopAsUsual" xml:space="preserve"><value>The program appears on your desktop as usual — windows and tray icons are visible. Timings are recorded for the dashboard.</value></data>
+  <data name="Step_ProgramsDoNeedAdminRights" xml:space="preserve"><value>For programs that do not need admin rights.</value></data>
+  <data name="Step_RunElevatedAsAdministratorWithout" xml:space="preserve"><value>Run elevated (as administrator) — without a UAC prompt</value></data>
+  <data name="Step_RunsAsAccountDesktopWhat" xml:space="preserve"><value>Runs as that account on your desktop. This is what removes the admin password prompt.</value></data>
+  <data name="Step_SafetyWarningStandardUserCan" xml:space="preserve"><value>Safety warning: a standard user can change what this task runs</value></data>
+  <data name="Step_SpecificAccountRecommendedAdminAccount" xml:space="preserve"><value>A specific account (recommended: your Admin account)</value></data>
+  <data name="Step_StartAsAdminRestartsAdministratorRightsWindows" xml:space="preserve"><value>StartAsAdmin restarts with administrator rights. Windows shows one UAC prompt — enter the Admin account's password there. The wizard reopens at this step.</value></data>
+  <data name="Step_StartAsAdminRunningAsAdministrator" xml:space="preserve"><value>StartAsAdmin is running as administrator</value></data>
+  <data name="Step_StartAsAdminServiceRecommended" xml:space="preserve"><value>StartAsAdmin service (recommended)</value></data>
+  <data name="Step_StartMenuShortcutAddedFrom" xml:space="preserve"><value>A Start menu shortcut is added. From now on, open StartAsAdmin from there.</value></data>
+  <data name="Step_StartNowTestNoUAC" xml:space="preserve"><value>Start it now to test (no UAC prompt should appear)</value></data>
+  <data name="Step_StartProgramAtLogon" xml:space="preserve"><value>Start this program at logon</value></data>
+  <data name="Step_UseNameLocalAccountPC" xml:space="preserve"><value>Use .\Name for a local account on this PC, or DOMAIN\Name for a domain account.</value></data>
+  <data name="Step_UserWhoSigns" xml:space="preserve"><value>The user who signs in</value></data>
+  <data name="Step_WillRunAsAdministratorWithout" xml:space="preserve"><value>It will run as an administrator without a prompt.</value></data>
+  <data name="Step_WindowsStartsRunHighestPrivileges" xml:space="preserve"><value>Windows starts it with 'Run with highest privileges'. A program running as another account has NO visible window or tray icon — use this only for background tools.</value></data>
+  <data name="Step_WindowsTaskScheduler" xml:space="preserve"><value>Windows Task Scheduler</value></data>
+  <data name="Step_WorkingFolderOptionalDefaultsProgram" xml:space="preserve"><value>Working folder (optional — defaults to the program's folder)</value></data>
+  <data name="Tasks_AccountElevated" xml:space="preserve"><value>{0} · elevated</value></data>
+  <data name="Tasks_AddedMessage" xml:space="preserve"><value>'{0}' will start at your next logon.</value></data>
+  <data name="Tasks_AddedTitle" xml:space="preserve"><value>Task added</value></data>
+  <data name="Tasks_AddTask" xml:space="preserve"><value>Add task</value></data>
+  <data name="Tasks_ChangedBy" xml:space="preserve"><value>Changed by {0} · {1}</value></data>
+  <data name="Tasks_ClickAddTaskUseMove" xml:space="preserve"><value>Click 'Add task', or use 'Move to StartAsAdmin' on the Startup entries page.</value></data>
+  <data name="Tasks_CouldNotSave" xml:space="preserve"><value>Could not save</value></data>
+  <data name="Tasks_DelayAfterLogon" xml:space="preserve"><value>{0} after logon</value></data>
+  <data name="Tasks_DelayAtLogon" xml:space="preserve"><value>At logon</value></data>
+  <data name="Tasks_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Tasks_DeletedMessage" xml:space="preserve"><value>'{0}' was removed.</value></data>
+  <data name="Tasks_DeletedTitle" xml:space="preserve"><value>Task deleted</value></data>
+  <data name="Tasks_DeleteMessage" xml:space="preserve"><value>'{0}' will no longer start at logon.</value></data>
+  <data name="Tasks_DeleteTitle" xml:space="preserve"><value>Delete task?</value></data>
+  <data name="Tasks_DidNotStart" xml:space="preserve"><value>Did not start</value></data>
+  <data name="Tasks_DisabledTitle" xml:space="preserve"><value>Task disabled</value></data>
+  <data name="Tasks_DragToReorder" xml:space="preserve"><value>Drag to change the order</value></data>
+  <data name="Tasks_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Tasks_EnabledTitle" xml:space="preserve"><value>Task enabled</value></data>
+  <data name="Tasks_HelpAboutManagedTasks" xml:space="preserve"><value>Help about managed tasks</value></data>
+  <data name="Tasks_ModeScheduler" xml:space="preserve"><value>Task Scheduler (no UI)</value></data>
+  <data name="Tasks_ModeService" xml:space="preserve"><value>Service (visible on desktop)</value></data>
+  <data name="Tasks_NoTasks" xml:space="preserve"><value>No tasks yet</value></data>
+  <data name="Tasks_ProgramsStartAsAdminStartsAtLogon" xml:space="preserve"><value>Programs StartAsAdmin starts for you at logon — elevated, with a delay, and without any UAC prompt.</value></data>
+  <data name="Tasks_StartAsAdminServiceReachable" xml:space="preserve"><value>The StartAsAdmin service is not reachable</value></data>
+  <data name="Tasks_StartEarlierWhenDelaysEqual" xml:space="preserve"><value>Start earlier (when delays are equal)</value></data>
+  <data name="Tasks_StartedMessage" xml:space="preserve"><value>'{0}' was ready after {1}, without a UAC prompt.</value></data>
+  <data name="Tasks_StartedTitle" xml:space="preserve"><value>Started</value></data>
+  <data name="Tasks_StartLaterWhenDelaysEqual" xml:space="preserve"><value>Start later (when delays are equal)</value></data>
+  <data name="Tasks_StartNowDesktopExactlyAs" xml:space="preserve"><value>Start it now on your desktop, exactly as at logon</value></data>
+  <data name="Tasks_StartTaskAtLogon" xml:space="preserve"><value>Start this task at logon</value></data>
+  <data name="Tasks_TestRun" xml:space="preserve"><value>Test run</value></data>
+  <data name="TaskWizard_AccountDescription" xml:space="preserve"><value>Choose who the program runs as. To skip the admin password prompt, pick your Admin account and keep 'Run elevated' on.</value></data>
+  <data name="TaskWizard_AccountMissing" xml:space="preserve"><value>Enter the account, for example .\Admin.</value></data>
+  <data name="TaskWizard_AccountTitle" xml:space="preserve"><value>Account</value></data>
+  <data name="TaskWizard_DelayOutOfRange" xml:space="preserve"><value>The delay must be between 0 and {0:0} seconds.</value></data>
+  <data name="TaskWizard_EditTitle" xml:space="preserve"><value>Edit '{0}'</value></data>
+  <data name="TaskWizard_LaunchModeDescription" xml:space="preserve"><value>Both modes start the program elevated without a UAC prompt. Pick Service for programs with a window or tray icon.</value></data>
+  <data name="TaskWizard_LaunchModeTitle" xml:space="preserve"><value>Launch mode</value></data>
+  <data name="TaskWizard_NewTitle" xml:space="preserve"><value>New startup task</value></data>
+  <data name="TaskWizard_PasswordMissing" xml:space="preserve"><value>Enter the password of '{0}'. It is verified and stored encrypted by the service.</value></data>
+  <data name="TaskWizard_ProgramDescription" xml:space="preserve"><value>Choose the program StartAsAdmin should start for you, for example C:\Program Files\Hardware Monitor\Monitor.exe.</value></data>
+  <data name="TaskWizard_ProgramMissing" xml:space="preserve"><value>Choose the program with Browse… or paste its full path.</value></data>
+  <data name="TaskWizard_ProgramNotFound" xml:space="preserve"><value>The file '{0}' does not exist. Check the path.</value></data>
+  <data name="TaskWizard_ReviewDescription" xml:space="preserve"><value>Check the settings. Finish saves the task; it starts at your next logon.</value></data>
+  <data name="TaskWizard_ReviewTitle" xml:space="preserve"><value>Review</value></data>
+  <data name="TaskWizard_Save" xml:space="preserve"><value>Save task</value></data>
+  <data name="TaskWizard_SchedulerNeedsAccount" xml:space="preserve"><value>Task Scheduler mode needs a specific account or SYSTEM. Choose Service mode.</value></data>
+  <data name="TaskWizard_TestRunFailed" xml:space="preserve"><value>Test run failed</value></data>
+  <data name="TaskWizard_TestRunReady" xml:space="preserve"><value>Ready after {0}, without a UAC prompt.</value></data>
+  <data name="TaskWizard_TestRunStarted" xml:space="preserve"><value>Test run started</value></data>
+  <data name="TaskWizard_TimingDescription" xml:space="preserve"><value>0 starts the program as soon as you sign in. Add a delay for programs you do not need right away; they start later and make logon feel faster.</value></data>
+  <data name="TaskWizard_TimingTitle" xml:space="preserve"><value>Timing</value></data>
+  <data name="TaskWizard_UntrustedNotAccepted" xml:space="preserve"><value>A standard user could change what this task runs and gain admin rights. Move the program or script under Program Files, or tick 'Start it anyway'.</value></data>
+  <data name="Uninstall_DataDeleted" xml:space="preserve"><value>Task list and saved passwords deleted.</value></data>
+  <data name="Uninstall_DataKept" xml:space="preserve"><value>Task list and saved passwords are kept for a reinstall.</value></data>
+  <data name="Uninstall_DeleteData" xml:space="preserve"><value>Also delete the task list, launch history and saved passwords</value></data>
+  <data name="Uninstall_EntriesRestored" xml:space="preserve"><value>{0} original startup entry turned back on.|{0} original startup entries turned back on.</value></data>
+  <data name="Uninstall_FolderAfterExit" xml:space="preserve"><value>The program folder is deleted when you close StartAsAdmin.</value></data>
+  <data name="Uninstall_Intro" xml:space="preserve"><value>The service is removed together with its Task Scheduler tasks, the Start menu shortcut and the program files. Managed tasks will no longer start at logon.</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>Not found any more: {0}.</value></data>
+  <data name="Uninstall_RestoreEntries" xml:space="preserve"><value>Turn the original startup entry back on (it starts with Windows again, with its usual password prompt)|Turn the {0} original startup entries back on (they start with Windows again, with their usual password prompt)</value></data>
+  <data name="Uninstall_ScheduledTasksRemoved" xml:space="preserve"><value>{0} Task Scheduler task removed.|{0} Task Scheduler tasks removed.</value></data>
+  <data name="Uninstall_ServiceRemoved" xml:space="preserve"><value>The service is removed; managed tasks will not start at logon any more.</value></data>
+  <data name="Uninstall_StepDeleteData" xml:space="preserve"><value>Delete the task list and saved passwords</value></data>
+  <data name="Uninstall_StepRestore" xml:space="preserve"><value>Turn the original startup entries back on</value></data>
+  <data name="Uninstall_StepScheduledTasks" xml:space="preserve"><value>Remove the Task Scheduler tasks</value></data>
+  <data name="Uninstall_Title" xml:space="preserve"><value>Uninstall StartAsAdmin?</value></data>
+  <data name="Wizard_Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Wizard_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Wizard_Finish" xml:space="preserve"><value>Finish</value></data>
+  <data name="Wizard_Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Wizard_PleaseCheck" xml:space="preserve"><value>Please check</value></data>
+  <data name="Wizard_Progress" xml:space="preserve"><value>Step {0} of {1}</value></data>
+</root>

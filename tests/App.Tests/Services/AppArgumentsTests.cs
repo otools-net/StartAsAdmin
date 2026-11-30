@@ -25,6 +25,16 @@ public sealed class AppArgumentsTests
     }
 
     [Fact]
+    public void FirstRunWelcome_RoundTripsThroughParse() =>
+        Assert.Equal(
+            StartAction.FirstRunWizardWelcome,
+            AppArguments.Parse(AppArguments.ForElevatedRestart("S-1-5-21-42", StartAction.FirstRunWizardWelcome)).StartAction);
+
+    [Fact]
+    public void Parse_UnknownOpenValue_OpensNothing() =>
+        Assert.Equal(StartAction.None, AppArguments.Parse(["--open", "elsewhere"]).StartAction);
+
+    [Fact]
     public void Parse_IgnoresValuesThatAreNotSids() =>
         Assert.Null(AppArguments.Parse(["--interactive-user-sid", "C:\\evil"]).InteractiveUserSid);
 

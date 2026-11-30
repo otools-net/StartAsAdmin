@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Core.Security;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Security;
 
@@ -37,8 +39,7 @@ internal static class FilePinning
     {
         if (task.Pins is not { Count: > 0 } pins)
         {
-            return PinCheck.Blocked("This task was allowed from an unsafe location before StartAsAdmin pinned its files. "
-                + "Open it in the task wizard and save it again to confirm the program.");
+            return PinCheck.Blocked(InfrastructureStrings.Pin_NotPinnedYet);
         }
 
         var held = new List<IDisposable>();
@@ -71,14 +72,13 @@ internal static class FilePinning
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                return $"'{pin.Path}' cannot be opened to check it ({ex.Message}).";
+                return UiText.Format(InfrastructureStrings.Pin_CannotOpen, pin.Path, ex.Message);
             }
 
             held.Add(stream);
             if (!Matches(pin, stream))
             {
-                return $"'{pin.Path}' changed since an administrator allowed it. If you updated the program yourself, "
-                    + "open the task in the wizard and save it again.";
+                return UiText.Format(InfrastructureStrings.Pin_Changed, pin.Path);
             }
         }
 
@@ -90,7 +90,7 @@ internal static class FilePinning
     {
         var unpinned = PinnedPaths(task).FirstOrDefault(path =>
             !pins.Any(pin => string.Equals(pin.Path, path, StringComparison.OrdinalIgnoreCase)));
-        return unpinned is null ? null : $"'{unpinned}' was not there when an administrator allowed this task.";
+        return unpinned is null ? null : UiText.Format(InfrastructureStrings.Pin_NewFile, unpinned);
     }
 
     /// <summary>Same bytes; or, for a signed pin, a valid signature of the same publisher and file (an update).</summary>

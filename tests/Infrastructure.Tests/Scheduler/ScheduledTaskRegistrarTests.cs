@@ -8,6 +8,10 @@ namespace Otools.Net.StartAsAdmin.Infrastructure.Tests.Scheduler;
 public sealed class ScheduledTaskRegistrarTests
 {
     [Fact]
+    public void FolderPath_IsInTheOtoolsNetVendorFolder() =>
+        Assert.Equal($@"\{Core.ServiceIdentity.VendorFolderName}\StartAsAdmin", ScheduledTaskRegistrar.FolderPath);
+
+    [Fact]
     public void Configure_ElevatedTask_UsesHighestRunLevelAndLogonDelay()
     {
         var task = TestData.Task(delaySeconds: 15, mode: LaunchMode.TaskScheduler) with { Arguments = "/min" };

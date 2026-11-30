@@ -14,7 +14,7 @@ Each managed task picks a `LaunchMode`:
    token, or SYSTEM), sets the token's session id to the user's session and calls
    `CreateProcessAsUser` with desktop `winsta0\default`. The process is created already elevated,
    so `consent.exe` (UAC) is never involved, and its windows/tray icon appear on the user's desktop.
-2. **Task Scheduler** — a task under `\Otools\StartAsAdmin\` with `RunLevel=Highest`, a logon trigger
+2. **Task Scheduler** — a task under `\Otools.net\StartAsAdmin\` with `RunLevel=Highest`, a logon trigger
    with delay, and stored credentials (`TaskLogonType.Password`). Also no UAC prompt, but a task
    running as a *different* user runs in a non-interactive session: **no UI**. Only for headless apps.
 

@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Otools.Net.StartAsAdmin.App.Resources;
+using Otools.Net.StartAsAdmin.Core.Localization;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels.Wizards;
 
@@ -36,11 +38,11 @@ public abstract partial class WizardViewModel : ObservableObject
 
     public bool IsLastStep => CurrentIndex == Steps.Count - 1;
 
-    public string NextText => IsLastStep ? FinishText : "Next";
+    public string NextText => IsLastStep ? FinishText : Strings.Wizard_Next;
 
-    public string ProgressText => $"Step {CurrentIndex + 1} of {Steps.Count}";
+    public string ProgressText => UiText.Format(Strings.Wizard_Progress, CurrentIndex + 1, Steps.Count);
 
-    protected virtual string FinishText => "Finish";
+    protected virtual string FinishText => Strings.Wizard_Finish;
 
     /// <summary>Activates the first step. Call once when the window opens.</summary>
     public Task StartAsync() => GoToAsync(0);

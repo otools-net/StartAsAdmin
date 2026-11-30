@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Otools.Net.StartAsAdmin.Core.Resources;
 
 namespace Otools.Net.StartAsAdmin.Core.Ipc;
 
@@ -25,7 +26,7 @@ public sealed record PipeResponse(bool Success, string? Error = null, JsonElemen
     {
         if (!Success)
         {
-            throw new PipeCommandException(Error ?? "The service reported an unknown error.");
+            throw new PipeCommandException(Error ?? CoreStrings.Pipe_UnknownError);
         }
     }
 }

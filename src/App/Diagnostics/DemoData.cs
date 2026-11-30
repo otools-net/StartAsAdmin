@@ -68,7 +68,7 @@ internal static class DemoData
         private readonly List<ManagedTask> _tasks = [.. Tasks];
 
         public Task<ServiceStatusInfo> GetStatusAsync(CancellationToken cancellationToken = default) =>
-            System.Threading.Tasks.Task.FromResult(new ServiceStatusInfo("1.0.0", now.AddHours(-3), _tasks.Count, @"C:\ProgramData\Otools\StartAsAdmin"));
+            System.Threading.Tasks.Task.FromResult(new ServiceStatusInfo("1.0.0", now.AddHours(-3), _tasks.Count, @"C:\ProgramData\Otools.net\StartAsAdmin"));
 
         public Task<IReadOnlyList<ManagedTask>> GetTasksAsync(CancellationToken cancellationToken = default) =>
             System.Threading.Tasks.Task.FromResult<IReadOnlyList<ManagedTask>>(_tasks);
@@ -166,7 +166,7 @@ internal static class DemoData
 
     private sealed class DemoServiceInstaller : IServiceInstaller
     {
-        public string InstallFolder => $@"{_programFiles}\Otools\StartAsAdmin";
+        public string InstallFolder => $@"{_programFiles}\Otools.net\StartAsAdmin";
 
         public ServiceState GetState() => ServiceState.Running;
 

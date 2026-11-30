@@ -1,8 +1,10 @@
 using System.Security.AccessControl;
 using System.Security.Principal;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Core.Security;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Security;
 
@@ -34,8 +36,7 @@ public sealed class ExecutableTrustChecker : IExecutableTrustChecker
         var isScriptHost = ProgramKinds.IsScriptHost(task.ExecutablePath);
         if (isScriptHost)
         {
-            warnings.Add($"{Path.GetFileName(task.ExecutablePath)} runs whatever its arguments tell it to, as an administrator. "
-                + "Only keep this task if you recognise the command.");
+            warnings.Add(UiText.Format(InfrastructureStrings.Trust_ScriptHost, Path.GetFileName(task.ExecutablePath)));
         }
 
         CheckArguments(task.Arguments, isScriptHost, issues, warnings);
@@ -60,7 +61,7 @@ public sealed class ExecutableTrustChecker : IExecutableTrustChecker
     {
         if (string.IsNullOrWhiteSpace(executablePath) || !File.Exists(executablePath))
         {
-            return new ExecutableTrustReport(false, ["The program file does not exist."]);
+            return new ExecutableTrustReport(false, [InfrastructureStrings.Trust_ProgramMissing]);
         }
 
         var issues = new List<string>();
@@ -77,19 +78,19 @@ public sealed class ExecutableTrustChecker : IExecutableTrustChecker
         var references = CommandLineReferences.Parse(arguments);
         foreach (var path in references.NetworkPaths)
         {
-            issues.Add($"The arguments refer to the network location '{path}'; its permissions cannot be checked.");
+            issues.Add(UiText.Format(InfrastructureStrings.Trust_NetworkPath, path));
         }
 
         if (isScriptHost)
         {
-            issues.AddRange(references.Urls.Select(url => $"The arguments load code from the internet ('{url}')."));
+            issues.AddRange(references.Urls.Select(url => UiText.Format(InfrastructureStrings.Trust_InternetCode, url)));
         }
 
         foreach (var path in references.LocalPaths)
         {
             var findings = InspectReference(path);
             var target = isScriptHost || ProgramKinds.IsCodeFile(path) ? issues : warnings;
-            target.AddRange(findings.Select(finding => $"Argument '{path}': {finding}"));
+            target.AddRange(findings.Select(finding => UiText.Format(InfrastructureStrings.Trust_ArgumentFinding, path, finding)));
         }
     }
 
@@ -103,7 +104,7 @@ public sealed class ExecutableTrustChecker : IExecutableTrustChecker
             return;
         }
 
-        issues.AddRange(InspectReference(task.WorkingDirectory).Select(finding => $"Working folder: {finding}"));
+        issues.AddRange(InspectReference(task.WorkingDirectory).Select(finding => UiText.Format(InfrastructureStrings.Trust_WorkingFolderFinding, finding)));
     }
 
     /// <summary>
@@ -118,7 +119,7 @@ public sealed class ExecutableTrustChecker : IExecutableTrustChecker
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
         {
-            return [$"its permissions could not be checked ({ex.Message})"];
+            return [UiText.Format(InfrastructureStrings.Trust_PermissionsUnreadable, ex.Message)];
         }
     }
 
@@ -139,7 +140,7 @@ public sealed class ExecutableTrustChecker : IExecutableTrustChecker
             Inspect(new DirectoryInfo(folder).GetAccessControl(), folder, issues);
             if (issues.Count > before)
             {
-                issues.Insert(before, $"'{path}' does not exist yet, and a standard user could create it.");
+                issues.Insert(before, UiText.Format(InfrastructureStrings.Trust_PathCanBeCreated, path));
             }
         }
 
@@ -171,14 +172,14 @@ public sealed class ExecutableTrustChecker : IExecutableTrustChecker
     {
         if (security.GetOwner(typeof(SecurityIdentifier)) is SecurityIdentifier owner && !IsTrusted(owner))
         {
-            issues.Add($"{DisplayName(owner)} owns '{target}' and can change its permissions.");
+            issues.Add(UiText.Format(InfrastructureStrings.Trust_UntrustedOwner, DisplayName(owner), target));
         }
 
         foreach (FileSystemAccessRule rule in security.GetAccessRules(true, true, typeof(SecurityIdentifier)))
         {
             if (GrantsWriteToUntrusted(rule))
             {
-                issues.Add($"{DisplayName(rule.IdentityReference)} can modify '{target}'.");
+                issues.Add(UiText.Format(InfrastructureStrings.Trust_UntrustedWriter, DisplayName(rule.IdentityReference), target));
             }
         }
     }

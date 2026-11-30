@@ -1,6 +1,8 @@
 using Microsoft.Win32;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Registry;
 
@@ -19,7 +21,7 @@ public sealed class RegistryRunProvider(IReadOnlyList<RunKeyLocation> locations,
         var location = FindLocation(entry);
         if (location.ApprovedKeyPath is null)
         {
-            throw new InvalidOperationException($"'{entry.Name}' is a RunOnce entry. Windows cannot disable it, only delete it.");
+            throw new InvalidOperationException(UiText.Format(InfrastructureStrings.Entry_RunOnceCannotDisable, entry.Name));
         }
 
         using var baseKey = location.OpenBaseKey();

@@ -5,6 +5,7 @@
   Folder (default): artifacts\publish\StartAsAdmin\
             StartAsAdmin.exe        the desktop app (run it, the setup wizard installs everything)
             Help\*.md               the user guide
+            LICENSE.txt             the MIT license
             service\                the Windows service binaries
 
   -Portable: artifacts\publish\StartAsAdmin-portable\StartAsAdmin.exe — one file. It embeds the folder
@@ -44,6 +45,13 @@ function Reset-Folder([string]$path) {
 }
 
 function Publish-Project([string]$project, [string]$destination, [string[]]$extra = @()) {
+    # Framework-dependent and self-contained publishes share obj\, and the cached apphost (whose runtime search
+    # differs between the two, see AppHostDotNetSearch) is not rebuilt when only the mode changes. A stale one
+    # gave a self-contained service that could not find its runtime and never started.
+    $objFolder = Join-Path (Split-Path $project -Parent) "obj\$Configuration"
+    if (Test-Path $objFolder) {
+        Get-ChildItem $objFolder -Recurse -File -Filter 'apphost*.exe' | Remove-Item -Force
+    }
     $arguments = @(
         'publish', $project,
         '--configuration', $Configuration,
@@ -86,8 +94,8 @@ $singleFile = @(
     '-p:PublishSingleFile=true',
     "-p:PortablePayload=$payload",
     '-p:PublishDocumentationFiles=false',
-    '-p:PublishReferencesDocumentationFiles=false',
-    '-p:SatelliteResourceLanguages=en'
+    '-p:PublishReferencesDocumentationFiles=false'
+    # SatelliteResourceLanguages (en;es;ru, Directory.Build.props) keeps the UI translations in the bundle.
 )
 if ($SelfContained) {
     # WPF's native DLLs are not part of a self-contained app's managed bundle: extract them at start.

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_None" xml:space="preserve"><value>(no account)</value></data>
+  <data name="Account_SignedInUser" xml:space="preserve"><value>Signed-in user</value></data>
+  <data name="Duration_Milliseconds" xml:space="preserve"><value>{0:0} ms</value></data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve"><value>{0} min {1} s</value></data>
+  <data name="Duration_Seconds" xml:space="preserve"><value>{0:0.0} s</value></data>
+  <data name="Pipe_UnknownError" xml:space="preserve"><value>The service reported an unknown error.</value></data>
+  <data name="Risk_PerUserSource" xml:space="preserve"><value>Any program you run can add entries to '{0}'. Only move it if you know what '{1}' is.</value></data>
+  <data name="Risk_ScriptHost" xml:space="preserve"><value>It runs {0}, which would run whatever the command says as an administrator.</value></data>
+  <data name="Validation_AccountMissing" xml:space="preserve"><value>Enter the account the program runs as, for example .\Admin.</value></data>
+  <data name="Validation_DelayOutOfRange" xml:space="preserve"><value>The delay must be between 0 seconds and {0:0} minutes.</value></data>
+  <data name="Validation_NameMissing" xml:space="preserve"><value>Enter a name for the task.</value></data>
+  <data name="Validation_NameTooLong" xml:space="preserve"><value>The name can have at most {0} characters.</value></data>
+  <data name="Validation_ProgramMissing" xml:space="preserve"><value>Choose the program to start.</value></data>
+  <data name="Validation_ProgramNotFullPath" xml:space="preserve"><value>The program path must be a full path, for example C:\Program Files\App\app.exe.</value></data>
+  <data name="Validation_SchedulerNeedsAccount" xml:space="preserve"><value>Task Scheduler mode needs a specific account or SYSTEM. Use Service mode for the signed-in user.</value></data>
+</root>

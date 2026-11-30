@@ -1,9 +1,11 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
 using Otools.Net.StartAsAdmin.Core.Dashboard;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Localization;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
 
@@ -17,6 +19,7 @@ public sealed partial class ManagedTasksViewModel(
 {
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanEdit))]
+    [NotifyCanExecuteChangedFor(nameof(MoveToCommand))]
     private bool _isServiceAvailable = true;
 
     [ObservableProperty]
@@ -64,7 +67,7 @@ public sealed partial class ManagedTasksViewModel(
     {
         if (wizards.ShowTaskEditor(null, null) is { } created)
         {
-            notifications.ShowSuccess("Task added", $"'{created.Name}' will start at your next logon.");
+            notifications.ShowSuccess(Strings.Tasks_AddedTitle, UiText.Format(Strings.Tasks_AddedMessage, created.Name));
             await LoadAsync();
         }
     }
@@ -81,19 +84,19 @@ public sealed partial class ManagedTasksViewModel(
     [RelayCommand]
     private async Task DeleteAsync(ManagedTaskItemViewModel item)
     {
-        if (!await dialogs.ConfirmAsync("Delete task?", $"'{item.Name}' will no longer start at logon.", "Delete"))
+        if (!await dialogs.ConfirmAsync(Strings.Tasks_DeleteTitle, UiText.Format(Strings.Tasks_DeleteMessage, item.Name), Strings.Common_Delete))
         {
             return;
         }
 
-        await RunAsync(() => service.DeleteTaskAsync(item.Task.Id), "Task deleted", $"'{item.Name}' was removed.");
+        await RunAsync(() => service.DeleteTaskAsync(item.Task.Id), Strings.Tasks_DeletedTitle, UiText.Format(Strings.Tasks_DeletedMessage, item.Name));
     }
 
     [RelayCommand]
     private Task ToggleEnabledAsync(ManagedTaskItemViewModel item) =>
         RunAsync(
             () => service.SaveTaskAsync(item.Task with { IsEnabled = !item.Task.IsEnabled }),
-            item.Task.IsEnabled ? "Task disabled" : "Task enabled",
+            item.Task.IsEnabled ? Strings.Tasks_DisabledTitle : Strings.Tasks_EnabledTitle,
             item.Name);
 
     [RelayCommand]
@@ -104,16 +107,16 @@ public sealed partial class ManagedTasksViewModel(
             var record = await service.TestRunAsync(item.Task.Id);
             if (record.Succeeded)
             {
-                notifications.ShowSuccess("Started", $"'{item.Name}' was ready after {DurationFormatter.Format(record.StartDuration)}, without a UAC prompt.");
+                notifications.ShowSuccess(Strings.Tasks_StartedTitle, UiText.Format(Strings.Tasks_StartedMessage, item.Name, DurationFormatter.Format(record.StartDuration)));
             }
             else
             {
-                notifications.ShowError("Did not start", record.ErrorMessage ?? "Unknown error");
+                notifications.ShowError(Strings.Tasks_DidNotStart, record.ErrorMessage ?? Strings.Common_UnknownError);
             }
         }
         catch (Exception ex) when (ServiceErrors.IsExpected(ex))
         {
-            notifications.ShowError("Did not start", ServiceErrors.Describe(ex));
+            notifications.ShowError(Strings.Tasks_DidNotStart, ServiceErrors.Describe(ex));
         }
     }
 
@@ -123,17 +126,25 @@ public sealed partial class ManagedTasksViewModel(
     [RelayCommand]
     private Task MoveDownAsync(ManagedTaskItemViewModel item) => MoveAsync(item, +1);
 
-    private async Task MoveAsync(ManagedTaskItemViewModel item, int direction)
+    private Task MoveAsync(ManagedTaskItemViewModel item, int direction) => MoveToAsync(item, Tasks.IndexOf(item) + direction);
+
+    /// <summary>Drag and drop on the task list: puts the dragged task at its new position.</summary>
+    [RelayCommand(CanExecute = nameof(CanEdit))]
+    private Task MoveTo(ItemMove move) =>
+        move.Item is ManagedTaskItemViewModel item ? MoveToAsync(item, move.NewIndex) : Task.CompletedTask;
+
+    /// <summary>Moves <paramref name="item"/> to <paramref name="newIndex"/> and saves the new order of every task.</summary>
+    private async Task MoveToAsync(ManagedTaskItemViewModel item, int newIndex)
     {
         var index = Tasks.IndexOf(item);
-        var otherIndex = index + direction;
-        if (index < 0 || otherIndex < 0 || otherIndex >= Tasks.Count)
+        if (index < 0 || newIndex < 0 || newIndex >= Tasks.Count || newIndex == index)
         {
             return;
         }
 
+        // Show the new position at once; the reload after saving confirms it (or restores the old one on error).
+        Tasks.Move(index, newIndex);
         var reordered = Tasks.Select(t => t.Task).ToList();
-        (reordered[index], reordered[otherIndex]) = (reordered[otherIndex], reordered[index]);
         await RunAsync(
             async () =>
             {
@@ -158,7 +169,7 @@ public sealed partial class ManagedTasksViewModel(
         }
         catch (Exception ex) when (ServiceErrors.IsExpected(ex))
         {
-            notifications.ShowError("Could not save", ServiceErrors.Describe(ex));
+            notifications.ShowError(Strings.Tasks_CouldNotSave, ServiceErrors.Describe(ex));
         }
 
         await LoadAsync();

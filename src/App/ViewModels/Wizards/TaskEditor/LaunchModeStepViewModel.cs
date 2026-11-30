@@ -1,3 +1,4 @@
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Models;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels.Wizards.TaskEditor;
@@ -16,10 +17,10 @@ public sealed class LaunchModeStepViewModel : WizardStepViewModel
         };
     }
 
-    public override string Title => "Launch mode";
+    public override string Title => Strings.TaskWizard_LaunchModeTitle;
 
     public override string Description =>
-        "Both modes start the program elevated without a UAC prompt. Pick Service for programs with a window or tray icon.";
+        Strings.TaskWizard_LaunchModeDescription;
 
     public TaskDraft Draft { get; }
 
@@ -63,6 +64,6 @@ public sealed class LaunchModeStepViewModel : WizardStepViewModel
     public override Task<bool> ValidateAsync()
     {
         var isPossible = !IsTaskSchedulerMode || IsTaskSchedulerAvailable;
-        return Task.FromResult(isPossible || Fail("Task Scheduler mode needs a specific account or SYSTEM. Choose Service mode."));
+        return Task.FromResult(isPossible || Fail(Strings.TaskWizard_SchedulerNeedsAccount));
     }
 }

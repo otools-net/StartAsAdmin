@@ -1,7 +1,9 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Dashboard;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Core.Security;
 using Otools.Net.StartAsAdmin.Core.Validation;
@@ -17,9 +19,9 @@ public sealed partial class ReviewStepViewModel(TaskDraft draft, IStartAsAdminSe
     [ObservableProperty]
     private bool _testRunAfterSave = true;
 
-    public override string Title => "Review";
+    public override string Title => Strings.TaskWizard_ReviewTitle;
 
-    public override string Description => "Check the settings. Finish saves the task; it starts at your next logon.";
+    public override string Description => Strings.TaskWizard_ReviewDescription;
 
     public TaskDraft Draft { get; } = draft;
 
@@ -54,7 +56,7 @@ public sealed partial class ReviewStepViewModel(TaskDraft draft, IStartAsAdminSe
 
         var isSafeOrAccepted = !IsUntrusted || Draft.AllowUntrustedLocation;
         return Task.FromResult(isSafeOrAccepted
-            || Fail("A standard user could change what this task runs and gain admin rights. Move the program or script under Program Files, or tick 'Start it anyway'."));
+            || Fail(Strings.TaskWizard_UntrustedNotAccepted));
     }
 
     private static IEnumerable<string> CollectWarnings(ManagedTask task, ExecutableTrustReport report)
@@ -82,13 +84,13 @@ public sealed partial class ReviewStepViewModel(TaskDraft draft, IStartAsAdminSe
     private void BuildSummary(ManagedTask task)
     {
         SummaryLines.Clear();
-        SummaryLines.Add($"Name: {task.Name}");
-        SummaryLines.Add($"Command: {task.CommandLine}");
-        SummaryLines.Add($"Runs as: {task.AccountDisplay}{(task.RunElevated ? " (elevated, no UAC prompt)" : string.Empty)}");
-        SummaryLines.Add($"Started by: {(task.LaunchMode == LaunchMode.Service ? "StartAsAdmin service" : "Task Scheduler")}");
+        SummaryLines.Add(UiText.Format(Strings.Review_Name, task.Name));
+        SummaryLines.Add(UiText.Format(Strings.Review_Command, task.CommandLine));
+        SummaryLines.Add(UiText.Format(task.RunElevated ? Strings.Review_RunsAsElevated : Strings.Review_RunsAs, task.AccountDisplay));
+        SummaryLines.Add(task.LaunchMode == LaunchMode.Service ? Strings.Review_StartedByService : Strings.Review_StartedByScheduler);
         SummaryLines.Add(task.Delay == TimeSpan.Zero
-            ? "Delay after logon: none, starts right away"
-            : $"Delay after logon: {DurationFormatter.Format(task.Delay)}");
-        SummaryLines.Add(task.IsEnabled ? "Enabled" : "Disabled (saved but not started)");
+            ? Strings.Review_NoDelay
+            : UiText.Format(Strings.Review_Delay, DurationFormatter.Format(task.Delay)));
+        SummaryLines.Add(task.IsEnabled ? Strings.Common_Enabled : Strings.Review_Disabled);
     }
 }

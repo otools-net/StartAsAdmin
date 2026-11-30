@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 using AccountNameParser = Otools.Net.StartAsAdmin.Core.Parsing.AccountName;
@@ -23,13 +24,13 @@ public sealed partial class AdminAccountStepViewModel : WizardStepViewModel
     {
         _service = service;
         _settings = settings;
-        _accountName = settings.Current.DefaultAdminAccount ?? (session.IsElevated ? session.ProcessAccountName : ".\\Admin");
+        _accountName = AccountNameParser.Shorten(settings.Current.DefaultAdminAccount ?? (session.IsElevated ? session.ProcessAccountName : "Admin"));
     }
 
-    public override string Title => "Admin account";
+    public override string Title => Strings.Step_AdminAccount;
 
     public override string Description =>
-        "Enter the administrator account that your admin tools should run as. The password is checked with Windows and stored encrypted.";
+        Strings.FirstRun_AdminAccountDescription;
 
     public bool IsAlreadyStored =>
         !string.IsNullOrWhiteSpace(AccountName)
@@ -45,7 +46,7 @@ public sealed partial class AdminAccountStepViewModel : WizardStepViewModel
     {
         if (string.IsNullOrWhiteSpace(AccountName))
         {
-            return Fail("Enter the account name, for example .\\Admin or MYPC\\Admin.");
+            return Fail(Strings.FirstRun_AdminAccountMissing);
         }
 
         if (IsAlreadyStored && string.IsNullOrEmpty(Password))
@@ -56,7 +57,7 @@ public sealed partial class AdminAccountStepViewModel : WizardStepViewModel
 
         if (string.IsNullOrEmpty(Password))
         {
-            return Fail("Enter the password of the Admin account.");
+            return Fail(Strings.FirstRun_AdminPasswordMissing);
         }
 
         await _service.SetCredentialAsync(AccountName.Trim(), Password);

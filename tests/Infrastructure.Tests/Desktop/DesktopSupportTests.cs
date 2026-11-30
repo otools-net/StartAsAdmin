@@ -14,7 +14,7 @@ public sealed class DesktopSupportTests : IDisposable
     public void Settings_RoundTrip()
     {
         var store = new AppSettingsStore(_folder.File(@"sub\settings.json"));
-        var settings = new AppSettings { Theme = AppThemePreference.Dark, FirstRunCompleted = true, DefaultAdminAccount = ".\\Admin" };
+        var settings = new AppSettings { Theme = AppThemePreference.Dark, FirstRunCompleted = true, DefaultAdminAccount = ".\\Admin", Language = "ru" };
 
         store.Save(settings);
 
@@ -34,7 +34,7 @@ public sealed class DesktopSupportTests : IDisposable
     [Fact]
     public void Settings_PathIsInsideTheGivenProfile() =>
         Assert.Equal(
-            @"C:\Users\jane\AppData\Local\Otools\StartAsAdmin\settings.json",
+            @"C:\Users\jane\AppData\Local\Otools.net\StartAsAdmin\settings.json",
             AppSettingsStore.PathForProfile(@"C:\Users\jane"));
 
     [Fact]
@@ -60,16 +60,40 @@ public sealed class DesktopSupportTests : IDisposable
     }
 
     [Fact]
+    public void Help_WithLanguage_UsesTranslatedPages_AndEnglishForTheRest()
+    {
+        _folder.CreateFile("01-first.md", "# First page");
+        _folder.CreateFile("02-second.md", "# Second page");
+        Directory.CreateDirectory(_folder.File("es"));
+        _folder.CreateFile(@"es\01-first.md", "# Primera página");
+
+        var topics = new HelpLibrary(_folder.Path, "es").GetTopics();
+
+        Assert.Equal(["Primera página", "Second page"], topics.Select(t => t.Title));
+        Assert.Equal(["01-first", "02-second"], topics.Select(t => t.Id));
+    }
+
+    [Fact]
+    public void Help_TranslationOnlyPages_AreNotListed()
+    {
+        _folder.CreateFile("01-first.md", "# First page");
+        Directory.CreateDirectory(_folder.File("ru"));
+        _folder.CreateFile(@"ru\09-extra.md", "# Лишняя");
+
+        Assert.Equal(["01-first"], new HelpLibrary(_folder.Path, "ru").GetTopics().Select(t => t.Id));
+    }
+
+    [Fact]
     public void Help_MissingFolder_HasNoTopics() =>
         Assert.Empty(new HelpLibrary(_folder.File("missing")).GetTopics());
 
     [Fact]
     public void ScCreate_QuotesPathAndUsesAutoStartAsLocalSystem()
     {
-        var args = ServiceControlCommands.Create(@"C:\Program Files\Otools\StartAsAdmin\service\svc.exe");
+        var args = ServiceControlCommands.Create(@"C:\Program Files\Otools.net\StartAsAdmin\service\svc.exe");
 
         Assert.Equal(
-            ["create", ServiceIdentity.ServiceName, "binPath=", "\"C:\\Program Files\\Otools\\StartAsAdmin\\service\\svc.exe\"",
+            ["create", ServiceIdentity.ServiceName, "binPath=", "\"C:\\Program Files\\Otools.net\\StartAsAdmin\\service\\svc.exe\"",
              "start=", "auto", "obj=", "LocalSystem", "DisplayName=", ServiceIdentity.DisplayName],
             args);
     }
@@ -81,6 +105,15 @@ public sealed class DesktopSupportTests : IDisposable
     [Fact]
     public void ScUpdate_KeepsQuotedPath() =>
         Assert.Contains("\"C:\\x y\\svc.exe\"", ServiceControlCommands.UpdatePath(@"C:\x y\svc.exe"));
+
+    [Fact]
+    public void ScUpdate_RefreshesTheDisplayName_SoOlderInstallsShowTheOtoolsNetBrand()
+    {
+        var args = ServiceControlCommands.UpdatePath(@"C:\x\svc.exe");
+
+        Assert.Equal("Otools.net StartAsAdmin", ServiceIdentity.DisplayName);
+        Assert.Equal(["DisplayName=", ServiceIdentity.DisplayName], args.TakeLast(2));
+    }
 
     [Fact]
     public void DirectoryCopier_CopiesNestedFilesAndOverwrites()

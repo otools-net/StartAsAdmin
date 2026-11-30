@@ -21,6 +21,11 @@
       <converters:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVisibility" />
       <converters:NotEmptyToBooleanConverter x:Key="NotEmptyToBool" />
       <converters:NotEmptyToVisibilityConverter x:Key="NotEmptyToVisibility" />
+      <converters:EnumTextConverter x:Key="EnumText" />
+      <!--  ComboBox items that are enum values: show their translated text.  -->
+      <DataTemplate x:Key="EnumTextTemplate">
+        <TextBlock Text="{Binding Converter={StaticResource EnumText}}" />
+      </DataTemplate>
     </ResourceDictionary>
   </Application.Resources>
 </Application>

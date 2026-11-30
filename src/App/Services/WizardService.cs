@@ -1,10 +1,13 @@
 using System.Windows;
+using Otools.Net.StartAsAdmin.App.Resources;
+using Otools.Net.StartAsAdmin.App.ViewModels;
 using Otools.Net.StartAsAdmin.App.ViewModels.Wizards;
 using Otools.Net.StartAsAdmin.App.ViewModels.Wizards.FirstRun;
 using Otools.Net.StartAsAdmin.App.ViewModels.Wizards.TaskEditor;
 using Otools.Net.StartAsAdmin.App.Views.Wizards;
 using Otools.Net.StartAsAdmin.Core.Dashboard;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
@@ -19,15 +22,20 @@ public sealed class WizardService(
     IServiceInstaller installer,
     ISettingsService settings,
     INotificationService notifications,
+    DashboardViewModel dashboard,
     AppSession session) : IWizardService
 {
     public bool ShowFirstRun(bool resumeAfterElevation = false)
     {
         var wizard = new FirstRunWizardViewModel(elevation, installer, service, catalog, settings, session);
         var completed = ShowDialog(wizard, resumeAfterElevation ? wizard.ResumeAfterElevationAsync : wizard.StartAsync);
+
+        // The dashboard page is reused and loaded before the wizard ran (service missing, no tasks yet); even a
+        // cancelled wizard may have installed the service, so reload it either way.
+        _ = dashboard.LoadCommand.ExecuteAsync(null);
         if (completed && wizard.ImportedCount > 0)
         {
-            notifications.ShowSuccess("Setup complete", $"{wizard.ImportedCount} program(s) now start through StartAsAdmin.");
+            notifications.ShowSuccess(Strings.FirstRun_CompleteTitle, PluralText.Format(Strings.FirstRun_CompleteMessage, wizard.ImportedCount));
         }
 
         return completed;
@@ -36,6 +44,7 @@ public sealed class WizardService(
     public ManagedTask? ShowTaskEditor(ManagedTask? existing, StartupEntry? sourceEntry)
     {
         var defaultAccount = settings.Current.DefaultAdminAccount ?? (session.IsElevated ? session.ProcessAccountName : null);
+        defaultAccount = defaultAccount is null ? null : Core.Parsing.AccountName.Shorten(defaultAccount);
         var wizard = TaskWizardViewModel.Create(service, catalog, shell, existing, sourceEntry, defaultAccount);
         if (!ShowDialog(wizard, wizard.StartAsync))
         {
@@ -55,11 +64,11 @@ public sealed class WizardService(
 
         if (record.Succeeded)
         {
-            notifications.ShowSuccess("Test run started", $"Ready after {DurationFormatter.Format(record.StartDuration)}, without a UAC prompt.");
+            notifications.ShowSuccess(Strings.TaskWizard_TestRunStarted, UiText.Format(Strings.TaskWizard_TestRunReady, DurationFormatter.Format(record.StartDuration)));
         }
         else
         {
-            notifications.ShowError("Test run failed", record.ErrorMessage ?? "Unknown error");
+            notifications.ShowError(Strings.TaskWizard_TestRunFailed, record.ErrorMessage ?? Strings.Common_UnknownError);
         }
     }
 

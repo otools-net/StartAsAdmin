@@ -54,7 +54,14 @@ public static class InstallFolderRemover
     {
         // Full path: the elevated app must never pick up a powershell.exe from the PATH or current folder.
         var powerShell = Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe");
-        var startInfo = new ProcessStartInfo(powerShell) { UseShellExecute = false, CreateNoWindow = true };
+        // Not the app's working folder: the Start menu shortcut starts the app *inside* the install folder, and a
+        // process whose current folder is in there keeps that folder from being deleted.
+        var startInfo = new ProcessStartInfo(powerShell)
+        {
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            WorkingDirectory = Environment.SystemDirectory,
+        };
         foreach (var argument in new[] { "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", BuildDeferredDeleteScript(processId, installFolder) })
         {
             startInfo.ArgumentList.Add(argument);

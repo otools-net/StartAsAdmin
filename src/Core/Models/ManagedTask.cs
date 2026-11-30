@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Otools.Net.StartAsAdmin.Core.Resources;
 
 namespace Otools.Net.StartAsAdmin.Core.Models;
 
@@ -74,8 +75,8 @@ public sealed record ManagedTask
     [JsonIgnore]
     public string AccountDisplay => RunAs switch
     {
-        RunAsAccount.CurrentUser => "Signed-in user",
+        RunAsAccount.CurrentUser => CoreStrings.Account_SignedInUser,
         RunAsAccount.LocalSystem => "SYSTEM",
-        _ => AccountName ?? "(no account)",
+        _ => string.IsNullOrWhiteSpace(AccountName) ? CoreStrings.Account_None : Parsing.AccountName.Shorten(AccountName),
     };
 }

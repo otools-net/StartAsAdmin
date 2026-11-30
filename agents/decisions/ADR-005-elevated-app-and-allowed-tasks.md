@@ -30,14 +30,19 @@ Allowing such a task used to switch the trust check off for good: the user could
 (`HKCU\Environment`), which the user (and their malware) controls.
 - `StartupHookSupport=false` in App and Service: `DOTNET_STARTUP_HOOKS` is ignored (runtimeconfig
   `System.StartupHookProvider.IsSupported: false`).
-- `AppHostDotNetSearch=Global` in App and Service: the published apphost ignores `DOTNET_ROOT` and app-local
-  runtimes (host trace shows "search location options: 8"). Applied at publish only (that is what gets installed).
+- `AppHostDotNetSearch` in App and Service: the published apphost never uses `DOTNET_ROOT`. Framework-dependent
+  builds search `Global` only (host trace "search location options: 8"); self-contained builds search `AppLocal`
+  only ("options: 1"): their runtime sits next to the exe in Program Files, and `Global` would find none (the
+  service then never starts). Applied at publish only (that is what gets installed).
 - CLR profiler variables (`CORECLR_PROFILER*`, `COR_PROFILER*`) and `DOTNET_ADDITIONAL_DEPS` cannot be blocked
   from inside the process: the profiler loads before managed code. `RiskyEnvironment` detects them and the
   elevated main window shows an error banner. Residual risk, shared by every elevated .NET app.
 - `ElevationTarget`: "Restart as administrator" starts the installed Program Files copy when the running exe
-  is in a user-writable folder, unless the running copy is newer (running a new portable exe is how admins
-  upgrade). Before installation the running exe is the only option.
+  is in a user-writable folder and is older (or has no version). The same or a newer version runs itself:
+  running a portable exe is how admins upgrade *and repair*. Redirecting the same version made a broken install
+  unrepairable (the installed copy "reinstalled" itself), and it protected nothing: a swapped file can carry any
+  version number. Real protection would be matching code signatures, which needs a certificate (none yet).
+  Before installation the running exe is the only option.
 
 ## 3. Development data-folder override
 `StartAsAdmin:DataDirectory` is honoured only when not running as a Windows service (console runs, tests).

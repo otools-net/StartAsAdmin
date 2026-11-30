@@ -25,6 +25,39 @@ public sealed class FirstRunWizardTests
         _catalog.GetAllAsync().Returns(new StartupCatalogResult([], []));
     }
 
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("ru", "ru")]
+    public void WelcomeStep_SelectsTheSavedLanguage(string? saved, string? expectedCode)
+    {
+        _settings.Current.Returns(new AppSettings { Language = saved });
+
+        Assert.Equal(expectedCode, new WelcomeStepViewModel(_settings, _elevation).Language.Code);
+        _elevation.DidNotReceive().Restart(Arg.Any<StartAction>(), Arg.Any<string?>());
+    }
+
+    [Theory]
+    [InlineData("es")]
+    [InlineData(null)]
+    public void WelcomeStep_ChoosingALanguage_SavesIt_AndRestartsIntoTheWizard(string? code)
+    {
+        _settings.Current.Returns(new AppSettings { Language = "ru" });
+        var saved = new AppSettings { Language = "ru" };
+        _settings.When(s => s.Update(Arg.Any<Func<AppSettings, AppSettings>>()))
+            .Do(call => saved = call.Arg<Func<AppSettings, AppSettings>>()(saved));
+        var step = new WelcomeStepViewModel(_settings, _elevation);
+
+        step.Language = step.Languages.Single(o => o.Code == code);
+
+        Assert.Equal(code, saved.Language);
+        _elevation.Received(1).Restart(StartAction.FirstRunWizardWelcome, code);
+    }
+
+    [Fact]
+    public void Wizard_StartsWithTheWelcomeStep() =>
+        Assert.IsType<WelcomeStepViewModel>(
+            new FirstRunWizardViewModel(_elevation, _installer, _service, _catalog, _settings, AppTestData.ElevatedSession).Steps[0]);
+
     [Fact]
     public async Task ElevationStep_NotElevated_BlocksAndOffersRestart()
     {

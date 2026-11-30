@@ -5,6 +5,6 @@ Reusable helpers written by agents for later sessions. Each tool documents itsel
 
 | Tool | What it does |
 |---|---|
-| [screenshots.ps1](screenshots.ps1) | Renders the app's pages and wizard steps with generic sample data (light + dark) into `docs/images` for the README. `-All` keeps every picture. Debug build, needs an interactive desktop. |
+| [screenshots.ps1](screenshots.ps1) | Renders the app's pages and wizard steps with generic sample data (light + dark) for the READMEs: English into `docs/images`, Spanish and Russian into `docs/images/es` and `docs/images/ru` (`-Language` to pick). `-All` keeps every picture. Debug build, needs an interactive desktop. |
 
 Build and release scripts that are part of the product (publish, smoke test, packaging) stay in `build/`.

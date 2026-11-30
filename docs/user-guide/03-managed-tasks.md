@@ -36,7 +36,8 @@ and in the Dashboard's *Recent launches*.
 ## Order and delays
 
 Tasks start when their delay has passed, counted from logon. When two tasks have the same delay, the
-arrows (**↑ / ↓**) decide which starts first.
+order of the list decides which starts first. To change it, drag a task by its card (the **⋮⋮** grip on the
+left) and drop it where the line appears, or use the arrows (**↑ / ↓**).
 
 ## Service mode vs Task Scheduler mode
 
@@ -91,5 +92,5 @@ to move. Only keep such tasks if you recognise the command.
 - **Delete** removes the task (and its Task Scheduler entry, if any).
 
 Each task shows **Changed by** with the administrator account and time of the last save. Every save and
-delete is also recorded in *Event Viewer → Windows Logs → Application*, source **OtoolsStartAsAdmin**
+delete is also recorded in *Event Viewer → Windows Logs → Application*, source **Otools.net.StartAsAdmin**
 (events 2001 and 2002), with what changed. A change you did not make is a reason to investigate.

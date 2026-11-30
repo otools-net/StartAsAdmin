@@ -114,7 +114,7 @@ public sealed class ServiceUninstallerTests
         var text = UninstallSummary.Describe(new UninstallReport { InstallFolder = InstallFolderRemoval.AfterExit, ScheduledTasksRemoved = 1 });
 
         Assert.Contains("deleted when you close StartAsAdmin", text, StringComparison.Ordinal);
-        Assert.Contains("1 Task Scheduler task(s) removed", text, StringComparison.Ordinal);
+        Assert.Contains("1 Task Scheduler task removed", text, StringComparison.Ordinal);
         Assert.Contains("kept for a reinstall", text, StringComparison.Ordinal);
     }
 

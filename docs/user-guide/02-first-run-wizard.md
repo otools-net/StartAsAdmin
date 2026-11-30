@@ -5,7 +5,9 @@ Use **Back** to return to a previous step; **Cancel** leaves everything as it is
 
 ## Step 1 — Welcome
 
-Explains what StartAsAdmin does. Click **Next**.
+Explains what StartAsAdmin does and lets you choose the **Language** (English, Español, Русский, or the same as
+Windows). Choosing one restarts StartAsAdmin in that language, back on this step. You can change it later in
+**Settings → Language**. Click **Next**.
 
 ## Step 2 — How it works
 
@@ -30,9 +32,9 @@ If you cancel the prompt, nothing changes; click the button again when ready.
 
 Click **Install service**. StartAsAdmin then:
 
-1. copies itself to `C:\Program Files\Otools\StartAsAdmin` (only administrators can change files there,
+1. copies itself to `C:\Program Files\Otools.net\StartAsAdmin` (only administrators can change files there,
    which protects the service from being replaced);
-2. registers the **Otools StartAsAdmin** service to start automatically, and to restart if it ever fails;
+2. registers the **Otools.net StartAsAdmin** service to start automatically, and to restart if it ever fails;
 3. adds a **StartAsAdmin** shortcut to the Start menu;
 4. starts the service.
 
@@ -45,8 +47,8 @@ Enter the account your tools should run as:
 
 | You type | Meaning |
 |---|---|
-| `.\Admin` | the local account *Admin* on this PC |
-| `MYPC\Admin` | the same, with the PC name |
+| `Admin` | the local account *Admin* on this PC |
+| `.\Admin` or `MYPC\Admin` | the same, written out in full |
 | `CONTOSO\jane` | a domain account |
 
 Enter its password and click **Next**. StartAsAdmin asks Windows to verify it; a typo is reported right

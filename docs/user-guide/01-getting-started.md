@@ -19,19 +19,19 @@ as the Admin account, already elevated, on your desktop. Their windows and tray 
 
 - Windows 10 or 11
 - The .NET 10 Desktop Runtime, unless you use the self-contained download (it includes it)
+- The password of your Admin account (asked once, while setting up)
 
 StartAsAdmin comes as a single file, `StartAsAdmin.exe`, that you can run from anywhere. Nothing is
 installed until you click **Install service** in the setup wizard.
-- The password of your Admin account (asked once, while setting up)
 
 ## Five-minute setup
 
 1. Start **StartAsAdmin**. The **setup wizard** opens automatically the first time.
 2. Click **Restart as administrator** and enter the Admin password in the Windows prompt. This is the only
    time Windows asks — you are configuring StartAsAdmin, not starting your programs.
-3. Click **Install service**. StartAsAdmin is copied to `C:\Program Files\Otools\StartAsAdmin` and the
+3. Click **Install service**. StartAsAdmin is copied to `C:\Program Files\Otools.net\StartAsAdmin` and the
    service starts.
-4. Enter your **Admin account** (for example `.\Admin`) and its password. Windows checks it before it is stored.
+4. Enter your **Admin account** (for example `Admin`) and its password. Windows checks it before it is stored.
 5. Tick the programs that currently ask for the Admin password at logon. They move into
    StartAsAdmin and their old startup entry is turned off.
 6. Finish. Sign out and back in: your programs start, and **no UAC prompt appears**.
@@ -43,7 +43,7 @@ installed until you click **Install service** in the setup wizard.
 | **Dashboard** | How long Windows and each managed program took to start. |
 | **Managed tasks** | The programs StartAsAdmin starts for you. Add, edit, test, reorder. |
 | **Startup entries** | Everything else Windows starts at logon. Turn entries off, delete them, or move them to StartAsAdmin. |
-| **Settings** | Theme, the background service, stored accounts. |
+| **Settings** | Theme, language (English, Español, Русский), the background service, stored accounts. |
 | **Help** | This guide. |
 
 ## Read-only mode and administrator mode

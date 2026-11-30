@@ -17,4 +17,10 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Otools.Net.StartAsAdmin.Infrastructure.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- UI text (English); translations in InfrastructureStrings.<language>.resx. Strongly typed class generated at build time. -->
+    <EmbeddedResource Update="Resources\InfrastructureStrings.resx" StronglyTypedLanguage="CSharp" StronglyTypedClassName="InfrastructureStrings"
+                      StronglyTypedNamespace="Otools.Net.StartAsAdmin.Infrastructure.Resources" StronglyTypedFileName="$(IntermediateOutputPath)InfrastructureStrings.g.cs"
+                      PublicClass="false" />
+  </ItemGroup>
 </Project>

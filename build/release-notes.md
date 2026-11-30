@@ -7,6 +7,6 @@
 | `StartAsAdmin-{version}-win-x64.zip` | The plain folder (app, `service\` and `Help\`), needs the .NET 10 Desktop Runtime. |
 | `SHA256SUMS.txt` | Checksums: `Get-FileHash <file> -Algorithm SHA256`. |
 
-Run the exe and follow the setup wizard. It installs StartAsAdmin into `C:\Program Files\Otools\StartAsAdmin`;
+Run the exe and follow the setup wizard. It installs StartAsAdmin into `C:\Program Files\Otools.net\StartAsAdmin`;
 the downloaded file can be deleted afterwards. To update, run the new version and choose **Settings → Install / update**.
 

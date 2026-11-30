@@ -1,6 +1,9 @@
+using System.Globalization;
 using System.IO.Pipes;
 using System.Security.Principal;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Localization;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Ipc;
 
@@ -23,12 +26,14 @@ public sealed class NamedPipeTransport(string pipeName, bool verifyServerOwner, 
 
         try
         {
-            await PipeProtocol.WriteAsync(pipe, request, cancellationToken).ConfigureAwait(false);
+            // The service answers in the app's language (validation errors, safety-check reasons).
+            var localized = request.Language is null ? request with { Language = CultureInfo.CurrentUICulture.Name } : request;
+            await PipeProtocol.WriteAsync(pipe, localized, cancellationToken).ConfigureAwait(false);
             return await PipeProtocol.ReadAsync<PipeResponse>(pipe, cancellationToken).ConfigureAwait(false);
         }
         catch (IOException ex)
         {
-            throw new ServiceUnavailableException("The connection to the StartAsAdmin service was lost.", ex);
+            throw new ServiceUnavailableException(InfrastructureStrings.Pipe_ConnectionLost, ex);
         }
     }
 
@@ -40,7 +45,7 @@ public sealed class NamedPipeTransport(string pipeName, bool verifyServerOwner, 
         }
         catch (TimeoutException ex)
         {
-            throw new ServiceUnavailableException("The StartAsAdmin service is not running. Install or start it from Settings.", ex);
+            throw new ServiceUnavailableException(InfrastructureStrings.Pipe_ServiceNotRunning, ex);
         }
     }
 
@@ -50,7 +55,7 @@ public sealed class NamedPipeTransport(string pipeName, bool verifyServerOwner, 
         if (!PipeSecurityFactory.IsTrustedServerOwner(owner))
         {
             throw new ServiceUnavailableException(
-                $"Refusing to talk to the pipe: it was created by {owner?.Value ?? "an unknown account"}, not by the StartAsAdmin service.");
+                UiText.Format(InfrastructureStrings.Pipe_UntrustedServer, owner?.Value ?? InfrastructureStrings.Pipe_UnknownAccount));
         }
     }
 }

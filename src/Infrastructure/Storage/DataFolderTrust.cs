@@ -17,9 +17,9 @@ public sealed class DataFolderTrust
         | FileSystemRights.DeleteSubdirectoriesAndFiles | FileSystemRights.ChangePermissions | FileSystemRights.TakeOwnership;
 
     /// <summary>
-    /// Rights that must not be granted to untrusted identities on the vendor folder (<c>Otools</c>):
+    /// Rights that must not be granted to untrusted identities on the vendor folder (<c>Otools.net</c>):
     /// with them a user could rename the data folder away and put a forged one in its place.
-    /// Creating new sub-folders stays allowed so sibling Otools apps keep working.
+    /// Creating new sub-folders stays allowed so sibling Otools.net apps keep working.
     /// </summary>
     public const FileSystemRights VendorTamperRights =
         FileSystemRights.Delete | FileSystemRights.DeleteSubdirectoriesAndFiles

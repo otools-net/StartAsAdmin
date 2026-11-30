@@ -30,6 +30,17 @@ public sealed record AccountName(string? Domain, string User)
 
     public override string ToString() => Domain is null ? User : $"{Domain}\\{User}";
 
+    /// <summary>
+    /// Short form for people: just the user name for an account of this computer (<c>.\Admin</c> or
+    /// <c>PC\Admin</c> → <c>Admin</c>, which <see cref="Parse"/> reads back as the same account); the full form
+    /// for domain and UPN accounts.
+    /// </summary>
+    public string ToDisplay() => Domain is not null && NormalizeDomain(Domain) == LocalMachine ? User : ToString();
+
+    /// <summary><see cref="ToDisplay"/> of a stored name; a blank name is returned unchanged.</summary>
+    public static string Shorten(string accountName) =>
+        string.IsNullOrWhiteSpace(accountName) ? accountName : Parse(accountName).ToDisplay();
+
     private static string NormalizeDomain(string domain) =>
         string.Equals(domain, Environment.MachineName, StringComparison.OrdinalIgnoreCase) ? LocalMachine : domain;
 }

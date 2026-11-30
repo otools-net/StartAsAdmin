@@ -1,6 +1,8 @@
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
-using Otools.Net.StartAsAdmin.Core.ManagedTasks;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Localization;
+using Otools.Net.StartAsAdmin.Core.ManagedTasks;
 using Otools.Net.StartAsAdmin.Core.Models;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels.Wizards.TaskEditor;
@@ -26,7 +28,7 @@ public sealed class TaskWizardViewModel : WizardViewModel
         _isNew = isNew;
     }
 
-    public override string Title => _isNew ? "New startup task" : $"Edit '{Draft.Name}'";
+    public override string Title => _isNew ? Strings.TaskWizard_NewTitle : UiText.Format(Strings.TaskWizard_EditTitle, Draft.Name);
 
     public TaskDraft Draft { get; }
 
@@ -38,7 +40,7 @@ public sealed class TaskWizardViewModel : WizardViewModel
 
     public ReviewStepViewModel Review => (ReviewStepViewModel)Steps[^1];
 
-    protected override string FinishText => "Save task";
+    protected override string FinishText => Strings.TaskWizard_Save;
 
     /// <summary>Builds the wizard for a new task, an existing task, or a startup entry to convert.</summary>
     /// <param name="service">Service client used to save and test the task.</param>

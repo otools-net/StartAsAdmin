@@ -43,7 +43,7 @@ public sealed class DashboardAndSettingsViewModelTests
     [Fact]
     public async Task Dashboard_QuarantinedTaskList_ShowsWarningWithTheFile()
     {
-        const string quarantined = @"C:\ProgramData\Otools\StartAsAdmin\tasks.json.quarantined-20261130-120000";
+        const string quarantined = @"C:\ProgramData\Otools.net\StartAsAdmin\tasks.json.quarantined-20261130-120000";
         _service.GetTasksAsync().Returns([]);
         _service.GetStatusAsync().Returns(new ServiceStatusInfo("1.0", _now, 0, @"C:\data", [quarantined]));
         var vm = new DashboardViewModel(_service, new FakeTimeProvider(_now));
@@ -115,6 +115,56 @@ public sealed class DashboardAndSettingsViewModelTests
     }
 
     [Fact]
+    public async Task Settings_NoAccounts_ShowsTheFormDirectly()
+    {
+        var (vm, _, _) = CreateSettings(ServiceState.Running);
+
+        await vm.LoadAsync();
+
+        Assert.False(vm.HasAccounts);
+        Assert.True(vm.IsAccountFormVisible);
+    }
+
+    [Fact]
+    public async Task Settings_WithAccounts_HidesTheFormUntilAddAccount()
+    {
+        var (vm, _, _) = CreateSettings(ServiceState.Running);
+        _service.GetCredentialAccountsAsync().Returns([$"{Environment.MachineName}\\Master", "CONTOSO\\jane"]);
+
+        await vm.LoadAsync();
+
+        Assert.Equal(["Master", "CONTOSO\\jane"], vm.Accounts);
+        Assert.False(vm.IsAccountFormVisible);
+
+        vm.AddAccountCommand.Execute(null);
+
+        Assert.True(vm.IsAccountFormVisible);
+        Assert.Equal(string.Empty, vm.NewAccountName);
+
+        vm.CancelAccountFormCommand.Execute(null);
+
+        Assert.False(vm.IsAccountFormVisible);
+    }
+
+    [Fact]
+    public async Task Settings_ChangePassword_OpensTheFormForThatAccount_AndSavingClosesIt()
+    {
+        var (vm, _, _) = CreateSettings(ServiceState.Running);
+        _service.GetCredentialAccountsAsync().Returns(["Master"]);
+        await vm.LoadAsync();
+
+        vm.ChangePasswordCommand.Execute("Master");
+        Assert.True(vm.IsAccountFormVisible);
+        Assert.Equal("Master", vm.NewAccountName);
+
+        vm.NewAccountPassword = "new";
+        await vm.SaveAccountCommand.ExecuteAsync(null);
+
+        await _service.Received(1).SetCredentialAsync("Master", "new");
+        Assert.False(vm.IsAccountFormVisible);
+    }
+
+    [Fact]
     public async Task Settings_Load_ServiceStoppedSkipsAccounts()
     {
         var (vm, _, _) = CreateSettings(ServiceState.Stopped);
@@ -133,7 +183,7 @@ public sealed class DashboardAndSettingsViewModelTests
         var settings = Substitute.For<ISettingsService>();
         settings.Current.Returns(new AppSettings());
         var vm = new SettingsViewModel(settings, themes, Substitute.For<IServiceInstaller>(), Substitute.For<IServiceUninstaller>(), _service,
-            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), AppTestData.ElevatedSession);
+            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), Substitute.For<IElevationService>(), AppTestData.ElevatedSession);
 
         vm.Theme = AppThemePreference.Dark;
 
@@ -206,7 +256,7 @@ public sealed class DashboardAndSettingsViewModelTests
         _service.GetCredentialAccountsAsync().Returns([]);
         var notifications = Substitute.For<INotificationService>();
         var vm = new SettingsViewModel(settings, Substitute.For<IAppThemeService>(), installer, _uninstaller, _service,
-            _dialogs, notifications, Substitute.For<IWizardService>(), AppTestData.ElevatedSession);
+            _dialogs, notifications, Substitute.For<IWizardService>(), Substitute.For<IElevationService>(), AppTestData.ElevatedSession);
         return (vm, settings, notifications);
     }
 }

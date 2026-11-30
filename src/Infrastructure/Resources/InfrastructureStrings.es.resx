@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_NotAdministrator" xml:space="preserve"><value>'{0}' es válida pero no es administrador, así que los programas no pueden ejecutarse con privilegios elevados con ella.</value></data>
+  <data name="Entry_RunOnceCannotDisable" xml:space="preserve"><value>'{0}' es una entrada RunOnce. Windows no puede desactivarla, solo eliminarla.</value></data>
+  <data name="Launch_BlockedPin" xml:space="preserve"><value>Bloqueado por seguridad: {0}</value></data>
+  <data name="Launch_BlockedUntrusted" xml:space="preserve"><value>Bloqueado por seguridad: un usuario estándar podría cambiar lo que ejecuta esta tarea. {0}</value></data>
+  <data name="Launch_CouldNotStart" xml:space="preserve"><value>Windows no pudo iniciar {0}: {1}</value></data>
+  <data name="Launch_CredentialsRejected" xml:space="preserve"><value>Windows rechazó las credenciales de '{0}': {1}</value></data>
+  <data name="Launch_NoAccountsStored" xml:space="preserve"><value>No hay cuentas guardadas. {0}</value></data>
+  <data name="Launch_NoPassword" xml:space="preserve"><value>No hay ninguna contraseña guardada para '{0}' (buscada como {1}). {2} Añádala en Configuración → Cuentas.</value></data>
+  <data name="Launch_NotAdministrator" xml:space="preserve"><value>{0} no es administrador, así que '{1}' no puede ejecutarse con privilegios elevados. Elija en su lugar la cuenta de administrador.</value></data>
+  <data name="Launch_StoredAccounts" xml:space="preserve"><value>Cuentas guardadas: {0}.</value></data>
+  <data name="Pin_CannotOpen" xml:space="preserve"><value>No se puede abrir '{0}' para comprobarlo ({1}).</value></data>
+  <data name="Pin_Changed" xml:space="preserve"><value>'{0}' ha cambiado desde que un administrador lo permitió. Si actualizó el programa usted mismo, abra la tarea en el asistente y guárdela de nuevo.</value></data>
+  <data name="Pin_NewFile" xml:space="preserve"><value>'{0}' no existía cuando un administrador permitió esta tarea.</value></data>
+  <data name="Pin_NotPinnedYet" xml:space="preserve"><value>Esta tarea se permitió desde una ubicación no segura antes de que StartAsAdmin fijara sus archivos. Ábrala en el asistente de tareas y guárdela de nuevo para confirmar el programa.</value></data>
+  <data name="Pipe_AdminRequired" xml:space="preserve"><value>Esta acción necesita derechos de administrador. Use "Reiniciar como administrador" en StartAsAdmin.</value></data>
+  <data name="Pipe_ConnectionLost" xml:space="preserve"><value>Se perdió la conexión con el servicio de StartAsAdmin.</value></data>
+  <data name="Pipe_ServiceNotRunning" xml:space="preserve"><value>El servicio de StartAsAdmin no está en ejecución. Instálelo o inícielo desde Configuración.</value></data>
+  <data name="Pipe_UnknownAccount" xml:space="preserve"><value>una cuenta desconocida</value></data>
+  <data name="Pipe_UntrustedServer" xml:space="preserve"><value>No se usa la canalización: la creó {0}, no el servicio de StartAsAdmin.</value></data>
+  <data name="Scheduler_NoSignedInUser" xml:space="preserve"><value>El modo Programador de tareas no puede ejecutarse como el usuario con la sesión iniciada. Use el modo Servicio.</value></data>
+  <data name="Scheduler_TaskDescription" xml:space="preserve"><value>{0} — administrada por StartAsAdmin. Edítela en la aplicación StartAsAdmin.</value></data>
+  <data name="Scheduler_TaskMissing" xml:space="preserve"><value>La tarea programada no existe. Guarde la tarea de nuevo para volver a crearla.</value></data>
+  <data name="Service_MarkedForDelete" xml:space="preserve"><value>Windows aún no ha terminado de quitar el servicio anterior. Cierre la consola Servicios, el Visor de eventos y el Administrador de tareas, e inténtelo de nuevo. Si sigue fallando, reinicie Windows.</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>Inicia programas como administrador al iniciar sesión, sin avisos de UAC</value></data>
+  <data name="Task_NoPasswordStored" xml:space="preserve"><value>No hay ninguna contraseña guardada para '{0}'. Añada primero la cuenta en Configuración.</value></data>
+  <data name="Task_NotFound" xml:space="preserve"><value>La tarea ya no existe.</value></data>
+  <data name="Tasks_Tampered" xml:space="preserve"><value>La lista de tareas se modificó fuera de StartAsAdmin, así que no se inicia ninguna tarea de ella. Reinicie el servicio: apartará la lista y lo mostrará en el Panel.</value></data>
+  <data name="Trust_ArgumentFinding" xml:space="preserve"><value>Argumento '{0}': {1}</value></data>
+  <data name="Trust_InternetCode" xml:space="preserve"><value>Los argumentos cargan código de internet ('{0}').</value></data>
+  <data name="Trust_NetworkPath" xml:space="preserve"><value>Los argumentos hacen referencia a la ubicación de red '{0}'; no se pueden comprobar sus permisos.</value></data>
+  <data name="Trust_PathCanBeCreated" xml:space="preserve"><value>'{0}' aún no existe y un usuario estándar podría crearlo.</value></data>
+  <data name="Trust_PermissionsUnreadable" xml:space="preserve"><value>no se pudieron comprobar sus permisos ({0})</value></data>
+  <data name="Trust_ProgramMissing" xml:space="preserve"><value>El archivo del programa no existe.</value></data>
+  <data name="Trust_ScriptHost" xml:space="preserve"><value>{0} ejecuta como administrador lo que le indiquen sus argumentos. Mantenga esta tarea solo si reconoce el comando.</value></data>
+  <data name="Trust_UntrustedOwner" xml:space="preserve"><value>{0} es propietario de '{1}' y puede cambiar sus permisos.</value></data>
+  <data name="Trust_UntrustedWriter" xml:space="preserve"><value>{0} puede modificar '{1}'.</value></data>
+  <data name="Trust_WorkingFolderFinding" xml:space="preserve"><value>Carpeta de trabajo: {0}</value></data>
+</root>

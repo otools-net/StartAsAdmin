@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_UnexpectedError" xml:space="preserve"><value>StartAsAdmin — непредвиденная ошибка</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Common_Dashboard" xml:space="preserve"><value>Панель мониторинга</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Common_Disabled" xml:space="preserve"><value>Отключена</value></data>
+  <data name="Common_Enabled" xml:space="preserve"><value>Включена</value></data>
+  <data name="Common_Help" xml:space="preserve"><value>Справка</value></data>
+  <data name="Common_ManagedTasks" xml:space="preserve"><value>Управляемые задачи</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>ОК</value></data>
+  <data name="Common_Password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Common_Program" xml:space="preserve"><value>Программа</value></data>
+  <data name="Common_PromptCancelled" xml:space="preserve"><value>Запрос администратора был отменён.</value></data>
+  <data name="Common_Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Common_RestartAsAdministrator" xml:space="preserve"><value>Перезапустить от имени администратора</value></data>
+  <data name="Common_Settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="Common_SomethingWentWrong" xml:space="preserve"><value>Что-то пошло не так</value></data>
+  <data name="Common_StartupEntries" xml:space="preserve"><value>Элементы автозагрузки</value></data>
+  <data name="Common_UnknownError" xml:space="preserve"><value>Неизвестная ошибка</value></data>
+  <data name="Dashboard_AfterLogon" xml:space="preserve"><value>После входа</value></data>
+  <data name="Dashboard_AfterLogonAt" xml:space="preserve"><value>После входа {0}</value></data>
+  <data name="Dashboard_AllProgramsReady" xml:space="preserve"><value>Все программы готовы</value></data>
+  <data name="Dashboard_BootDurationHistory" xml:space="preserve"><value>История длительности загрузки</value></data>
+  <data name="Dashboard_BootTimingUnavailable" xml:space="preserve"><value>Время загрузки недоступно</value></data>
+  <data name="Dashboard_DashboardDataAvailable" xml:space="preserve"><value>Данные панели мониторинга недоступны</value></data>
+  <data name="Dashboard_DesktopAfter" xml:space="preserve"><value>Рабочий стол через {0} · {1}</value></data>
+  <data name="Dashboard_EnabledTasks" xml:space="preserve"><value>Включённые задачи</value></data>
+  <data name="Dashboard_Failures7Days" xml:space="preserve"><value>Сбои (7 дней)</value></data>
+  <data name="Dashboard_HelpAboutDashboard" xml:space="preserve"><value>Справка о панели мониторинга</value></data>
+  <data name="Dashboard_HowLongWindowsManagedPrograms" xml:space="preserve"><value>Сколько времени заняли запуск Windows и ваших управляемых программ.</value></data>
+  <data name="Dashboard_LastBoot" xml:space="preserve"><value>Последняя загрузка</value></data>
+  <data name="Dashboard_NoBootMeasured" xml:space="preserve"><value>Загрузка ещё не измерялась</value></data>
+  <data name="Dashboard_NoLogonRecorded" xml:space="preserve"><value>Входы ещё не записывались</value></data>
+  <data name="Dashboard_NoManagedProgramHasStarted" xml:space="preserve"><value>Ни одна управляемая программа ещё не запускалась при входе. Выйдите из системы и войдите снова после добавления задачи.</value></data>
+  <data name="Dashboard_ProgramsAfterLastLogon" xml:space="preserve"><value>Программы после последнего входа</value></data>
+  <data name="Dashboard_Quarantine" xml:space="preserve"><value>Возможно, обычный пользователь изменил список задач, поэтому служба отложила его и ничего из него не запускает: {0}. Проверьте управляемые задачи и создайте заново нужные. Затем администратор может удалить файл из карантина, чтобы убрать это предупреждение.</value></data>
+  <data name="Dashboard_RecentLaunches" xml:space="preserve"><value>Последние запуски</value></data>
+  <data name="Dashboard_Result" xml:space="preserve"><value>Результат</value></data>
+  <data name="Dashboard_SeeRecentLaunchesBelow" xml:space="preserve"><value>См. последние запуски ниже</value></data>
+  <data name="Dashboard_StartedAtEveryLogon" xml:space="preserve"><value>Запускаются при каждом входе</value></data>
+  <data name="Dashboard_StartTime" xml:space="preserve"><value>Время запуска</value></data>
+  <data name="Dashboard_TaskListQuarantined" xml:space="preserve"><value>Список задач помещён в карантин</value></data>
+  <data name="Dashboard_Trigger" xml:space="preserve"><value>Триггер</value></data>
+  <data name="Dashboard_When" xml:space="preserve"><value>Когда</value></data>
+  <data name="Dashboard_WindowsHasReportedBootTimings" xml:space="preserve"><value>Windows ещё не сообщила время загрузки (журнал Diagnostics-Performance), или служба не запущена.</value></data>
+  <data name="Entries_Actions" xml:space="preserve"><value>Действия</value></data>
+  <data name="Entries_Command" xml:space="preserve"><value>Команда</value></data>
+  <data name="Entries_CouldNotChange" xml:space="preserve"><value>Не удалось изменить элемент</value></data>
+  <data name="Entries_DeleteBackupKept" xml:space="preserve"><value>Удалить (резервная копия сохраняется)</value></data>
+  <data name="Entries_DeletedMessage" xml:space="preserve"><value>Резервная копия сохранена в {0}</value></data>
+  <data name="Entries_DeletedTitle" xml:space="preserve"><value>Элемент удалён</value></data>
+  <data name="Entries_DeleteMessage" xml:space="preserve"><value>'{0}' больше не будет запускаться вместе с Windows. Сохраняется резервная копия, чтобы элемент можно было восстановить вручную.</value></data>
+  <data name="Entries_DeleteTitle" xml:space="preserve"><value>Удалить элемент автозагрузки?</value></data>
+  <data name="Entries_EverythingWindowsStartsAtLogon" xml:space="preserve"><value>Всё, что Windows запускает при входе: разделы Run, папки автозагрузки и задания планировщика. Если отключить элемент здесь, он отключится и в диспетчере задач.</value></data>
+  <data name="Entries_HelpAboutStartupEntries" xml:space="preserve"><value>Справка об элементах автозагрузки</value></data>
+  <data name="Entries_MovedMessage" xml:space="preserve"><value>'{0}' теперь запускается с повышенными правами без запроса UAC.</value></data>
+  <data name="Entries_MovedTitle" xml:space="preserve"><value>Перенесено в StartAsAdmin</value></data>
+  <data name="Entries_MoveStartAsAdminStartElevatedWithout" xml:space="preserve"><value>Перенести в StartAsAdmin: запускать с повышенными правами без запроса UAC</value></data>
+  <data name="Entries_Name" xml:space="preserve"><value>Имя</value></data>
+  <data name="Entries_On" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="Entries_ScopeAllUsers" xml:space="preserve"><value>Все пользователи</value></data>
+  <data name="Entries_ScopeThisUser" xml:space="preserve"><value>Этот пользователь</value></data>
+  <data name="Entries_SearchByNameCommand" xml:space="preserve"><value>Поиск по имени или команде</value></data>
+  <data name="Entries_ShowExplorer" xml:space="preserve"><value>Показать в проводнике</value></data>
+  <data name="Entries_SomeSourcesCouldRead" xml:space="preserve"><value>Не удалось прочитать некоторые источники</value></data>
+  <data name="Entries_Source" xml:space="preserve"><value>Источник</value></data>
+  <data name="Entries_SourceRegistry" xml:space="preserve"><value>Реестр</value></data>
+  <data name="Entries_SourceRegistry32" xml:space="preserve"><value>Реестр (32-разрядный)</value></data>
+  <data name="Entries_SourceStartupFolder" xml:space="preserve"><value>Папка автозагрузки</value></data>
+  <data name="Entries_SourceTaskScheduler" xml:space="preserve"><value>Планировщик заданий</value></data>
+  <data name="Entries_StartEntryWindows" xml:space="preserve"><value>Запускать этот элемент вместе с Windows</value></data>
+  <data name="Entries_Summary" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Entries_SummaryCount" xml:space="preserve"><value>{0} элемент|{0} элемента|{0} элементов</value></data>
+  <data name="Entries_SummaryEnabled" xml:space="preserve"><value>{0} включён|{0} включено|{0} включено</value></data>
+  <data name="Enum_AppThemePreference_Dark" xml:space="preserve"><value>Тёмная</value></data>
+  <data name="Enum_AppThemePreference_Light" xml:space="preserve"><value>Светлая</value></data>
+  <data name="Enum_AppThemePreference_System" xml:space="preserve"><value>Как в Windows</value></data>
+  <data name="Enum_StartupSourceFilter_All" xml:space="preserve"><value>Все источники</value></data>
+  <data name="Enum_StartupSourceFilter_Registry" xml:space="preserve"><value>Реестр</value></data>
+  <data name="Enum_StartupSourceFilter_ScheduledTask" xml:space="preserve"><value>Планировщик заданий</value></data>
+  <data name="Enum_StartupSourceFilter_StartupFolder" xml:space="preserve"><value>Папка автозагрузки</value></data>
+  <data name="Error_AccessDenied" xml:space="preserve"><value>Доступ запрещён. Перезапустите StartAsAdmin от имени администратора, чтобы изменить это.</value></data>
+  <data name="FirstRun_AdminAccountDescription" xml:space="preserve"><value>Введите учётную запись администратора, от имени которой должны запускаться ваши средства администрирования. Пароль проверяется в Windows и хранится в зашифрованном виде.</value></data>
+  <data name="FirstRun_AdminAccountMissing" xml:space="preserve"><value>Введите имя учётной записи, например .\Admin или MYPC\Admin.</value></data>
+  <data name="FirstRun_AdminPasswordMissing" xml:space="preserve"><value>Введите пароль учётной записи администратора.</value></data>
+  <data name="FirstRun_CompleteMessage" xml:space="preserve"><value>{0} программа теперь запускается через StartAsAdmin.|{0} программы теперь запускаются через StartAsAdmin.|{0} программ теперь запускаются через StartAsAdmin.</value></data>
+  <data name="FirstRun_CompleteTitle" xml:space="preserve"><value>Настройка завершена</value></data>
+  <data name="FirstRun_Done1" xml:space="preserve"><value>Выйдите из системы и войдите снова, чтобы увидеть, как программы запускаются без запроса.</value></data>
+  <data name="FirstRun_Done2" xml:space="preserve"><value>Управляемые задачи: добавляйте, изменяйте, проверяйте и упорядочивайте программы.</value></data>
+  <data name="FirstRun_Done3" xml:space="preserve"><value>Элементы автозагрузки: смотрите всё остальное, что запускается вместе с Windows, и отключайте ненужное.</value></data>
+  <data name="FirstRun_Done4" xml:space="preserve"><value>Панель мониторинга: сколько времени занял запуск каждой программы после входа.</value></data>
+  <data name="FirstRun_DoneDescription" xml:space="preserve"><value>StartAsAdmin готова к работе.</value></data>
+  <data name="FirstRun_DoneTitle" xml:space="preserve"><value>Готово</value></data>
+  <data name="FirstRun_ElevationCancelled" xml:space="preserve"><value>Запрос администратора был отменён. Повторите попытку, когда будете готовы.</value></data>
+  <data name="FirstRun_ElevationDescription" xml:space="preserve"><value>Для установки службы один раз нужны права администратора. Windows запросит пароль учётной записи администратора.</value></data>
+  <data name="FirstRun_ElevationRequired" xml:space="preserve"><value>Сначала нажмите «Перезапустить от имени администратора». Мастер продолжит с того же места.</value></data>
+  <data name="FirstRun_ElevationTitle" xml:space="preserve"><value>Права администратора</value></data>
+  <data name="FirstRun_How1" xml:space="preserve"><value>1. Служба StartAsAdmin работает в фоне от имени SYSTEM и устанавливается в Program Files.</value></data>
+  <data name="FirstRun_How2" xml:space="preserve"><value>2. Она хранит пароль учётной записи администратора в зашифрованном виде, доступном только SYSTEM. Пароль больше никогда не показывается.</value></data>
+  <data name="FirstRun_How3" xml:space="preserve"><value>3. Когда вы входите, она выжидает задержку каждой программы и запускает её от имени администратора с повышенными правами на вашем рабочем столе. Значки в области уведомлений появляются как обычно.</value></data>
+  <data name="FirstRun_How4" xml:space="preserve"><value>4. Windows запрашивает пароль администратора только сейчас, пока вы настраиваете StartAsAdmin, и никогда — при входе.</value></data>
+  <data name="FirstRun_HowDescription" xml:space="preserve"><value>Что происходит при каждом входе и что у вас спросят сейчас.</value></data>
+  <data name="FirstRun_HowSafety" xml:space="preserve"><value>Безопасность: изменять список задач может только администратор, а программы, которые может подменить обычный пользователь, блокируются, если вы их не разрешите.</value></data>
+  <data name="FirstRun_HowTitle" xml:space="preserve"><value>Как это работает</value></data>
+  <data name="FirstRun_ImportDescription" xml:space="preserve"><value>Отметьте программы, которые запрашивают пароль администратора при входе. Они будут запускаться через StartAsAdmin, а их исходный элемент будет отключён. Этот шаг можно пропустить.</value></data>
+  <data name="FirstRun_ImportTitle" xml:space="preserve"><value>Перенос программ</value></data>
+  <data name="FirstRun_InstallDescription" xml:space="preserve"><value>StartAsAdmin копируется в {0} (изменять файлы там могут только администраторы), а служба настраивается на автоматический запуск.</value></data>
+  <data name="FirstRun_InstallRequired" xml:space="preserve"><value>Нажмите «Установить службу» и дождитесь сообщения о том, что она работает.</value></data>
+  <data name="FirstRun_InstallTitle" xml:space="preserve"><value>Установка службы</value></data>
+  <data name="FirstRun_StateChecking" xml:space="preserve"><value>Проверка службы…</value></data>
+  <data name="FirstRun_StateNotInstalled" xml:space="preserve"><value>Служба ещё не установлена.</value></data>
+  <data name="FirstRun_StateRunning" xml:space="preserve"><value>Служба установлена и работает.</value></data>
+  <data name="FirstRun_StateStopped" xml:space="preserve"><value>Служба установлена, но остановлена.</value></data>
+  <data name="FirstRun_Title" xml:space="preserve"><value>Настройка StartAsAdmin</value></data>
+  <data name="FirstRun_LanguageHint" xml:space="preserve"><value>StartAsAdmin перезапустится на выбранном языке. Изменить его можно позже в разделе «Настройки».</value></data>
+  <data name="FirstRun_Welcome1" xml:space="preserve"><value>Обычно вы входите с обычной учётной записью. Таким программам, как мониторы оборудования или регуляторы вентиляторов, нужны права администратора, поэтому Windows запрашивает пароль администратора при каждом входе.</value></data>
+  <data name="FirstRun_Welcome2" xml:space="preserve"><value>StartAsAdmin решает эту проблему: небольшая служба Windows запускает эти программы за вас сразу с повышенными правами, поэтому запрос не появляется.</value></data>
+  <data name="FirstRun_Welcome3" xml:space="preserve"><value>Мастер занимает около двух минут. Его можно запустить снова в любое время в разделе «Настройки».</value></data>
+  <data name="FirstRun_WelcomeDescription" xml:space="preserve"><value>StartAsAdmin запускает ваши средства администрирования при входе без запроса пароля администратора.</value></data>
+  <data name="FirstRun_WelcomeTitle" xml:space="preserve"><value>Добро пожаловать</value></data>
+  <data name="Help_GuideNotFound" xml:space="preserve"><value>Руководство пользователя не найдено рядом с приложением.</value></data>
+  <data name="Help_UserGuideSetupManagedTasks" xml:space="preserve"><value>Руководство пользователя: настройка, управляемые задачи, элементы автозагрузки, панель мониторинга и устранение неполадок.</value></data>
+  <data name="Launch_Failed" xml:space="preserve"><value>Сбой</value></data>
+  <data name="Launch_Started" xml:space="preserve"><value>Запущено</value></data>
+  <data name="Launch_TriggerLogon" xml:space="preserve"><value>Вход</value></data>
+  <data name="Launch_TriggerTestRun" xml:space="preserve"><value>Пробный запуск</value></data>
+  <data name="Main_EnvironmentWarning" xml:space="preserve"><value>Эти переменные среды могут заставить Windows загрузить посторонний код в StartAsAdmin, пока она работает от имени администратора: {0}. Если вы не задавали их сами, удалите их («Свойства системы» → «Переменные среды»), закройте StartAsAdmin и проверьте компьютер на вредоносные программы, прежде чем менять задачи.</value></data>
+  <data name="Main_FinishSettingUpStartAsAdmin" xml:space="preserve"><value>Завершите настройку StartAsAdmin</value></data>
+  <data name="Main_HideUntilNextStart" xml:space="preserve"><value>Скрыть до следующего запуска</value></data>
+  <data name="Main_ModeAdminMessage" xml:space="preserve"><value>Запущено от имени {0}. Можно изменять элементы автозагрузки и управляемые задачи.</value></data>
+  <data name="Main_ModeAdminTitle" xml:space="preserve"><value>Режим администратора</value></data>
+  <data name="Main_ModeReadOnlyMessage" xml:space="preserve"><value>Можно осмотреться. Чтобы что-то изменить, перезапустите StartAsAdmin от имени администратора (пароль администратора запрашивается один раз).</value></data>
+  <data name="Main_ModeReadOnlyTitle" xml:space="preserve"><value>Режим только для чтения</value></data>
+  <data name="Main_OpenSetupWizard" xml:space="preserve"><value>Открыть мастер настройки</value></data>
+  <data name="Main_ServiceStartsProgramsWithoutUAC" xml:space="preserve"><value>Служба, которая запускает ваши программы без запросов UAC, ещё не установлена.</value></data>
+  <data name="Main_StillReadOnly" xml:space="preserve"><value>По-прежнему только чтение</value></data>
+  <data name="Main_SuspiciousEnvironmentVariables" xml:space="preserve"><value>Подозрительные переменные среды</value></data>
+  <data name="Review_Command" xml:space="preserve"><value>Команда: {0}</value></data>
+  <data name="Review_Delay" xml:space="preserve"><value>Задержка после входа: {0}</value></data>
+  <data name="Review_Disabled" xml:space="preserve"><value>Отключена (сохранена, но не запускается)</value></data>
+  <data name="Review_Name" xml:space="preserve"><value>Имя: {0}</value></data>
+  <data name="Review_NoDelay" xml:space="preserve"><value>Задержка после входа: нет, запуск сразу</value></data>
+  <data name="Review_RunsAs" xml:space="preserve"><value>Запускается от имени: {0}</value></data>
+  <data name="Review_RunsAsElevated" xml:space="preserve"><value>Запускается от имени: {0} (с повышенными правами, без запроса UAC)</value></data>
+  <data name="Review_StartedByScheduler" xml:space="preserve"><value>Запускает: планировщик заданий</value></data>
+  <data name="Review_StartedByService" xml:space="preserve"><value>Запускает: служба StartAsAdmin</value></data>
+  <data name="Settings_AboutDescription" xml:space="preserve"><value>StartAsAdmin запускает программы, которым нужны права администратора, когда вы входите с обычной учётной записью. Программы запускаются сразу с повышенными правами на вашем рабочем столе. Вводить пароль администратора каждый раз не нужно. StartAsAdmin также показывает всё остальное, что запускается вместе с Windows, и сколько времени занимает запуск.</value></data>
+  <data name="Settings_AboutOtools" xml:space="preserve"><value>StartAsAdmin входит в Otools.net — семейство небольших программ, которые уважают вашу конфиденциальность. Она работает полностью офлайн, не собирает данные, не показывает рекламу и не требует онлайн-аккаунта.</value></data>
+  <data name="Settings_AboutStartAsAdmin" xml:space="preserve"><value>О программе StartAsAdmin</value></data>
+  <data name="Settings_AccountEGAdmin" xml:space="preserve"><value>Имя пользователя, например Admin</value></data>
+  <data name="Settings_AccountNotSaved" xml:space="preserve"><value>Учётная запись не сохранена</value></data>
+  <data name="Settings_AccountNameHint" xml:space="preserve"><value>Пользователь этого компьютера: только имя (Admin). Доменная учётная запись: ДОМЕН\пользователь или пользователь@домен.</value></data>
+  <data name="Settings_Accounts" xml:space="preserve"><value>Учётные записи</value></data>
+  <data name="Settings_AddAccount" xml:space="preserve"><value>Добавить учётную запись</value></data>
+  <data name="Settings_AccountSavedMessage" xml:space="preserve"><value>Пароль проверен и сохранён службой в зашифрованном виде.</value></data>
+  <data name="Settings_AccountSavedTitle" xml:space="preserve"><value>Учётная запись сохранена</value></data>
+  <data name="Settings_AppearanceBackgroundServiceAccountsTasks" xml:space="preserve"><value>Оформление, язык, фоновая служба и учётные записи, от имени которых выполняются задачи.</value></data>
+  <data name="Settings_ChangePassword" xml:space="preserve"><value>Изменить пароль</value></data>
+  <data name="Settings_ChangingServiceNeedsAdministratorMode" xml:space="preserve"><value>Для изменения службы нужен режим администратора.</value></data>
+  <data name="Settings_CleanupFailed" xml:space="preserve"><value>Некоторые шаги очистки не выполнены</value></data>
+  <data name="Settings_CouldNotReadAccounts" xml:space="preserve"><value>Не удалось прочитать учётные записи</value></data>
+  <data name="Settings_CouldNotReadTaskList" xml:space="preserve"><value>Не удалось прочитать список задач</value></data>
+  <data name="Settings_CouldNotReadTaskListMessage" xml:space="preserve"><value>Исходные элементы автозагрузки нельзя снова включить автоматически. {0}</value></data>
+  <data name="Settings_CouldNotRemove" xml:space="preserve"><value>Не удалось удалить</value></data>
+  <data name="Settings_EnterAccountAndPassword" xml:space="preserve"><value>Введите имя учётной записи и её пароль.</value></data>
+  <data name="Settings_FollowWindowsAlwaysUseLight" xml:space="preserve"><value>Как в Windows или всегда светлая либо тёмная.</value></data>
+  <data name="Settings_HelpAboutSettings" xml:space="preserve"><value>Справка о настройках</value></data>
+  <data name="Settings_Installed0" xml:space="preserve"><value>Установлено в {0}</value></data>
+  <data name="Settings_InstallUpdate" xml:space="preserve"><value>Установить / обновить</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="Settings_LanguageDescription" xml:space="preserve"><value>Язык StartAsAdmin и руководства пользователя.</value></data>
+  <data name="Settings_LanguageWindows" xml:space="preserve"><value>Как в Windows</value></data>
+  <data name="Settings_PasswordsVerifiedWindowsStoredEncrypted" xml:space="preserve"><value>Пароли проверяются в Windows и хранятся службой в зашифрованном виде (прочитать их может только SYSTEM). Они больше никогда не показываются.</value></data>
+  <data name="Settings_RemoveAccountMessage" xml:space="preserve"><value>Задачи, выполняемые от имени '{0}', будут завершаться ошибкой, пока её не добавят снова.</value></data>
+  <data name="Settings_RemoveAccountTitle" xml:space="preserve"><value>Удалить учётную запись?</value></data>
+  <data name="Settings_RemoveButton" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Settings_RemoveStoredPassword" xml:space="preserve"><value>Удалить сохранённый пароль</value></data>
+  <data name="Settings_RestartMessage" xml:space="preserve"><value>Новый язык будет использоваться после перезапуска StartAsAdmin.</value></data>
+  <data name="Settings_RestartNow" xml:space="preserve"><value>Перезапустить сейчас</value></data>
+  <data name="Settings_RestartTitle" xml:space="preserve"><value>Перезапустить StartAsAdmin?</value></data>
+  <data name="Settings_RunSetupWizard" xml:space="preserve"><value>Запустить мастер настройки</value></data>
+  <data name="Settings_ServiceActionFailed" xml:space="preserve"><value>Не удалось выполнить действие со службой</value></data>
+  <data name="Settings_ServiceInstalledMessage" xml:space="preserve"><value>Теперь StartAsAdmin будет запускать ваши задачи при каждом входе.</value></data>
+  <data name="Settings_ServiceInstalledTitle" xml:space="preserve"><value>Служба установлена</value></data>
+  <data name="Settings_ServiceStarted" xml:space="preserve"><value>Служба запущена</value></data>
+  <data name="Settings_ServiceStopped" xml:space="preserve"><value>Служба остановлена</value></data>
+  <data name="Settings_Start" xml:space="preserve"><value>Запустить</value></data>
+  <data name="Settings_StartAsAdminService" xml:space="preserve"><value>Служба StartAsAdmin</value></data>
+  <data name="Settings_StateNotInstalled" xml:space="preserve"><value>Не установлена</value></data>
+  <data name="Settings_StateRunning" xml:space="preserve"><value>Работает</value></data>
+  <data name="Settings_StateStarting" xml:space="preserve"><value>Запуск…</value></data>
+  <data name="Settings_StateStopped" xml:space="preserve"><value>Остановлена</value></data>
+  <data name="Settings_StateStopping" xml:space="preserve"><value>Остановка…</value></data>
+  <data name="Settings_StateUnknown" xml:space="preserve"><value>Неизвестно</value></data>
+  <data name="Settings_Stop" xml:space="preserve"><value>Остановить</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="Settings_Uninstall" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Settings_UninstalledTitle" xml:space="preserve"><value>StartAsAdmin удалена</value></data>
+  <data name="Settings_UninstallFailed" xml:space="preserve"><value>Не удалось удалить</value></data>
+  <data name="Settings_VerifySave" xml:space="preserve"><value>Проверить и сохранить</value></data>
+  <data name="Settings_Version0" xml:space="preserve"><value>Версия {0}</value></data>
+  <data name="Shell_FilterAllFiles" xml:space="preserve"><value>Все файлы</value></data>
+  <data name="Shell_FilterPrograms" xml:space="preserve"><value>Программы</value></data>
+  <data name="Shell_PickProgramTitle" xml:space="preserve"><value>Выберите программу для запуска</value></data>
+  <data name="Step_0StartsRightAfterLogon" xml:space="preserve"><value>0 — запуск сразу после входа. Увеличьте значение, если вход кажется медленным.</value></data>
+  <data name="Step_AdminAccount" xml:space="preserve"><value>Учётная запись администратора</value></data>
+  <data name="Step_AnyoneWhoCanChangeProgram" xml:space="preserve"><value>Любой, кто может изменить программу, запускаемый ею скрипт или её рабочую папку, может получить права администратора через StartAsAdmin. Лучшее решение — хранить их в C:\Program Files.</value></data>
+  <data name="Step_ArgumentsOptional" xml:space="preserve"><value>Аргументы (необязательно)</value></data>
+  <data name="Step_Browse" xml:space="preserve"><value>Обзор…</value></data>
+  <data name="Step_CheckRecogniseCommand" xml:space="preserve"><value>Убедитесь, что вы узнаёте эту команду</value></data>
+  <data name="Step_ClickNextInstallService" xml:space="preserve"><value>Нажмите «Далее», чтобы установить службу.</value></data>
+  <data name="Step_CProgramFilesAppApp" xml:space="preserve"><value>C:\Program Files\App\app.exe</value></data>
+  <data name="Step_DelayAfterLogonSeconds" xml:space="preserve"><value>Задержка после входа (секунды)</value></data>
+  <data name="Step_HardwareMonitor" xml:space="preserve"><value>Монитор оборудования</value></data>
+  <data name="Step_HighestRightsNoUserProfile" xml:space="preserve"><value>Максимальные права, без профиля пользователя. Только для средств, рассчитанных на это.</value></data>
+  <data name="Step_IfSignStandardAccountProgram" xml:space="preserve"><value>Если вы входите с обычной учётной записью, программа не сможет запускаться от вашего имени с повышенными правами. Выберите вместо этого учётную запись администратора.</value></data>
+  <data name="Step_InstallService" xml:space="preserve"><value>Установить службу</value></data>
+  <data name="Step_IUnderstandRiskStartAnyway" xml:space="preserve"><value>Я понимаю риск — всё равно запускать</value></data>
+  <data name="Step_NameShownStartAsAdmin" xml:space="preserve"><value>Имя, отображаемое в StartAsAdmin</value></data>
+  <data name="Step_NoStartupEntriesCanMoved" xml:space="preserve"><value>Элементы автозагрузки, которые можно перенести, не найдены.</value></data>
+  <data name="Step_OnlyWorksAdministrators" xml:space="preserve"><value>Работает только для администраторов</value></data>
+  <data name="Step_PasswordAccountAlreadyStoredLeave" xml:space="preserve"><value>Для этой учётной записи уже сохранён пароль. Оставьте поле пароля пустым, чтобы сохранить его.</value></data>
+  <data name="Step_PasswordCheckedWindowsStoredEncrypted" xml:space="preserve"><value>Пароль (проверяется в Windows и хранится в зашифрованном виде)</value></data>
+  <data name="Step_ProgramAppearsDesktopAsUsual" xml:space="preserve"><value>Программа появляется на рабочем столе как обычно — окна и значки в области уведомлений видны. Время запуска записывается для панели мониторинга.</value></data>
+  <data name="Step_ProgramsDoNeedAdminRights" xml:space="preserve"><value>Для программ, которым не нужны права администратора.</value></data>
+  <data name="Step_RunElevatedAsAdministratorWithout" xml:space="preserve"><value>Запускать с повышенными правами (от имени администратора) без запроса UAC</value></data>
+  <data name="Step_RunsAsAccountDesktopWhat" xml:space="preserve"><value>Запускается от имени этой учётной записи на вашем рабочем столе. Именно это убирает запрос пароля администратора.</value></data>
+  <data name="Step_SafetyWarningStandardUserCan" xml:space="preserve"><value>Предупреждение безопасности: обычный пользователь может изменить то, что запускает эта задача</value></data>
+  <data name="Step_SpecificAccountRecommendedAdminAccount" xml:space="preserve"><value>Конкретная учётная запись (рекомендуется: ваша учётная запись администратора)</value></data>
+  <data name="Step_StartAsAdminRestartsAdministratorRightsWindows" xml:space="preserve"><value>StartAsAdmin перезапустится с правами администратора. Windows покажет один запрос UAC — введите в нём пароль учётной записи администратора. Мастер откроется снова на этом шаге.</value></data>
+  <data name="Step_StartAsAdminRunningAsAdministrator" xml:space="preserve"><value>StartAsAdmin работает от имени администратора</value></data>
+  <data name="Step_StartAsAdminServiceRecommended" xml:space="preserve"><value>Служба StartAsAdmin (рекомендуется)</value></data>
+  <data name="Step_StartMenuShortcutAddedFrom" xml:space="preserve"><value>В меню «Пуск» добавляется ярлык. Теперь открывайте StartAsAdmin оттуда.</value></data>
+  <data name="Step_StartNowTestNoUAC" xml:space="preserve"><value>Запустить сейчас для проверки (запрос UAC появиться не должен)</value></data>
+  <data name="Step_StartProgramAtLogon" xml:space="preserve"><value>Запускать эту программу при входе</value></data>
+  <data name="Step_UseNameLocalAccountPC" xml:space="preserve"><value>Используйте .\Имя для локальной учётной записи этого компьютера или ДОМЕН\Имя для доменной.</value></data>
+  <data name="Step_UserWhoSigns" xml:space="preserve"><value>Пользователь, который входит в систему</value></data>
+  <data name="Step_WillRunAsAdministratorWithout" xml:space="preserve"><value>Она будет выполняться от имени администратора без запроса.</value></data>
+  <data name="Step_WindowsStartsRunHighestPrivileges" xml:space="preserve"><value>Windows запускает её с параметром «Выполнить с наивысшими правами». Программа, запущенная от имени другой учётной записи, НЕ имеет видимого окна или значка в области уведомлений — используйте этот режим только для фоновых средств.</value></data>
+  <data name="Step_WindowsTaskScheduler" xml:space="preserve"><value>Планировщик заданий Windows</value></data>
+  <data name="Step_WorkingFolderOptionalDefaultsProgram" xml:space="preserve"><value>Рабочая папка (необязательно; по умолчанию — папка программы)</value></data>
+  <data name="Tasks_AccountElevated" xml:space="preserve"><value>{0} · с повышенными правами</value></data>
+  <data name="Tasks_AddedMessage" xml:space="preserve"><value>'{0}' запустится при следующем входе.</value></data>
+  <data name="Tasks_AddedTitle" xml:space="preserve"><value>Задача добавлена</value></data>
+  <data name="Tasks_AddTask" xml:space="preserve"><value>Добавить задачу</value></data>
+  <data name="Tasks_ChangedBy" xml:space="preserve"><value>Изменено: {0} · {1}</value></data>
+  <data name="Tasks_ClickAddTaskUseMove" xml:space="preserve"><value>Нажмите «Добавить задачу» или используйте «Перенести в StartAsAdmin» на странице «Элементы автозагрузки».</value></data>
+  <data name="Tasks_CouldNotSave" xml:space="preserve"><value>Не удалось сохранить</value></data>
+  <data name="Tasks_DelayAfterLogon" xml:space="preserve"><value>Через {0} после входа</value></data>
+  <data name="Tasks_DelayAtLogon" xml:space="preserve"><value>При входе</value></data>
+  <data name="Tasks_Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Tasks_DeletedMessage" xml:space="preserve"><value>'{0}' удалена.</value></data>
+  <data name="Tasks_DeletedTitle" xml:space="preserve"><value>Задача удалена</value></data>
+  <data name="Tasks_DeleteMessage" xml:space="preserve"><value>'{0}' больше не будет запускаться при входе.</value></data>
+  <data name="Tasks_DeleteTitle" xml:space="preserve"><value>Удалить задачу?</value></data>
+  <data name="Tasks_DidNotStart" xml:space="preserve"><value>Не запустилась</value></data>
+  <data name="Tasks_DisabledTitle" xml:space="preserve"><value>Задача отключена</value></data>
+  <data name="Tasks_DragToReorder" xml:space="preserve"><value>Перетащите, чтобы изменить порядок</value></data>
+  <data name="Tasks_Edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="Tasks_EnabledTitle" xml:space="preserve"><value>Задача включена</value></data>
+  <data name="Tasks_HelpAboutManagedTasks" xml:space="preserve"><value>Справка об управляемых задачах</value></data>
+  <data name="Tasks_ModeScheduler" xml:space="preserve"><value>Планировщик заданий (без интерфейса)</value></data>
+  <data name="Tasks_ModeService" xml:space="preserve"><value>Служба (видна на рабочем столе)</value></data>
+  <data name="Tasks_NoTasks" xml:space="preserve"><value>Задач пока нет</value></data>
+  <data name="Tasks_ProgramsStartAsAdminStartsAtLogon" xml:space="preserve"><value>Программы, которые StartAsAdmin запускает за вас при входе: с повышенными правами, с задержкой и без запросов UAC.</value></data>
+  <data name="Tasks_StartAsAdminServiceReachable" xml:space="preserve"><value>Служба StartAsAdmin недоступна</value></data>
+  <data name="Tasks_StartEarlierWhenDelaysEqual" xml:space="preserve"><value>Запускать раньше (при равных задержках)</value></data>
+  <data name="Tasks_StartedMessage" xml:space="preserve"><value>'{0}' была готова через {1}, без запроса UAC.</value></data>
+  <data name="Tasks_StartedTitle" xml:space="preserve"><value>Запущено</value></data>
+  <data name="Tasks_StartLaterWhenDelaysEqual" xml:space="preserve"><value>Запускать позже (при равных задержках)</value></data>
+  <data name="Tasks_StartNowDesktopExactlyAs" xml:space="preserve"><value>Запустить сейчас на рабочем столе точно так же, как при входе</value></data>
+  <data name="Tasks_StartTaskAtLogon" xml:space="preserve"><value>Запускать эту задачу при входе</value></data>
+  <data name="Tasks_TestRun" xml:space="preserve"><value>Пробный запуск</value></data>
+  <data name="TaskWizard_AccountDescription" xml:space="preserve"><value>Выберите, от чьего имени запускается программа. Чтобы обойтись без запроса пароля администратора, выберите учётную запись администратора и оставьте включённым «Запускать с повышенными правами».</value></data>
+  <data name="TaskWizard_AccountMissing" xml:space="preserve"><value>Введите учётную запись, например .\Admin.</value></data>
+  <data name="TaskWizard_AccountTitle" xml:space="preserve"><value>Учётная запись</value></data>
+  <data name="TaskWizard_DelayOutOfRange" xml:space="preserve"><value>Задержка должна быть от 0 до {0:0} секунд.</value></data>
+  <data name="TaskWizard_EditTitle" xml:space="preserve"><value>Изменение '{0}'</value></data>
+  <data name="TaskWizard_LaunchModeDescription" xml:space="preserve"><value>Оба способа запускают программу с повышенными правами без запроса UAC. Для программ с окном или значком в области уведомлений выберите «Служба».</value></data>
+  <data name="TaskWizard_LaunchModeTitle" xml:space="preserve"><value>Способ запуска</value></data>
+  <data name="TaskWizard_NewTitle" xml:space="preserve"><value>Новая задача автозапуска</value></data>
+  <data name="TaskWizard_PasswordMissing" xml:space="preserve"><value>Введите пароль для '{0}'. Служба проверит его и сохранит в зашифрованном виде.</value></data>
+  <data name="TaskWizard_ProgramDescription" xml:space="preserve"><value>Выберите программу, которую StartAsAdmin должна запускать за вас, например C:\Program Files\Hardware Monitor\Monitor.exe.</value></data>
+  <data name="TaskWizard_ProgramMissing" xml:space="preserve"><value>Выберите программу кнопкой «Обзор…» или вставьте её полный путь.</value></data>
+  <data name="TaskWizard_ProgramNotFound" xml:space="preserve"><value>Файл '{0}' не существует. Проверьте путь.</value></data>
+  <data name="TaskWizard_ReviewDescription" xml:space="preserve"><value>Проверьте параметры. По завершении задача сохраняется и запустится при следующем входе.</value></data>
+  <data name="TaskWizard_ReviewTitle" xml:space="preserve"><value>Проверка</value></data>
+  <data name="TaskWizard_Save" xml:space="preserve"><value>Сохранить задачу</value></data>
+  <data name="TaskWizard_SchedulerNeedsAccount" xml:space="preserve"><value>Для режима «Планировщик заданий» нужна конкретная учётная запись или SYSTEM. Выберите режим «Служба».</value></data>
+  <data name="TaskWizard_TestRunFailed" xml:space="preserve"><value>Пробный запуск не удался</value></data>
+  <data name="TaskWizard_TestRunReady" xml:space="preserve"><value>Готово через {0}, без запроса UAC.</value></data>
+  <data name="TaskWizard_TestRunStarted" xml:space="preserve"><value>Пробный запуск выполнен</value></data>
+  <data name="TaskWizard_TimingDescription" xml:space="preserve"><value>0 — программа запускается сразу после входа. Добавьте задержку для программ, которые не нужны немедленно: они запустятся позже, и вход будет казаться быстрее.</value></data>
+  <data name="TaskWizard_TimingTitle" xml:space="preserve"><value>Время</value></data>
+  <data name="TaskWizard_UntrustedNotAccepted" xml:space="preserve"><value>Обычный пользователь может изменить то, что запускает эта задача, и получить права администратора. Переместите программу или скрипт в Program Files либо отметьте «всё равно запускать».</value></data>
+  <data name="Uninstall_DataDeleted" xml:space="preserve"><value>Список задач и сохранённые пароли удалены.</value></data>
+  <data name="Uninstall_DataKept" xml:space="preserve"><value>Список задач и сохранённые пароли сохранены для повторной установки.</value></data>
+  <data name="Uninstall_DeleteData" xml:space="preserve"><value>Также удалить список задач, историю запусков и сохранённые пароли</value></data>
+  <data name="Uninstall_EntriesRestored" xml:space="preserve"><value>Снова включён {0} исходный элемент автозагрузки.|Снова включены {0} исходных элемента автозагрузки.|Снова включены {0} исходных элементов автозагрузки.</value></data>
+  <data name="Uninstall_FolderAfterExit" xml:space="preserve"><value>Папка программы будет удалена, когда вы закроете StartAsAdmin.</value></data>
+  <data name="Uninstall_Intro" xml:space="preserve"><value>Служба удаляется вместе с её заданиями планировщика, ярлыком в меню «Пуск» и файлами программы. Управляемые задачи больше не будут запускаться при входе.</value></data>
+  <data name="Uninstall_NotFound" xml:space="preserve"><value>Больше не найдены: {0}.</value></data>
+  <data name="Uninstall_RestoreEntries" xml:space="preserve"><value>Снова включить {0} исходный элемент автозагрузки (он опять будет запускаться вместе с Windows с обычным запросом пароля)|Снова включить {0} исходных элемента автозагрузки (они опять будут запускаться вместе с Windows с обычным запросом пароля)|Снова включить {0} исходных элементов автозагрузки (они опять будут запускаться вместе с Windows с обычным запросом пароля)</value></data>
+  <data name="Uninstall_ScheduledTasksRemoved" xml:space="preserve"><value>Удалено {0} задание планировщика.|Удалено {0} задания планировщика.|Удалено {0} заданий планировщика.</value></data>
+  <data name="Uninstall_ServiceRemoved" xml:space="preserve"><value>Служба удалена; управляемые задачи больше не будут запускаться при входе.</value></data>
+  <data name="Uninstall_StepDeleteData" xml:space="preserve"><value>Удаление списка задач и сохранённых паролей</value></data>
+  <data name="Uninstall_StepRestore" xml:space="preserve"><value>Повторное включение исходных элементов автозагрузки</value></data>
+  <data name="Uninstall_StepScheduledTasks" xml:space="preserve"><value>Удаление заданий планировщика</value></data>
+  <data name="Uninstall_Title" xml:space="preserve"><value>Удалить StartAsAdmin?</value></data>
+  <data name="Wizard_Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="Wizard_Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Wizard_Finish" xml:space="preserve"><value>Готово</value></data>
+  <data name="Wizard_Next" xml:space="preserve"><value>Далее</value></data>
+  <data name="Wizard_PleaseCheck" xml:space="preserve"><value>Проверьте</value></data>
+  <data name="Wizard_Progress" xml:space="preserve"><value>Шаг {0} из {1}</value></data>
+</root>
