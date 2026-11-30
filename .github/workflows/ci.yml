@@ -45,7 +45,7 @@ jobs:
         shell: pwsh
         run: ./build/package-release.ps1 -SkipSelfContained
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: StartAsAdmin-${{ steps.package.outputs.version }}
           path: artifacts/release/
