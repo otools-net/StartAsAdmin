@@ -2,8 +2,10 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Dashboard;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
@@ -29,13 +31,13 @@ public sealed partial class DashboardViewModel(IStartAsAdminService service, Tim
     private string _lastBootText = "—";
 
     [ObservableProperty]
-    private string _lastBootDetail = "No boot measured yet";
+    private string _lastBootDetail = Strings.Dashboard_NoBootMeasured;
 
     [ObservableProperty]
     private string _appsReadyText = "—";
 
     [ObservableProperty]
-    private string _appsReadyDetail = "No logon recorded yet";
+    private string _appsReadyDetail = Strings.Dashboard_NoLogonRecorded;
 
     [ObservableProperty]
     private string _enabledTasksText = "0";
@@ -81,10 +83,10 @@ public sealed partial class DashboardViewModel(IStartAsAdminService service, Tim
     {
         LastBootText = DurationFormatter.Format(snapshot.LastBoot?.TotalDuration);
         LastBootDetail = snapshot.LastBoot is { } boot
-            ? $"Desktop after {DurationFormatter.Format(boot.MainPathDuration)} · {FormatWhen(boot.BootTime)}"
-            : "Boot timing is not available";
+            ? UiText.Format(Strings.Dashboard_DesktopAfter, DurationFormatter.Format(boot.MainPathDuration), FormatWhen(boot.BootTime))
+            : Strings.Dashboard_BootTimingUnavailable;
         AppsReadyText = DurationFormatter.Format(snapshot.AllAppsReadyAfter);
-        AppsReadyDetail = snapshot.LastLogon is { } logon ? $"After logon {FormatWhen(logon)}" : "No logon recorded yet";
+        AppsReadyDetail = snapshot.LastLogon is { } logon ? UiText.Format(Strings.Dashboard_AfterLogonAt, FormatWhen(logon)) : Strings.Dashboard_NoLogonRecorded;
         EnabledTasksText = snapshot.EnabledTaskCount.ToString(CultureInfo.CurrentCulture);
         FailuresText = snapshot.FailuresInWindow.ToString(CultureInfo.CurrentCulture);
 
@@ -97,8 +99,7 @@ public sealed partial class DashboardViewModel(IStartAsAdminService service, Tim
 
     internal static string? DescribeQuarantine(IReadOnlyList<string>? files) =>
         files is { Count: > 0 }
-            ? $"A standard user may have changed the task list, so the service set it aside and starts nothing from it: {string.Join(", ", files)}. "
-              + "Check your managed tasks and re-create the ones you want. An administrator can delete the quarantined file afterwards to clear this warning."
+            ? UiText.Format(Strings.Dashboard_Quarantine, string.Join(", ", files))
             : null;
 
     private static string FormatWhen(DateTimeOffset time) => time.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);

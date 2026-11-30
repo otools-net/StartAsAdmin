@@ -6,11 +6,13 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!--
       Hardening for a process that runs elevated or as SYSTEM (ADR-005): a standard user can set environment
-      variables that an elevated process inherits (HKCUnvironment). Ignore DOTNET_STARTUP_HOOKS, and let the
-      published apphost find the runtime only in its global, admin-only location (never via DOTNET_ROOT).
+      variables that an elevated process inherits (HKCU\Environment). Ignore DOTNET_STARTUP_HOOKS, and let the
+      published apphost find the runtime only in an admin-only place (never via DOTNET_ROOT): the global install
+      when framework-dependent, its own folder when self-contained (Global there finds no runtime: ADR-005).
     -->
     <StartupHookSupport>false</StartupHookSupport>
-    <AppHostDotNetSearch>Global</AppHostDotNetSearch>
+    <AppHostDotNetSearch Condition="'$(SelfContained)' == 'true'">AppLocal</AppHostDotNetSearch>
+    <AppHostDotNetSearch Condition="'$(SelfContained)' != 'true'">Global</AppHostDotNetSearch>
     <ApplicationIcon>Assets\StartAsAdmin.ico</ApplicationIcon>
     <AssemblyName>StartAsAdmin</AssemblyName>
     <RootNamespace>Otools.Net.StartAsAdmin.App</RootNamespace>
@@ -37,8 +39,27 @@
     <Resource Include="Assets\StartAsAdmin.ico" />
     <Resource Include="Assets\StartAsAdmin.png" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- UI text (English); translations in Strings.<language>.resx. Strongly typed class generated at build time. -->
+    <EmbeddedResource Update="Resources\Strings.resx" StronglyTypedLanguage="CSharp" StronglyTypedClassName="Strings"
+                      StronglyTypedNamespace="Otools.Net.StartAsAdmin.App.Resources" StronglyTypedFileName="$(IntermediateOutputPath)Strings.g.cs"
+                      PublicClass="true" />
+  </ItemGroup>
+  <!--
+    XAML uses {x:Static res:Strings.…}. WPF's first markup pass compiles a temporary assembly (a separate
+    "*_wpftmp" project that does not run resource generation) before the normal resource generation runs. So the
+    Strings class is generated before that pass and handed to the temporary project explicitly; the main project
+    gets it from GenerateResource as usual (adding it twice would be a duplicate source file).
+  -->
+  <Target Name="GenerateStringsBeforeMarkupCompile" BeforeTargets="MarkupCompilePass1" DependsOnTargets="PrepareResourceNames;ResGen" />
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('_wpftmp'))">
+    <Compile Include="$(IntermediateOutputPath)Strings.g.cs" />
+  </ItemGroup>
   <ItemGroup Condition="'$(PortablePayload)' == ''">
-    <Content Include="..\..\docs\user-guide\*.md" Link="Help\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- English pages in Help\, translations in Help\<language>\ (see HelpLibrary). -->
+    <Content Include="..\..\docs\user-guide\**\*.md" Link="Help\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- MIT license text next to StartAsAdmin.exe (the portable payload is this folder zipped, so it carries it too). -->
+    <Content Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!--

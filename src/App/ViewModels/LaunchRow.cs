@@ -1,4 +1,5 @@
 using System.Globalization;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Dashboard;
 using Otools.Net.StartAsAdmin.Core.Models;
 
@@ -13,10 +14,10 @@ public sealed record LaunchRow(string TaskName, string When, string Trigger, str
         return new LaunchRow(
             record.TaskName,
             (record.StartedTime ?? record.ScheduledTime).ToLocalTime().ToString("g", CultureInfo.CurrentCulture),
-            record.Trigger == LaunchTrigger.TestRun ? "Test run" : "Logon",
+            record.Trigger == LaunchTrigger.TestRun ? Strings.Launch_TriggerTestRun : Strings.Launch_TriggerLogon,
             DurationFormatter.Format(record.StartDuration),
             DurationFormatter.Format(record.TimeSinceLogon),
             record.Succeeded,
-            record.Succeeded ? "Started" : record.ErrorMessage ?? "Failed");
+            record.Succeeded ? Strings.Launch_Started : record.ErrorMessage ?? Strings.Launch_Failed);
     }
 }

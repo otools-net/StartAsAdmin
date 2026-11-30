@@ -1,0 +1,52 @@
+# Configuración
+
+## Tema
+
+Seguir a Windows (**Igual que Windows**) o usar siempre **Claro** u **Oscuro**.
+
+## Idioma
+
+StartAsAdmin y esta guía están disponibles en **English**, **Español** y **Русский**. **Igual que Windows** usa
+el idioma de presentación de Windows, o inglés si StartAsAdmin no está traducido a él. Después de elegir un idioma,
+StartAsAdmin ofrece reiniciarse, porque el nuevo idioma se usa a partir del siguiente inicio. Los mensajes del servicio
+(por ejemplo, por qué se bloqueó una tarea) siguen el idioma de la aplicación.
+
+## Servicio de StartAsAdmin
+
+Muestra si el servicio está instalado y en ejecución. En modo administrador puede:
+
+- **Instalar / actualizar**: copia la versión actual en `C:\Program Files\Otools.net\StartAsAdmin` y
+  (vuelve a) registrar el servicio. Úselo después de descargar una versión nueva.
+- **Iniciar / Detener**: detenido significa que sus tareas **no** se iniciarán al iniciar sesión.
+- **Desinstalar**: quita el servicio, sus tareas del Programador de tareas, el acceso directo del menú Inicio y la carpeta del
+  programa en Program Files (si desinstala desde esa copia, la carpeta se elimina al cerrar StartAsAdmin).
+  El cuadro de diálogo ofrece dos opciones:
+  - **Volver a activar los elementos de inicio originales** (marcada): los programas que movió a StartAsAdmin vuelven a
+    iniciarse con Windows como antes (con su aviso de contraseña habitual). Los elementos que ya volvió a activar usted, o que
+    ya no existen, no se tocan.
+  - **Eliminar también la lista de tareas, el historial de inicios y las contraseñas guardadas** (sin marcar): déjela sin marcar para
+    conservarlo todo para una reinstalación.
+- **Ejecutar el asistente de configuración**: de nuevo la configuración guiada.
+
+## Cuentas
+
+Cuentas cuya contraseña ha guardado el servicio. Las contraseñas:
+
+- se verifican con Windows antes de guardarse (un error de escritura se indica enseguida);
+- se cifran para que solo el servicio (SYSTEM) pueda leerlas;
+- nunca se vuelven a mostrar.
+
+Haga clic en **Añadir cuenta** para guardar la contraseña de otra cuenta. Para una cuenta de este equipo basta con el
+nombre de usuario (`Admin`); una cuenta de dominio necesita `DOMINIO\usuario` o `usuario@dominio`. Las cuentas de este
+equipo se muestran solo con su nombre.
+
+**¿Cambió la contraseña de administrador?** Haga clic en el botón de la llave junto a la cuenta, escriba la nueva
+contraseña y haga clic en **Verificar y guardar**.
+Las tareas, incluidas las del Programador de tareas, usan la nueva contraseña a partir del siguiente inicio de sesión.
+
+Si quita una cuenta, las tareas que la usan fallarán hasta que se vuelva a añadir.
+
+## Acerca de
+
+Muestra la versión que está usando y una breve descripción de StartAsAdmin. StartAsAdmin forma parte de
+Otools.net. Nunca se conecta a internet.

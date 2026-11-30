@@ -9,7 +9,7 @@ StartAsAdmin.Service (LocalSystem, auto start)
    │  SessionLogon → LogonOrchestrator → waits each task's delay → ITaskLauncher
    │  CreateProcessAsUser in the user's session  (see service-launch.md)
    ▼
-%ProgramData%\Otools\StartAsAdmin\   tasks.json · history.db · credentials.json (SYSTEM only)
+%ProgramData%\Otools.net\StartAsAdmin\   tasks.json · history.db · credentials.json (SYSTEM only)
 ```
 
 ## Projects
@@ -23,5 +23,5 @@ StartAsAdmin.Service (LocalSystem, auto start)
 
 ## Output layout
 The App build copies the Service build output into `<app>\service\`. The first-run wizard copies the
-whole app folder to `%ProgramFiles%\Otools\StartAsAdmin\` (a folder standard users cannot write to)
+whole app folder to `%ProgramFiles%\Otools.net\StartAsAdmin\` (a folder standard users cannot write to)
 and registers the service from there.

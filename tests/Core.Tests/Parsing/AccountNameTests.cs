@@ -38,4 +38,22 @@ public sealed class AccountNameTests
     [Fact]
     public void ToString_RoundTripsDomainForm() =>
         Assert.Equal("CONTOSO\\jane", AccountName.Parse("CONTOSO\\jane").ToString());
+
+    [Theory]
+    [InlineData(".\\Admin", "Admin")]
+    [InlineData("Admin", "Admin")]
+    [InlineData("CONTOSO\\jane", "CONTOSO\\jane")]
+    [InlineData("jane@contoso.com", "jane@contoso.com")]
+    [InlineData("", "")]
+    public void Shorten_DropsOnlyThisComputer(string input, string expected) =>
+        Assert.Equal(expected, AccountName.Shorten(input));
+
+    [Fact]
+    public void Shorten_DropsThisComputersName()
+    {
+        var full = $"{Environment.MachineName}\\Admin";
+
+        Assert.Equal("Admin", AccountName.Shorten(full));
+        Assert.Equal(AccountName.Parse(full).ToKey(), AccountName.Parse(AccountName.Shorten(full)).ToKey());
+    }
 }

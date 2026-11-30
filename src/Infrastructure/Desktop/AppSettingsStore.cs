@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Otools.Net.StartAsAdmin.Core;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 using Otools.Net.StartAsAdmin.Infrastructure.Storage;
 
@@ -12,7 +13,7 @@ public sealed class AppSettingsStore(string filePath)
     /// account, whose LocalAppData is different, so the path is built from the interactive user's profile.
     /// </summary>
     public static string PathForProfile(string profilePath) =>
-        Path.Combine(profilePath, "AppData", "Local", "Otools", "StartAsAdmin", "settings.json");
+        Path.Combine(profilePath, "AppData", "Local", ServiceIdentity.VendorFolderName, "StartAsAdmin", "settings.json");
 
     public AppSettings Load()
     {

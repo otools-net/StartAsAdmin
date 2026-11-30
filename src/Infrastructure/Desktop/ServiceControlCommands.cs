@@ -1,4 +1,5 @@
 using Otools.Net.StartAsAdmin.Core;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
@@ -19,8 +20,14 @@ public static class ServiceControlCommands
         "DisplayName=", ServiceIdentity.DisplayName,
     ];
 
+    /// <summary>Re-points an existing service; also refreshes its display name (installs made before the rename keep it otherwise).</summary>
     public static IReadOnlyList<string> UpdatePath(string serviceExecutablePath) =>
-        ["config", ServiceIdentity.ServiceName, "binPath=", Quote(serviceExecutablePath), "start=", "auto"];
+    [
+        "config", ServiceIdentity.ServiceName,
+        "binPath=", Quote(serviceExecutablePath),
+        "start=", "auto",
+        "DisplayName=", ServiceIdentity.DisplayName,
+    ];
 
     public static IReadOnlyList<string> SetDescription() =>
         ["description", ServiceIdentity.ServiceName, ServiceIdentity.Description];
@@ -39,9 +46,7 @@ public static class ServiceControlCommands
     /// <summary>User-readable message for a failed sc.exe call.</summary>
     public static string DescribeFailure(string verb, int exitCode, string output) => exitCode switch
     {
-        ServiceMarkedForDelete =>
-            "Windows has not finished removing the previous service. Close the Services console, Event Viewer and " +
-            "Task Manager, then try again. If it still fails, restart Windows.",
+        ServiceMarkedForDelete => InfrastructureStrings.Service_MarkedForDelete,
         _ => $"sc.exe {verb} failed ({exitCode}): {output.Trim()}",
     };
 

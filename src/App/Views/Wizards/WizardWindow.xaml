@@ -2,6 +2,7 @@
     x:Class="Otools.Net.StartAsAdmin.App.Views.Wizards.WizardWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="clr-namespace:Otools.Net.StartAsAdmin.App.Resources"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
@@ -47,9 +48,15 @@
           <ItemsControl ItemsSource="{Binding Steps}">
             <ItemsControl.ItemTemplate>
               <DataTemplate DataType="{x:Type wiz:WizardStepViewModel}">
-                <StackPanel Margin="0,0,0,14" Orientation="Horizontal">
+                <!--  Grid, not a horizontal StackPanel: long titles (e.g. Russian) wrap instead of being cut off.  -->
+                <Grid Margin="0,0,0,14">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
                   <Border
                       x:Name="Bubble"
+                      VerticalAlignment="Center"
                       Width="28"
                       Height="28"
                       BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
@@ -64,11 +71,13 @@
                   </Border>
                   <TextBlock
                       x:Name="StepTitle"
+                      Grid.Column="1"
                       Margin="12,0,0,0"
                       VerticalAlignment="Center"
                       Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                      Text="{Binding Title}" />
-                </StackPanel>
+                      Text="{Binding Title}"
+                      TextWrapping="Wrap" />
+                </Grid>
                 <DataTemplate.Triggers>
                   <DataTrigger Binding="{Binding IsCompleted}" Value="True">
                     <Setter TargetName="Bubble" Property="Background" Value="{DynamicResource SystemFillColorSuccessBackgroundBrush}" />
@@ -106,7 +115,7 @@
         </ScrollViewer>
 
         <ui:InfoBar
-            Title="Please check"
+            Title="{x:Static res:Strings.Wizard_PleaseCheck}"
             Grid.Row="2"
             Margin="0,12,0,0"
             IsClosable="False"
@@ -115,7 +124,7 @@
             Severity="Error" />
 
         <Grid Grid.Row="3" Margin="0,16,0,0">
-          <ui:Button Command="{Binding CancelCommand}" Content="Cancel" />
+          <ui:Button Command="{Binding CancelCommand}" Content="{x:Static res:Strings.Wizard_Cancel}" />
           <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
             <ui:ProgressRing
                 Width="20"
@@ -127,7 +136,7 @@
                 MinWidth="90"
                 Margin="0,0,8,0"
                 Command="{Binding BackCommand}"
-                Content="Back"
+                Content="{x:Static res:Strings.Wizard_Back}"
                 Icon="{ui:SymbolIcon ArrowLeft24}"
                 IsEnabled="{Binding CanGoBack}" />
             <ui:Button

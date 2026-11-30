@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
@@ -46,6 +47,6 @@ public sealed partial class HelpViewModel(HelpLibrary library) : ObservableObjec
 
     partial void OnSelectedTopicChanged(HelpTopic? value) =>
         Content = value is null
-            ? "The user guide was not found next to the application."
+            ? Strings.Help_GuideNotFound
             : HelpLibrary.ReadContent(value);
 }

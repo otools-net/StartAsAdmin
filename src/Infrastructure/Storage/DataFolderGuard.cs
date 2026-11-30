@@ -6,7 +6,7 @@ namespace Otools.Net.StartAsAdmin.Infrastructure.Storage;
 /// <summary>
 /// Makes sure no standard user owns or can change anything the service reads, before it reads it.
 /// Replacing the ACL is not enough: an owner can always rewrite the ACL, and <c>%ProgramData%</c>
-/// lets any user create (and so own) <c>Otools\StartAsAdmin</c> before the service is installed.
+/// lets any user create (and so own) <c>Otools.net\StartAsAdmin</c> before the service is installed.
 /// When the task list could have been written by such a user it is moved aside (quarantined) so the
 /// service starts nothing from it. See <c>agents/decisions/ADR-004-data-folder-integrity.md</c>.
 /// </summary>

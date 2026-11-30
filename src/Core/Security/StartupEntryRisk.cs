@@ -1,5 +1,7 @@
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Core.Parsing;
+using Otools.Net.StartAsAdmin.Core.Resources;
 
 namespace Otools.Net.StartAsAdmin.Core.Security;
 
@@ -14,7 +16,7 @@ public static class StartupEntryRisk
     {
         ArgumentNullException.ThrowIfNull(entry);
         return entry.Scope == StartupScope.CurrentUser
-            ? $"Any program you run can add entries to '{entry.Location}'. Only move it if you know what '{entry.Name}' is."
+            ? UiText.Format(CoreStrings.Risk_PerUserSource, entry.Location, entry.Name)
             : null;
     }
 
@@ -31,7 +33,7 @@ public static class StartupEntryRisk
         var (executable, _) = CommandLineSplitter.Split(entry.Command);
         if (ProgramKinds.IsScriptHost(executable))
         {
-            warnings.Add($"It runs {Path.GetFileName(executable)}, which would run whatever the command says as an administrator.");
+            warnings.Add(UiText.Format(CoreStrings.Risk_ScriptHost, Path.GetFileName(executable)));
         }
 
         return warnings;

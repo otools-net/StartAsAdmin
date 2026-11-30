@@ -4,7 +4,8 @@ using Otools.Net.StartAsAdmin.Core.Models;
 namespace Otools.Net.StartAsAdmin.Core.ManagedTasks;
 
 /// <summary>
-/// Human-readable difference between two versions of a task, for the audit trail in the event log. Lists
+/// Human-readable difference between two versions of a task, for the audit trail in the event log (always English, like
+/// the rest of the log, whatever language the app that made the change uses). Lists
 /// what decides what runs and as whom; bookkeeping (order, pins, change stamps) is left out.
 /// </summary>
 public static class TaskChanges
@@ -14,7 +15,7 @@ public static class TaskChanges
         ArgumentNullException.ThrowIfNull(after);
         if (before is null)
         {
-            return $"New task: {after.CommandLine} as {after.AccountDisplay}{Elevation(after)}, {Mode(after)}"
+            return $"New task: {after.CommandLine} as {Account(after)}{Elevation(after)}, {Mode(after)}"
                 + (after.AllowUntrustedLocation ? ", allowed from an unsafe location." : ".");
         }
 
@@ -30,7 +31,7 @@ public static class TaskChanges
         yield return ("program", before.ExecutablePath, after.ExecutablePath);
         yield return ("arguments", before.Arguments, after.Arguments);
         yield return ("working folder", before.WorkingDirectory ?? string.Empty, after.WorkingDirectory ?? string.Empty);
-        yield return ("account", before.AccountDisplay, after.AccountDisplay);
+        yield return ("account", Account(before), Account(after));
         yield return ("elevated", Text(before.RunElevated), Text(after.RunElevated));
         yield return ("started by", Mode(before), Mode(after));
         yield return ("enabled", Text(before.IsEnabled), Text(after.IsEnabled));
@@ -38,6 +39,13 @@ public static class TaskChanges
         yield return ("allowed from an unsafe location", Text(before.AllowUntrustedLocation), Text(after.AllowUntrustedLocation));
         yield return ("name", before.Name, after.Name);
     }
+
+    private static string Account(ManagedTask task) => task.RunAs switch
+    {
+        RunAsAccount.CurrentUser => "signed-in user",
+        RunAsAccount.LocalSystem => "SYSTEM",
+        _ => task.AccountName ?? "(no account)",
+    };
 
     private static string Elevation(ManagedTask task) => task.RunElevated ? " (elevated)" : string.Empty;
 

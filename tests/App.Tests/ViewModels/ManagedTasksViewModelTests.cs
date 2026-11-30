@@ -139,6 +139,62 @@ public sealed class ManagedTasksViewModelTests
     }
 
     [Fact]
+    public async Task MoveTo_DraggedToTheEnd_RewritesOrderOfAllTasks()
+    {
+        var a = AppTestData.Task("A");
+        var b = AppTestData.Task("B");
+        var c = AppTestData.Task("C");
+        _service.GetTasksAsync().Returns([a, b, c]);
+        var vm = Create();
+        await vm.LoadAsync();
+
+        await vm.MoveToCommand.ExecuteAsync(new ItemMove(vm.Tasks[0], 2));
+
+        await _service.Received(1).SaveTaskAsync(Arg.Is<ManagedTask>(t => t.Id == b.Id && t.Order == 0));
+        await _service.Received(1).SaveTaskAsync(Arg.Is<ManagedTask>(t => t.Id == c.Id && t.Order == 1));
+        await _service.Received(1).SaveTaskAsync(Arg.Is<ManagedTask>(t => t.Id == a.Id && t.Order == 2));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public async Task MoveTo_SamePositionOrOutOfRange_DoesNothing(int newIndex)
+    {
+        _service.GetTasksAsync().Returns([AppTestData.Task("A"), AppTestData.Task("B")]);
+        var vm = Create();
+        await vm.LoadAsync();
+
+        await vm.MoveToCommand.ExecuteAsync(new ItemMove(vm.Tasks[0], newIndex));
+
+        await _service.DidNotReceiveWithAnyArgs().SaveTaskAsync(default!);
+    }
+
+    [Fact]
+    public async Task MoveTo_NotElevated_CannotExecute()
+    {
+        _service.GetTasksAsync().Returns([AppTestData.Task("A"), AppTestData.Task("B")]);
+        var vm = Create(AppTestData.ReadOnlySession);
+        await vm.LoadAsync();
+
+        Assert.False(vm.MoveToCommand.CanExecute(new ItemMove(vm.Tasks[0], 1)));
+    }
+
+    [Fact]
+    public async Task MoveTo_ServiceGoesDown_CannotExecute()
+    {
+        _service.GetTasksAsync().Returns([AppTestData.Task("A")]);
+        var vm = Create();
+        await vm.LoadAsync();
+        Assert.True(vm.MoveToCommand.CanExecute(null));
+
+        _service.GetTasksAsync().ThrowsAsync(new ServiceUnavailableException("down"));
+        await vm.LoadAsync();
+
+        Assert.False(vm.MoveToCommand.CanExecute(null));
+    }
+
+    [Fact]
     public async Task Add_WhenWizardSaves_ReloadsAndNotifies()
     {
         _service.GetTasksAsync().Returns([]);
@@ -156,7 +212,7 @@ public sealed class ManagedTasksViewModelTests
     {
         var item = new ManagedTaskItemViewModel(AppTestData.Task() with { LaunchMode = LaunchMode.TaskScheduler, Delay = TimeSpan.Zero });
 
-        Assert.Equal(@".\Admin · elevated", item.AccountText);
+        Assert.Equal("Admin · elevated", item.AccountText);
         Assert.Equal("Task Scheduler (no UI)", item.ModeText);
         Assert.Equal("At logon", item.DelayText);
         Assert.Null(item.ChangedText);

@@ -8,7 +8,7 @@ namespace Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 /// </summary>
 public interface IUninstallCleanup
 {
-    /// <summary>The saved task list (<c>%ProgramData%\Otools\StartAsAdmin\tasks.json</c>).</summary>
+    /// <summary>The saved task list (<c>%ProgramData%\Otools.net\StartAsAdmin\tasks.json</c>).</summary>
     IReadOnlyList<ManagedTask> ReadSavedTasks();
 
     /// <summary>Deletes the Task Scheduler tasks of Task Scheduler-mode tasks. Returns how many.</summary>

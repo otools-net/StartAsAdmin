@@ -58,13 +58,13 @@ public sealed class UninstallSupportTests : IDisposable
         Assert.Equal("sc.exe delete failed (5): Access denied", ServiceControlCommands.DescribeFailure("delete", 5, " Access denied \r\n"));
 
     [Theory]
-    [InlineData(@"C:\Program Files\Otools\StartAsAdmin\", true)]
-    [InlineData(@"C:\Program Files\Otools\StartAsAdmin\service", true)]
-    [InlineData(@"c:\program files\otools\startasadmin", true)]
-    [InlineData(@"C:\Program Files\Otools\StartAsAdmin2", false)]
+    [InlineData(@"C:\Program Files\Otools.net\StartAsAdmin\", true)]
+    [InlineData(@"C:\Program Files\Otools.net\StartAsAdmin\service", true)]
+    [InlineData(@"c:\program files\otools.net\startasadmin", true)]
+    [InlineData(@"C:\Program Files\Otools.net\StartAsAdmin2", false)]
     [InlineData(@"C:\Users\jane\Downloads\StartAsAdmin", false)]
     public void IsSameOrInside_ComparesWholeFolderNames(string path, bool expected) =>
-        Assert.Equal(expected, InstallFolderRemover.IsSameOrInside(path, @"C:\Program Files\Otools\StartAsAdmin"));
+        Assert.Equal(expected, InstallFolderRemover.IsSameOrInside(path, @"C:\Program Files\Otools.net\StartAsAdmin"));
 
     [Fact]
     public void DeferredDeleteScript_WaitsForProcessAndEscapesQuotes()
@@ -78,13 +78,13 @@ public sealed class UninstallSupportTests : IDisposable
     [Fact]
     public async Task RemoveInstallFolder_NotRunningFromIt_DeletesFolderAndEmptyParent()
     {
-        var install = Directory.CreateDirectory(_folder.File(@"Otools\StartAsAdmin\service")).Parent!.FullName;
+        var install = Directory.CreateDirectory(_folder.File(@"Otools.net\StartAsAdmin\service")).Parent!.FullName;
         await File.WriteAllTextAsync(Path.Combine(install, "service", "svc.dll"), "x", TestContext.Current.CancellationToken);
 
         var result = await InstallFolderRemover.RemoveAsync(install, _folder.File("elsewhere"), CancellationToken.None);
 
         Assert.Equal(InstallFolderRemoval.Removed, result);
-        Assert.False(Directory.Exists(_folder.File("Otools")));
+        Assert.False(Directory.Exists(_folder.File("Otools.net")));
         Assert.True(Directory.Exists(_folder.Path));
     }
 
@@ -95,7 +95,7 @@ public sealed class UninstallSupportTests : IDisposable
     [Fact]
     public void Cleanup_ReadsSavedTasksAndDeletesDataWithEmptyParent()
     {
-        var data = new DataDirectory(_folder.File(@"Otools\StartAsAdmin"));
+        var data = new DataDirectory(_folder.File(@"Otools.net\StartAsAdmin"));
         new JsonManagedTaskRepository(EnsureFolder(data.TasksFile)).Save(TestData.Task("A"));
         File.WriteAllText(EnsureFolder(data.CredentialsFile), "{}");
         var cleanup = new UninstallCleanup(data);
@@ -104,7 +104,7 @@ public sealed class UninstallSupportTests : IDisposable
 
         cleanup.DeleteData();
 
-        Assert.False(Directory.Exists(_folder.File("Otools")));
+        Assert.False(Directory.Exists(_folder.File("Otools.net")));
     }
 
     [Fact]

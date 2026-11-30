@@ -24,7 +24,7 @@ public sealed class DataFolderGuardTests : IDisposable
     {
         using var identity = WindowsIdentity.GetCurrent();
         var sandbox = CreateSandbox(identity.User!);
-        var vendor = Path.Combine(sandbox, "Otools");
+        var vendor = Path.Combine(sandbox, "Otools.net");
         _data = new DataDirectory(Path.Combine(vendor, "StartAsAdmin"), vendor);
         _guard = new DataFolderGuard(_data, new DataFolderTrust(identity.User!));
     }

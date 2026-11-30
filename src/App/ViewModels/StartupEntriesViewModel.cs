@@ -1,7 +1,9 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
@@ -38,7 +40,10 @@ public sealed partial class StartupEntriesViewModel(
     /// <summary>Creating a managed task needs the elevated app (the service only accepts admins).</summary>
     public bool CanMoveToStartAsAdmin => session.IsElevated;
 
-    public string Summary => $"{_allEntries.Count} entries · {_allEntries.Count(e => e.IsEnabled)} enabled";
+    public string Summary => UiText.Format(
+        Strings.Entries_Summary,
+        PluralText.Format(Strings.Entries_SummaryCount, _allEntries.Count),
+        PluralText.Format(Strings.Entries_SummaryEnabled, _allEntries.Count(e => e.IsEnabled)));
 
     [RelayCommand]
     public async Task LoadAsync()
@@ -61,9 +66,9 @@ public sealed partial class StartupEntriesViewModel(
     private async Task DeleteAsync(StartupEntryItemViewModel item)
     {
         var confirmed = await dialogs.ConfirmAsync(
-            "Delete startup entry?",
-            $"'{item.Name}' will no longer start with Windows. A backup is saved so it can be restored by hand.",
-            "Delete");
+            Strings.Entries_DeleteTitle,
+            UiText.Format(Strings.Entries_DeleteMessage, item.Name),
+            Strings.Common_Delete);
         if (!confirmed)
         {
             return;
@@ -72,7 +77,7 @@ public sealed partial class StartupEntriesViewModel(
         await RunAsync(async () =>
         {
             var backup = await catalog.DeleteAsync(item.Entry);
-            notifications.ShowSuccess("Entry deleted", $"Backup saved to {backup}");
+            notifications.ShowSuccess(Strings.Entries_DeletedTitle, UiText.Format(Strings.Entries_DeletedMessage, backup));
             await LoadAsync();
         });
     }
@@ -87,7 +92,7 @@ public sealed partial class StartupEntriesViewModel(
         var created = wizards.ShowTaskEditor(null, item.Entry);
         if (created is not null)
         {
-            notifications.ShowSuccess("Moved to StartAsAdmin", $"'{created.Name}' now starts elevated without a UAC prompt.");
+            notifications.ShowSuccess(Strings.Entries_MovedTitle, UiText.Format(Strings.Entries_MovedMessage, created.Name));
             await LoadAsync();
         }
     }
@@ -109,7 +114,7 @@ public sealed partial class StartupEntriesViewModel(
         catch (Exception ex) when (ServiceErrors.IsExpected(ex) || ex is System.Security.SecurityException)
         {
             item.RevertIsEnabled(!enabled);
-            notifications.ShowError("Could not change the entry", ServiceErrors.Describe(ex));
+            notifications.ShowError(Strings.Entries_CouldNotChange, ServiceErrors.Describe(ex));
         }
     }
 
@@ -121,7 +126,7 @@ public sealed partial class StartupEntriesViewModel(
         }
         catch (Exception ex) when (ServiceErrors.IsExpected(ex) || ex is System.Security.SecurityException)
         {
-            notifications.ShowError("Something went wrong", ServiceErrors.Describe(ex));
+            notifications.ShowError(Strings.Common_SomethingWentWrong, ServiceErrors.Describe(ex));
         }
     }
 

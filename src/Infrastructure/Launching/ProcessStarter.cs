@@ -1,7 +1,9 @@
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Infrastructure.Interop;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 using static Otools.Net.StartAsAdmin.Infrastructure.Interop.Win32Constants;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Launching;
@@ -27,7 +29,7 @@ internal static class ProcessStarter
                     environment, ExistingDirectoryOrNull(workingDirectory), ref startupInfo, out var processInfo))
             {
                 var error = Marshal.GetLastPInvokeError();
-                throw new Win32Exception(error, $"Windows could not start {commandLine}: {new Win32Exception(error).Message}");
+                throw new Win32Exception(error, UiText.Format(InfrastructureStrings.Launch_CouldNotStart, commandLine, new Win32Exception(error).Message));
             }
 
             NativeMethods.CloseHandle(processInfo.hThread);

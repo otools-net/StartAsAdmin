@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Security;
 using System.Text.Json;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
@@ -29,17 +30,17 @@ public sealed class ServiceUninstaller(IServiceInstaller installer, IUninstallCl
         // The service goes first: once it is gone nothing can start the managed tasks, so turning the
         // originals back on cannot make a program start twice.
         var folder = await installer.UninstallAsync(cancellationToken).ConfigureAwait(false);
-        var scheduled = await TryAsync(problems, "Remove the Task Scheduler tasks", 0, () => Task.Run(cleanup.RemoveScheduledTasks, cancellationToken));
+        var scheduled = await TryAsync(problems, Strings.Uninstall_StepScheduledTasks, 0, () => Task.Run(cleanup.RemoveScheduledTasks, cancellationToken));
 
         var restored = 0;
         IReadOnlyList<string> missing = [];
         if (options.RestoreStartupEntries && importedEntries.Count > 0)
         {
-            (restored, missing) = await TryAsync(problems, "Turn the original startup entries back on", (0, missing), () => RestoreAsync(importedEntries));
+            (restored, missing) = await TryAsync(problems, Strings.Uninstall_StepRestore, (0, missing), () => RestoreAsync(importedEntries));
         }
 
         var deleted = options.DeleteData
-            && await TryAsync(problems, "Delete the task list and saved passwords", false, () => Task.Run(() => { cleanup.DeleteData(); return true; }, cancellationToken));
+            && await TryAsync(problems, Strings.Uninstall_StepDeleteData, false, () => Task.Run(() => { cleanup.DeleteData(); return true; }, cancellationToken));
 
         return new UninstallReport
         {

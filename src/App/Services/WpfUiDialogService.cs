@@ -1,3 +1,5 @@
+using Otools.Net.StartAsAdmin.App.Resources;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Wpf.Ui.Controls;
 
 namespace Otools.Net.StartAsAdmin.App.Services;
@@ -13,14 +15,14 @@ public sealed class WpfUiDialogService : IDialogService
             Content = message,
             PrimaryButtonText = confirmText,
             PrimaryButtonAppearance = ControlAppearance.Primary,
-            CloseButtonText = "Cancel",
+            CloseButtonText = Strings.Common_Cancel,
         };
         return await box.ShowDialogAsync() == MessageBoxResult.Primary;
     }
 
     public async Task ShowErrorAsync(string title, string message)
     {
-        var box = new MessageBox { Title = title, Content = message, CloseButtonText = "OK" };
+        var box = new MessageBox { Title = title, Content = message, CloseButtonText = Strings.Common_Ok };
         await box.ShowDialogAsync();
     }
 
@@ -28,24 +30,21 @@ public sealed class WpfUiDialogService : IDialogService
     {
         var restore = new System.Windows.Controls.CheckBox
         {
-            Content = importedEntryCount == 1
-                ? "Turn the original startup entry back on (it starts with Windows again, with its usual password prompt)"
-                : $"Turn the {importedEntryCount} original startup entries back on (they start with Windows again, with their usual password prompt)",
+            Content = PluralText.Format(Strings.Uninstall_RestoreEntries, importedEntryCount),
             IsChecked = true,
             Margin = new System.Windows.Thickness(0, 12, 0, 0),
             Visibility = importedEntryCount > 0 ? System.Windows.Visibility.Visible : System.Windows.Visibility.Collapsed,
         };
         var deleteData = new System.Windows.Controls.CheckBox
         {
-            Content = "Also delete the task list, launch history and saved passwords",
+            Content = Strings.Uninstall_DeleteData,
             IsChecked = false,
             Margin = new System.Windows.Thickness(0, 8, 0, 0),
         };
         var content = new System.Windows.Controls.StackPanel { MaxWidth = 460 };
         content.Children.Add(new System.Windows.Controls.TextBlock
         {
-            Text = "The service is removed together with its Task Scheduler tasks, the Start menu shortcut and the program files. " +
-                   "Managed tasks will no longer start at logon.",
+            Text = Strings.Uninstall_Intro,
             TextWrapping = System.Windows.TextWrapping.Wrap,
         });
         content.Children.Add(restore);
@@ -53,11 +52,11 @@ public sealed class WpfUiDialogService : IDialogService
 
         var box = new MessageBox
         {
-            Title = "Uninstall StartAsAdmin?",
+            Title = Strings.Uninstall_Title,
             Content = content,
-            PrimaryButtonText = "Uninstall",
+            PrimaryButtonText = Strings.Settings_Uninstall,
             PrimaryButtonAppearance = ControlAppearance.Danger,
-            CloseButtonText = "Cancel",
+            CloseButtonText = Strings.Common_Cancel,
         };
         if (await box.ShowDialogAsync() != MessageBoxResult.Primary)
         {

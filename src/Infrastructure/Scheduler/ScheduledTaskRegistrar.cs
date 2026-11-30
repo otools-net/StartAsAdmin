@@ -1,6 +1,8 @@
 using Microsoft.Win32.TaskScheduler;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Scheduler;
 
@@ -11,10 +13,10 @@ namespace Otools.Net.StartAsAdmin.Infrastructure.Scheduler;
 public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduledTaskRegistrar
 {
     /// <summary>Task Scheduler folder that holds every task created by StartAsAdmin.</summary>
-    public const string FolderPath = @"\Otools\StartAsAdmin";
+    public const string FolderPath = @"\Otools.net\StartAsAdmin";
 
     private const string SystemAccount = "SYSTEM";
-    private const string Author = "Otools StartAsAdmin";
+    private const string Author = "Otools.net StartAsAdmin";
 
     /// <summary>Name of the scheduled task for a managed task (based on the id so renames keep the link).</summary>
     public static string TaskNameFor(Guid taskId) => $"StartAsAdmin-{taskId:N}";
@@ -38,7 +40,7 @@ public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduled
     }
 
     /// <summary>
-    /// Deletes every task in <see cref="FolderPath"/>, the folder itself and its <c>\Otools</c> parent when
+    /// Deletes every task in <see cref="FolderPath"/>, the folder itself and its <c>\Otools.net</c> parent when
     /// that ends up empty. Used on uninstall: these tasks would otherwise keep starting programs at logon.
     /// </summary>
     /// <returns>Number of tasks deleted.</returns>
@@ -65,7 +67,7 @@ public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduled
     public void RunNow(Guid taskId)
     {
         using var task = taskService.GetTask($@"{FolderPath}\{TaskNameFor(taskId)}")
-            ?? throw new InvalidOperationException("The scheduled task does not exist. Save the task again to recreate it.");
+            ?? throw new InvalidOperationException(InfrastructureStrings.Scheduler_TaskMissing);
         using var running = task.Run();
     }
 
@@ -75,7 +77,7 @@ public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduled
         ArgumentNullException.ThrowIfNull(definition);
         ArgumentNullException.ThrowIfNull(task);
         definition.RegistrationInfo.Author = Author;
-        definition.RegistrationInfo.Description = $"{task.Name} — managed by StartAsAdmin. Edit it in the StartAsAdmin app.";
+        definition.RegistrationInfo.Description = UiText.Format(InfrastructureStrings.Scheduler_TaskDescription, task.Name);
         definition.Principal.RunLevel = task.RunElevated ? TaskRunLevel.Highest : TaskRunLevel.LUA;
         definition.Settings.Enabled = task.IsEnabled;
         definition.Settings.DisallowStartIfOnBatteries = false;
@@ -92,8 +94,8 @@ public sealed class ScheduledTaskRegistrar(TaskService taskService) : IScheduled
         RunAsAccount.SpecificAccount when !string.IsNullOrEmpty(password) && task.AccountName is not null
             => (task.AccountName, TaskLogonType.Password),
         RunAsAccount.SpecificAccount => throw new InvalidOperationException(
-            $"No stored password for '{task.AccountName}'. Add the account in Settings first."),
-        _ => throw new InvalidOperationException("Task Scheduler mode cannot run as the signed-in user. Use Service mode."),
+            UiText.Format(InfrastructureStrings.Task_NoPasswordStored, task.AccountName)),
+        _ => throw new InvalidOperationException(InfrastructureStrings.Scheduler_NoSignedInUser),
     };
 
     private static string? NullIfEmpty(string value) => string.IsNullOrWhiteSpace(value) ? null : value;

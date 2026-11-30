@@ -3,6 +3,7 @@ using System.Text.Json;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Storage;
 
@@ -15,9 +16,7 @@ namespace Otools.Net.StartAsAdmin.Infrastructure.Storage;
 /// </param>
 public sealed class JsonManagedTaskRepository(string filePath, TaskListSeal? seal = null) : IManagedTaskRepository
 {
-    public const string TamperedMessage =
-        "The task list was changed outside StartAsAdmin, so no task is started from it. Restart the service: it moves "
-        + "the list aside and shows it on the Dashboard.";
+    public static string TamperedMessage => InfrastructureStrings.Tasks_Tampered;
 
     private static readonly UTF8Encoding _utf8 = new(encoderShouldEmitUTF8Identifier: false);
 

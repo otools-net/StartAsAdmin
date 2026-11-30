@@ -15,17 +15,17 @@ Ideas considered: encrypting each line, or a hash per line.
 
 The real boundary is the file system ACL, and it had a hole: `%ProgramData%` lets any user create
 folders and they become the **owner**. An owner can always rewrite the ACL, and replacing the ACL (what
-`SecureDirectory` did) does not change the owner. A user who pre-creates `Otools\StartAsAdmin` before the
-service is installed keeps control of it; owning `Otools` would let them rename the data folder away and
+`SecureDirectory` did) does not change the owner. A user who pre-creates `Otools.net\StartAsAdmin` before the
+service is installed keeps control of it; owning `Otools.net` would let them rename the data folder away and
 put a forged one in its place.
 
 ## Decision
 `DataFolderGuard` runs at service start, after privileges are enabled (`SeTakeOwnershipPrivilege`) and
 before the pipe server or orchestrator read anything:
 
-1. **Vendor folder** (`%ProgramData%\Otools`): an untrusted owner, or untrusted entries with delete /
+1. **Vendor folder** (`%ProgramData%\Otools.net`): an untrusted owner, or untrusted entries with delete /
    delete-child / change-permissions / take-ownership, are repaired (owner → SYSTEM, those rights stripped,
-   ACL protected). Creating sub-folders stays allowed for sibling Otools apps. A link here is removed.
+   ACL protected). Creating sub-folders stays allowed for sibling Otools.net apps. A link here is removed.
 2. **Data folder and `secure\`**: links removed; owner → SYSTEM; protected ACL (SYSTEM + Administrators,
    `secure\` SYSTEM only).
 3. **Every object inside** (no link following): untrusted owner or untrusted write/delete/re-permission
@@ -34,7 +34,7 @@ before the pipe server or orchestrator read anything:
    task list is moved to `tasks.json.quarantined-<UTC stamp>` and the service starts with no tasks.
    History and other files are only repaired.
 5. **Detection**: each finding is a Warning and the quarantine an Error in the Application event log
-   (source `OtoolsStartAsAdmin`); `GetStatus` returns the quarantined files and the Dashboard shows an alert
+   (source `Otools.net.StartAsAdmin`); `GetStatus` returns the quarantined files and the Dashboard shows an alert
    until an administrator deletes them.
 
 "Trusted" = SYSTEM, Administrators, TrustedInstaller (`DataFolderTrust`). Individual admin accounts are

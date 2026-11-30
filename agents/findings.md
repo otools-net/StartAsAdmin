@@ -15,6 +15,20 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
   still honours `DOTNET_ROOT`. Verify on the publish output: `COREHOST_TRACE=1 COREHOST_TRACEFILE=x.txt` with a
   fake `DOTNET_ROOT`, then look for "search location options: 8" and "Using global install location".
   The service's `grant-desktop-access not-a-sid` verb exits at once, which makes it a handy probe.
+- **`AppHostDotNetSearch=Global` breaks self-contained builds**: the apphost never looks next to itself, loads the
+  global hostfxr, which then wants `hostpolicy.dll` in `C:\Program Files\dotnet\` ("Failed to run as a self-contained
+  app"). The service just times out (SCM 7009/7000; the real error is a ".NET Runtime" 1023 event in the Application
+  log). Use `AppLocal` when `$(SelfContained)` is true (guarded by `RuntimeSearchTests`).
+- **Switching between framework-dependent and self-contained publishes reuses a stale apphost** from `obj\`
+  (`apphost_publish.exe` is not rebuilt when only the mode changes), giving the same broken service as above.
+  `build/publish.ps1` deletes `obj\<Configuration>\**\apphost*.exe` before each publish.
+- **DataGrid `Width="Auto"` text columns + translations**: Auto columns grow with the longest (Spanish/Russian)
+  text and push the following columns out of view at the minimum window width; star columns cannot compensate
+  below their MinWidth. Use proportional columns with wrapping (or stack related values in one cell) instead
+  (`TranslatedLayoutTests`).
+- **Local builds all share one version** (MinVer: same commit → same `0.1.0-alpha.0.N`, FileVersion `0.1.0.0`).
+  Anything that compares versions (e.g. `ElevationTarget`) sees a rebuilt portable exe as equal to the installed
+  copy. Equal used to elevate the installed copy, which "reinstalled" itself and could never be repaired.
 - **`StartupHookSupport=false`** shows up as `System.StartupHookProvider.IsSupported: false` in `*.runtimeconfig.json`.
   CLR profiler variables cannot be disabled from inside the process; only detected (`RiskyEnvironment`).
 - **The event log logger drops Information by default** (Microsoft.Extensions.Logging.EventLog minimum is Warning),
@@ -81,7 +95,7 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
   `ApplicationThemeManager.Apply(theme, backdrop, updateAccent)`, `SystemThemeWatcher.Watch(window, backdrop, updateAccent)`.
   To inspect the API, use PowerShell 5.1 reflection on the **net481** DLL of the package (net8+ DLLs cannot
   be loaded by .NET Framework PowerShell).
-- **Binding errors are silent.** Debug builds log them to `%LOCALAPPDATA%\Otools\StartAsAdmin\logs\binding-errors.log`;
+- **Binding errors are silent.** Debug builds log them to `%LOCALAPPDATA%\Otools.net\StartAsAdmin\logs\binding-errors.log`;
   `build/smoke-test.ps1` renders everything and fails on any entry (verified by planting a broken binding).
 - **BG1002 "…\obj\Debug\…\Views\Styles.baml cannot be found"** (target `MainResourcesGeneration`) appeared
   twice in a parallel solution build: once right after deleting `obj/`, once right after `build/publish.ps1`
@@ -158,3 +172,25 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
 - **Junctions need no privilege** (`mklink /J`), unlike symbolic links: a standard user can plant one, and
   tests can create one. `File.GetAttributes` reads the link itself; `Directory.Delete(path, false)` on a
   junction removes only the link.
+- **WPF + strongly typed `.resx` (`StronglyTypedLanguage` on `EmbeddedResource`)**: XAML that uses
+  `{x:Static res:Strings.Key}` fails with CS0234 because WPF's first markup pass compiles a temporary
+  `*_wpftmp` project before resource generation runs, and that project does not see files in `obj\`. Fix in the App
+  csproj: a target `BeforeTargets="MarkupCompilePass1" DependsOnTargets="PrepareResourceNames;ResGen"` plus
+  `<Compile Include="$(IntermediateOutputPath)Strings.g.cs" />` only when `$(MSBuildProjectName)` ends with `_wpftmp`
+  (the main project already gets the file from GenerateResource; adding it there too duplicates it).
+- **UI culture set inside the async `Startup` handler does not stick**: `CultureInfo.CurrentUICulture` is an
+  AsyncLocal, so a change inside an `async void OnStartup` stays in that handler's flow. Bindings, converters and
+  commands that run later on the same UI thread saw the thread's original culture (an explicit `en-US`, so even
+  `DefaultThreadCurrentUICulture` did not help) and showed English next to translated text. Set the culture in the
+  `App` constructor, at the root of the UI thread, before `Run()` (see `agents/conventions/localization.md`).
+- **xUnit v3 can pin the test culture** with `"culture": "en-US"` in `xunit.runner.json` (here shared from
+  `tests/Directory.Build.props`), so tests that compare English messages pass on a Spanish or Russian Windows.
+- **A process whose current folder is inside a folder blocks deleting that folder.** The Start menu shortcut starts
+  StartAsAdmin with the install folder as working folder, and child processes inherit it. The deferred uninstall
+  script (`InstallFolderRemover`) therefore runs from `%SystemRoot%\System32`. Observed 2026-11-30: after an
+  uninstall from the Program Files copy the whole folder was left behind (cause not confirmed; the script logs
+  nothing because it uses `-ErrorAction SilentlyContinue`).
+- **Drag and drop over an `ItemsControl` needs a background.** Without one the gaps between item containers are
+  not hit-testable, so `DragOver` stops firing between cards and the drop line flickers. `DragReorder` sets
+  `Transparent` when no background is set. It also skips presses that start on a `ButtonBase` (WPF-UI's
+  `ToggleSwitch` is one) or a text box, so the buttons on a card still click normally.

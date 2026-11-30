@@ -1,3 +1,4 @@
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
@@ -14,7 +15,7 @@ public static class ServiceErrors
         ArgumentNullException.ThrowIfNull(exception);
         return exception switch
         {
-            UnauthorizedAccessException => "Access denied. Restart StartAsAdmin as administrator to change this.",
+            UnauthorizedAccessException => Strings.Error_AccessDenied,
             _ => exception.Message,
         };
     }

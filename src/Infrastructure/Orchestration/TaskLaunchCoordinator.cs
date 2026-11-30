@@ -1,6 +1,8 @@
 using System.Runtime.InteropServices;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Orchestration;
 
@@ -22,7 +24,7 @@ public sealed class TaskLaunchCoordinator(
             // check holds them locked (no write/delete sharing) until the process has been created.
             using var pins = trustChecker.VerifyPins(task);
             return pins.BlockReason is { } pinReason
-                ? LaunchRecord.Failed(task, context, "Blocked for safety: " + pinReason)
+                ? LaunchRecord.Failed(task, context, UiText.Format(InfrastructureStrings.Launch_BlockedPin, pinReason))
                 : await StartAsync(task, context, cancellationToken).ConfigureAwait(false);
         }
 
@@ -42,7 +44,7 @@ public sealed class TaskLaunchCoordinator(
         var report = trustChecker.Check(task);
         return report.IsTrusted
             ? null
-            : "Blocked for safety: a standard user could change what this task runs. " + string.Join(" ", report.Issues);
+            : UiText.Format(InfrastructureStrings.Launch_BlockedUntrusted, string.Join(" ", report.Issues));
     }
 
     private LaunchRecord RunScheduledTask(ManagedTask task, LaunchContext context)

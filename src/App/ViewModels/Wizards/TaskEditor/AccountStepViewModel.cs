@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Ipc;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Core.Parsing;
 
@@ -21,10 +23,10 @@ public sealed partial class AccountStepViewModel : WizardStepViewModel
         Draft.PropertyChanged += (_, _) => NotifyDerivedProperties();
     }
 
-    public override string Title => "Account";
+    public override string Title => Strings.TaskWizard_AccountTitle;
 
     public override string Description =>
-        "Choose who the program runs as. To skip the admin password prompt, pick your Admin account and keep 'Run elevated' on.";
+        Strings.TaskWizard_AccountDescription;
 
     public TaskDraft Draft { get; }
 
@@ -58,7 +60,7 @@ public sealed partial class AccountStepViewModel : WizardStepViewModel
         KnownAccounts.Clear();
         foreach (var account in await _service.GetCredentialAccountsAsync())
         {
-            KnownAccounts.Add(account);
+            KnownAccounts.Add(AccountName.Shorten(account));
         }
 
         if (IsSpecificAccount && string.IsNullOrWhiteSpace(Draft.AccountName) && KnownAccounts.Count > 0)
@@ -78,7 +80,7 @@ public sealed partial class AccountStepViewModel : WizardStepViewModel
 
         if (string.IsNullOrWhiteSpace(Draft.AccountName))
         {
-            return Fail("Enter the account, for example .\\Admin.");
+            return Fail(Strings.TaskWizard_AccountMissing);
         }
 
         if (!NeedsPassword)
@@ -88,12 +90,12 @@ public sealed partial class AccountStepViewModel : WizardStepViewModel
 
         if (string.IsNullOrEmpty(Password))
         {
-            return Fail($"Enter the password of '{Draft.AccountName}'. It is verified and stored encrypted by the service.");
+            return Fail(UiText.Format(Strings.TaskWizard_PasswordMissing, Draft.AccountName));
         }
 
         await _service.SetCredentialAsync(Draft.AccountName.Trim(), Password);
         Password = string.Empty;
-        KnownAccounts.Add(Draft.AccountName.Trim());
+        KnownAccounts.Add(AccountName.Shorten(Draft.AccountName));
         NotifyDerivedProperties();
         return true;
     }

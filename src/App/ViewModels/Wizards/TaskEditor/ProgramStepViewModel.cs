@@ -1,15 +1,17 @@
 using CommunityToolkit.Mvvm.Input;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
+using Otools.Net.StartAsAdmin.Core.Localization;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels.Wizards.TaskEditor;
 
 /// <summary>Step 1: which program to start.</summary>
 public sealed partial class ProgramStepViewModel(TaskDraft draft, IShellService shell) : WizardStepViewModel
 {
-    public override string Title => "Program";
+    public override string Title => Strings.Common_Program;
 
     public override string Description =>
-        "Choose the program StartAsAdmin should start for you, for example C:\\Program Files\\Hardware Monitor\\Monitor.exe.";
+        Strings.TaskWizard_ProgramDescription;
 
     public TaskDraft Draft { get; } = draft;
 
@@ -17,13 +19,13 @@ public sealed partial class ProgramStepViewModel(TaskDraft draft, IShellService 
     {
         if (string.IsNullOrWhiteSpace(Draft.ExecutablePath))
         {
-            return Task.FromResult(Fail("Choose the program with Browse… or paste its full path."));
+            return Task.FromResult(Fail(Strings.TaskWizard_ProgramMissing));
         }
 
         var path = Draft.ExecutablePath.Trim().Trim('"');
         if (!Path.IsPathFullyQualified(path) || !File.Exists(path))
         {
-            return Task.FromResult(Fail($"The file '{path}' does not exist. Check the path."));
+            return Task.FromResult(Fail(UiText.Format(Strings.TaskWizard_ProgramNotFound, path)));
         }
 
         if (string.IsNullOrWhiteSpace(Draft.Name))

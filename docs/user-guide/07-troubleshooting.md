@@ -4,7 +4,7 @@
 
 Open **Settings → StartAsAdmin service**. If it says *Not installed*, run the setup wizard. If it says
 *Stopped*, restart StartAsAdmin as administrator and click **Start**. You can also check
-*services.msc → Otools StartAsAdmin*.
+*services.msc → Otools.net StartAsAdmin*.
 
 ## A program did not start at logon
 
@@ -25,7 +25,7 @@ Open **Settings → StartAsAdmin service**. If it says *Not installed*, run the 
 ## The Dashboard says "Task list quarantined"
 
 When the service starts it checks that only Windows and administrators can change its data folder
-(`C:\ProgramData\Otools\StartAsAdmin`), and that the task list still matches the fingerprint the service
+(`C:\ProgramData\Otools.net\StartAsAdmin`), and that the task list still matches the fingerprint the service
 saved with it. If a standard user could have changed the list (for example because a program created that
 folder before StartAsAdmin was installed), or someone edited the file by hand, the service moves the list
 aside to `tasks.json.quarantined-<date>`, starts nothing from it and repairs the folder permissions.
@@ -47,9 +47,9 @@ close StartAsAdmin, and scan the PC for malware before you change any task.
 ## The administrator prompt shows a different StartAsAdmin.exe
 
 Once StartAsAdmin is installed, **Restart as administrator** starts the installed copy in
-`C:\Program Files\Otools\StartAsAdmin` instead of a copy in Downloads or on the Desktop, because a copy there
-could have been replaced by another program. A newer copy you just downloaded is still started itself, so it
-can upgrade the installation.
+`C:\Program Files\Otools.net\StartAsAdmin` instead of a copy in Downloads or on the Desktop, because a copy there
+could have been replaced by another program. A copy of the same or a newer version, such as one you just
+downloaded, is still started itself, so it can upgrade or repair the installation.
 
 ## I still get a UAC prompt at logon
 
@@ -65,10 +65,10 @@ Edit the task and choose **StartAsAdmin service**.
 
 | What | Where |
 |---|---|
-| Service messages | *Event Viewer → Windows Logs → Application*, source **OtoolsStartAsAdmin** |
-| App errors | `%LOCALAPPDATA%\Otools\StartAsAdmin\logs\app-errors.log` |
-| Deleted startup entries (backups) | `%LOCALAPPDATA%\Otools\StartAsAdmin\Backups` |
-| Task list and launch history (admin only) | `C:\ProgramData\Otools\StartAsAdmin` |
+| Service messages | *Event Viewer → Windows Logs → Application*, source **Otools.net.StartAsAdmin** |
+| App errors | `%LOCALAPPDATA%\Otools.net\StartAsAdmin\logs\app-errors.log` |
+| Deleted startup entries (backups) | `%LOCALAPPDATA%\Otools.net\StartAsAdmin\Backups` |
+| Task list and launch history (admin only) | `C:\ProgramData\Otools.net\StartAsAdmin` |
 
 ## Uninstall completely
 
@@ -76,7 +76,7 @@ Edit the task and choose **StartAsAdmin service**.
 2. Keep **Turn the original startup entries back on** ticked and tick **Also delete the task list, launch
    history and saved passwords**.
 3. Close StartAsAdmin. The only things left are your own app settings and the backups of deleted startup
-   entries in `%LOCALAPPDATA%\Otools\StartAsAdmin`; delete that folder by hand if you do not need them.
+   entries in `%LOCALAPPDATA%\Otools.net\StartAsAdmin`; delete that folder by hand if you do not need them.
 
 **"Windows has not finished removing the previous service"** when installing right after an uninstall:
 close the Services console, Event Viewer and Task Manager (they keep the old service open), then try

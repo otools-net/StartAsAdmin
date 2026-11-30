@@ -10,13 +10,17 @@ namespace Otools.Net.StartAsAdmin.App.Tests.Services;
 public sealed class ElevationHardeningTests
 {
     private const string Downloads = @"C:\Users\me\Downloads\StartAsAdmin.exe";
-    private const string Installed = @"C:\Program Files\Otools\StartAsAdmin\StartAsAdmin.exe";
+    private const string Installed = @"C:\Program Files\Otools.net\StartAsAdmin\StartAsAdmin.exe";
     private static readonly Version _v1 = new(1, 0, 0);
     private static readonly Version _v2 = new(2, 0, 0);
 
     [Fact]
-    public void Target_UntrustedCopyAndInstalledSameVersion_ElevatesInstalledCopy() =>
-        Assert.Equal(Installed, ElevationTarget.Choose(Downloads, false, _v1, Installed, _v1));
+    public void Target_UntrustedCopySameVersionAsInstalled_ElevatesItSoItCanRepair() =>
+        Assert.Equal(Downloads, ElevationTarget.Choose(Downloads, false, _v1, Installed, _v1));
+
+    [Fact]
+    public void Target_UntrustedCopyOlderThanInstalled_ElevatesInstalledCopy() =>
+        Assert.Equal(Installed, ElevationTarget.Choose(Downloads, false, _v1, Installed, _v2));
 
     [Fact]
     public void Target_UntrustedCopyNewerThanInstalled_ElevatesItSoItCanUpgrade() =>

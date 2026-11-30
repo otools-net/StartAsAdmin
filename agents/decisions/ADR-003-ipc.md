@@ -8,4 +8,4 @@
   require the client to be an **elevated administrator**; the server checks it by impersonating the
   client (`RunAsClient`) and testing `WindowsPrincipal.IsInRole(Administrators)` (a filtered UAC token
   has the Administrators SID as deny-only, so it fails the check).
-- The service owns all state in `%ProgramData%\Otools\StartAsAdmin` (ACL: SYSTEM + Administrators).
+- The service owns all state in `%ProgramData%\Otools.net\StartAsAdmin` (ACL: SYSTEM + Administrators).

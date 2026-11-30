@@ -2,8 +2,10 @@ using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.Parsing;
 using Otools.Net.StartAsAdmin.Infrastructure.Interop;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 using static Otools.Net.StartAsAdmin.Infrastructure.Interop.Win32Constants;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Launching;
@@ -18,7 +20,7 @@ internal static class TokenOperations
         {
             var error = Marshal.GetLastPInvokeError();
             token.Dispose();
-            throw new Win32Exception(error, $"Windows rejected the credentials of '{account}': {new Win32Exception(error).Message}");
+            throw new Win32Exception(error, UiText.Format(InfrastructureStrings.Launch_CredentialsRejected, account, new Win32Exception(error).Message));
         }
 
         return token;

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
 using NSubstitute;
@@ -59,6 +60,36 @@ public sealed class ServiceCommandHandlerTests
         Assert.Equal(ServiceCommandHandler.AdminRequiredMessage, response.Error);
         Assert.Empty(_tasks.ReceivedCalls());
         Assert.Empty(_vault.ReceivedCalls());
+    }
+
+    [Fact]
+    public async Task Reply_FollowsTheLanguageOfTheRequest_AndTheServiceLanguageIsRestored()
+    {
+        var before = CultureInfo.CurrentUICulture;
+
+        var response = await _handler.HandleAsync(new PipeRequest(PipeCommand.SaveTask) { Language = "es-ES" }, _standardUser, Token);
+
+        Assert.Equal("Esta acción necesita derechos de administrador. Use \"Reiniciar como administrador\" en StartAsAdmin.", response.Error);
+        Assert.Equal(before, CultureInfo.CurrentUICulture);
+    }
+
+    [Fact]
+    public async Task Reply_InAnUnsupportedLanguage_UsesTheServiceLanguage()
+    {
+        var response = await _handler.HandleAsync(new PipeRequest(PipeCommand.SaveTask) { Language = "de-DE" }, _standardUser, Token);
+
+        Assert.Equal(ServiceCommandHandler.AdminRequiredMessage, response.Error);
+        Assert.StartsWith("This action needs administrator rights.", response.Error, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task ValidationErrors_FollowTheLanguageOfTheRequest()
+    {
+        var invalid = TestData.Task() with { Name = "" };
+
+        var response = await _handler.HandleAsync(PipeRequest.Create(PipeCommand.SaveTask, invalid) with { Language = "ru" }, _admin, Token);
+
+        Assert.Equal("Введите имя задачи.", response.Error);
     }
 
     [Fact]

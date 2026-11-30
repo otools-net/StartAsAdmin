@@ -14,9 +14,12 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
 
-    <Company>Otools</Company>
+    <Company>Otools.net</Company>
     <Product>StartAsAdmin</Product>
-    <Copyright>Copyright © Otools</Copyright>
+    <Copyright>Copyright © Otools.net</Copyright>
+
+    <!-- UI languages (Core/Localization/UiLanguages.cs): keep only these satellite assemblies of NuGet packages. -->
+    <SatelliteResourceLanguages>en;es;ru</SatelliteResourceLanguages>
     <!--
       Versions follow SemVer and come from git tags (MinVer): tag "v1.2.3" builds 1.2.3; commits after it build
       1.2.4-alpha.0.N. Untagged history builds 0.1.0-alpha.0.N. See agents/conventions/versioning.md.

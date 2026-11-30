@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Otools.Net.StartAsAdmin.App.Resources;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels.Wizards.FirstRun;
@@ -14,19 +16,19 @@ public sealed partial class InstallServiceStepViewModel(IServiceInstaller instal
     [ObservableProperty]
     private bool _isInstalling;
 
-    public override string Title => "Install the service";
+    public override string Title => Strings.FirstRun_InstallTitle;
 
     public override string Description =>
-        $"StartAsAdmin is copied to {installer.InstallFolder} (only administrators can change files there) and the service is set to start automatically.";
+        UiText.Format(Strings.FirstRun_InstallDescription, installer.InstallFolder);
 
     public bool IsRunning => State == ServiceState.Running;
 
     public string StateText => State switch
     {
-        ServiceState.Running => "The service is installed and running.",
-        ServiceState.NotInstalled => "The service is not installed yet.",
-        ServiceState.Stopped => "The service is installed but stopped.",
-        _ => "Checking the service…",
+        ServiceState.Running => Strings.FirstRun_StateRunning,
+        ServiceState.NotInstalled => Strings.FirstRun_StateNotInstalled,
+        ServiceState.Stopped => Strings.FirstRun_StateStopped,
+        _ => Strings.FirstRun_StateChecking,
     };
 
     public override Task OnEnteredAsync()
@@ -36,7 +38,7 @@ public sealed partial class InstallServiceStepViewModel(IServiceInstaller instal
     }
 
     public override Task<bool> ValidateAsync() =>
-        Task.FromResult(IsRunning || Fail("Click 'Install service' and wait until it reports that it is running."));
+        Task.FromResult(IsRunning || Fail(Strings.FirstRun_InstallRequired));
 
     [RelayCommand]
     private async Task InstallAsync()

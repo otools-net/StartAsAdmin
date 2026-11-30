@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.Core.Models;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
@@ -33,12 +34,12 @@ public sealed partial class StartupEntryItemViewModel : ObservableObject
 
     public string SourceText => Entry.Source switch
     {
-        StartupSourceKind.Registry => Entry.Is32Bit ? "Registry (32-bit)" : "Registry",
-        StartupSourceKind.StartupFolder => "Startup folder",
-        _ => "Task Scheduler",
+        StartupSourceKind.Registry => Entry.Is32Bit ? Strings.Entries_SourceRegistry32 : Strings.Entries_SourceRegistry,
+        StartupSourceKind.StartupFolder => Strings.Entries_SourceStartupFolder,
+        _ => Strings.Entries_SourceTaskScheduler,
     };
 
-    public string ScopeText => Entry.Scope == StartupScope.AllUsers ? "All users" : "This user";
+    public string ScopeText => Entry.Scope == StartupScope.AllUsers ? Strings.Entries_ScopeAllUsers : Strings.Entries_ScopeThisUser;
 
     public string Location => Entry.Location;
 

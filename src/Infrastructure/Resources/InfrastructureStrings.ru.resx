@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_NotAdministrator" xml:space="preserve"><value>'{0}' — действительная учётная запись, но не администратор, поэтому программы не могут запускаться с её помощью с повышенными правами.</value></data>
+  <data name="Entry_RunOnceCannotDisable" xml:space="preserve"><value>'{0}' — запись RunOnce. Windows не может её отключить, только удалить.</value></data>
+  <data name="Launch_BlockedPin" xml:space="preserve"><value>Заблокировано из соображений безопасности: {0}</value></data>
+  <data name="Launch_BlockedUntrusted" xml:space="preserve"><value>Заблокировано из соображений безопасности: обычный пользователь может изменить то, что запускает эта задача. {0}</value></data>
+  <data name="Launch_CouldNotStart" xml:space="preserve"><value>Windows не удалось запустить {0}: {1}</value></data>
+  <data name="Launch_CredentialsRejected" xml:space="preserve"><value>Windows отклонила учётные данные '{0}': {1}</value></data>
+  <data name="Launch_NoAccountsStored" xml:space="preserve"><value>Нет сохранённых учётных записей. {0}</value></data>
+  <data name="Launch_NoPassword" xml:space="preserve"><value>Для '{0}' не сохранён пароль (поиск выполнялся как {1}). {2} Добавьте его в разделе «Настройки» → «Учётные записи».</value></data>
+  <data name="Launch_NotAdministrator" xml:space="preserve"><value>{0} не является администратором, поэтому '{1}' не может запускаться с повышенными правами. Выберите вместо неё учётную запись администратора.</value></data>
+  <data name="Launch_StoredAccounts" xml:space="preserve"><value>Сохранённые учётные записи: {0}.</value></data>
+  <data name="Pin_CannotOpen" xml:space="preserve"><value>Не удаётся открыть '{0}' для проверки ({1}).</value></data>
+  <data name="Pin_Changed" xml:space="preserve"><value>'{0}' изменился с тех пор, как администратор его разрешил. Если вы сами обновили программу, откройте задачу в мастере и сохраните её снова.</value></data>
+  <data name="Pin_NewFile" xml:space="preserve"><value>'{0}' отсутствовал, когда администратор разрешил эту задачу.</value></data>
+  <data name="Pin_NotPinnedYet" xml:space="preserve"><value>Эта задача была разрешена из небезопасного расположения до того, как StartAsAdmin начал закреплять её файлы. Откройте её в мастере задач и сохраните снова, чтобы подтвердить программу.</value></data>
+  <data name="Pipe_AdminRequired" xml:space="preserve"><value>Для этого действия нужны права администратора. Используйте «Перезапустить от имени администратора» в StartAsAdmin.</value></data>
+  <data name="Pipe_ConnectionLost" xml:space="preserve"><value>Соединение со службой StartAsAdmin потеряно.</value></data>
+  <data name="Pipe_ServiceNotRunning" xml:space="preserve"><value>Служба StartAsAdmin не запущена. Установите или запустите её в разделе «Настройки».</value></data>
+  <data name="Pipe_UnknownAccount" xml:space="preserve"><value>неизвестная учётная запись</value></data>
+  <data name="Pipe_UntrustedServer" xml:space="preserve"><value>Отказ от связи через канал: его создал {0}, а не служба StartAsAdmin.</value></data>
+  <data name="Scheduler_NoSignedInUser" xml:space="preserve"><value>Режим «Планировщик заданий» не может работать от имени вошедшего пользователя. Используйте режим «Служба».</value></data>
+  <data name="Scheduler_TaskDescription" xml:space="preserve"><value>{0} — управляется StartAsAdmin. Изменяйте её в приложении StartAsAdmin.</value></data>
+  <data name="Scheduler_TaskMissing" xml:space="preserve"><value>Задание планировщика не существует. Сохраните задачу снова, чтобы создать его заново.</value></data>
+  <data name="Service_MarkedForDelete" xml:space="preserve"><value>Windows ещё не закончила удаление предыдущей службы. Закройте консоль «Службы», «Просмотр событий» и «Диспетчер задач», затем повторите попытку. Если ошибка сохранится, перезагрузите Windows.</value></data>
+  <data name="Shortcut_Description" xml:space="preserve"><value>Запуск программ от имени администратора при входе в систему без запросов UAC</value></data>
+  <data name="Task_NoPasswordStored" xml:space="preserve"><value>Для '{0}' не сохранён пароль. Сначала добавьте учётную запись в разделе «Настройки».</value></data>
+  <data name="Task_NotFound" xml:space="preserve"><value>Задача больше не существует.</value></data>
+  <data name="Tasks_Tampered" xml:space="preserve"><value>Список задач был изменён вне StartAsAdmin, поэтому ни одна задача из него не запускается. Перезапустите службу: она отложит список в сторону и покажет это на панели мониторинга.</value></data>
+  <data name="Trust_ArgumentFinding" xml:space="preserve"><value>Аргумент '{0}': {1}</value></data>
+  <data name="Trust_InternetCode" xml:space="preserve"><value>Аргументы загружают код из интернета ('{0}').</value></data>
+  <data name="Trust_NetworkPath" xml:space="preserve"><value>Аргументы ссылаются на сетевое расположение '{0}'; его разрешения проверить невозможно.</value></data>
+  <data name="Trust_PathCanBeCreated" xml:space="preserve"><value>'{0}' ещё не существует, и обычный пользователь может его создать.</value></data>
+  <data name="Trust_PermissionsUnreadable" xml:space="preserve"><value>не удалось проверить его разрешения ({0})</value></data>
+  <data name="Trust_ProgramMissing" xml:space="preserve"><value>Файл программы не существует.</value></data>
+  <data name="Trust_ScriptHost" xml:space="preserve"><value>{0} выполняет от имени администратора всё, что указано в его аргументах. Оставляйте эту задачу, только если вы узнаёте команду.</value></data>
+  <data name="Trust_UntrustedOwner" xml:space="preserve"><value>{0} является владельцем '{1}' и может изменить его разрешения.</value></data>
+  <data name="Trust_UntrustedWriter" xml:space="preserve"><value>{0} может изменять '{1}'.</value></data>
+  <data name="Trust_WorkingFolderFinding" xml:space="preserve"><value>Рабочая папка: {0}</value></data>
+</root>

@@ -1,13 +1,16 @@
+using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
 using Otools.Net.StartAsAdmin.Core.Ipc;
-using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Core.Localization;
 using Otools.Net.StartAsAdmin.Core.ManagedTasks;
+using Otools.Net.StartAsAdmin.Core.Models;
 using Otools.Net.StartAsAdmin.Core.Parsing;
 using Otools.Net.StartAsAdmin.Core.Validation;
 using Otools.Net.StartAsAdmin.Infrastructure.Orchestration;
+using Otools.Net.StartAsAdmin.Infrastructure.Resources;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Ipc;
 
@@ -18,8 +21,7 @@ public sealed partial class ServiceCommandHandler(
     TimeProvider timeProvider,
     ILogger<ServiceCommandHandler> logger)
 {
-    public const string AdminRequiredMessage =
-        "This action needs administrator rights. Use \"Restart as administrator\" in StartAsAdmin.";
+    public static string AdminRequiredMessage => InfrastructureStrings.Pipe_AdminRequired;
 
     private IManagedTaskRepository Tasks => dependencies.Tasks;
 
@@ -29,6 +31,22 @@ public sealed partial class ServiceCommandHandler(
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(client);
+
+        // Messages for the app follow its UI language; log and event-log text is English either way.
+        var serviceLanguage = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = UiLanguages.Find(request.Language) ?? serviceLanguage;
+        try
+        {
+            return await HandleInLanguageAsync(request, client, cancellationToken).ConfigureAwait(false);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = serviceLanguage;
+        }
+    }
+
+    private async Task<PipeResponse> HandleInLanguageAsync(PipeRequest request, PipeClientIdentity client, CancellationToken cancellationToken)
+    {
         if (PipeCommandPolicy.RequiresElevatedAdministrator(request.Command) && !client.IsElevatedAdministrator)
         {
             LogDenied(request.Command, client.UserName);
@@ -97,7 +115,7 @@ public sealed partial class ServiceCommandHandler(
         }
 
         return Vault.TryGetPassword(task.AccountName!)
-            ?? throw new InvalidOperationException($"No password is stored for '{task.AccountName}'. Add the account first.");
+            ?? throw new InvalidOperationException(UiText.Format(InfrastructureStrings.Task_NoPasswordStored, task.AccountName));
     }
 
     private void SyncScheduledTask(ManagedTask task, ManagedTask? previous, string? password)
@@ -118,7 +136,7 @@ public sealed partial class ServiceCommandHandler(
         dependencies.Registrar.Unregister(taskId);
         if (!Tasks.Delete(taskId))
         {
-            return PipeResponse.Fail("The task does not exist any more.");
+            return PipeResponse.Fail(InfrastructureStrings.Task_NotFound);
         }
 
         LogTaskDeleted(previous?.Name ?? taskId.ToString(), client.UserName, previous?.CommandLine ?? string.Empty);
@@ -158,7 +176,7 @@ public sealed partial class ServiceCommandHandler(
         var task = Tasks.Find(taskId);
         if (task is null)
         {
-            return PipeResponse.Fail("The task does not exist any more.");
+            return PipeResponse.Fail(InfrastructureStrings.Task_NotFound);
         }
 
         var context = new LaunchContext(client.SessionId, timeProvider.GetUtcNow(), LaunchTrigger.TestRun);
@@ -175,7 +193,7 @@ public sealed partial class ServiceCommandHandler(
     [LoggerMessage(Level = LogLevel.Error, Message = "Command {Command} failed.")]
     private partial void LogCommandFailed(Exception exception, PipeCommand command);
 
-    // Audit trail in the Application event log (source OtoolsStartAsAdmin): who changed which task, and how.
+    // Audit trail in the Application event log (source Otools.net.StartAsAdmin): who changed which task, and how.
     // Warning level because the event log provider drops Information entries by default.
     [LoggerMessage(EventId = 2001, Level = LogLevel.Warning, Message = "Task '{TaskName}' saved by {UserName}. {Changes}")]
     private partial void LogTaskSaved(string taskName, string userName, string changes);

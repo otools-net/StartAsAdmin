@@ -5,4 +5,10 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Otools.Net.StartAsAdmin.Core.Tests" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- UI text (English); translations in CoreStrings.<language>.resx. Strongly typed class generated at build time. -->
+    <EmbeddedResource Update="Resources\CoreStrings.resx" StronglyTypedLanguage="CSharp" StronglyTypedClassName="CoreStrings"
+                      StronglyTypedNamespace="Otools.Net.StartAsAdmin.Core.Resources" StronglyTypedFileName="$(IntermediateOutputPath)CoreStrings.g.cs"
+                      PublicClass="false" />
+  </ItemGroup>
 </Project>

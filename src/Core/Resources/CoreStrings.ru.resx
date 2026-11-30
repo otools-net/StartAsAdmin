@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Account_None" xml:space="preserve"><value>(нет учётной записи)</value></data>
+  <data name="Account_SignedInUser" xml:space="preserve"><value>Вошедший пользователь</value></data>
+  <data name="Duration_Milliseconds" xml:space="preserve"><value>{0:0} мс</value></data>
+  <data name="Duration_MinutesSeconds" xml:space="preserve"><value>{0} мин {1} с</value></data>
+  <data name="Duration_Seconds" xml:space="preserve"><value>{0:0.0} с</value></data>
+  <data name="Pipe_UnknownError" xml:space="preserve"><value>Служба сообщила о неизвестной ошибке.</value></data>
+  <data name="Risk_PerUserSource" xml:space="preserve"><value>Любая запущенная вами программа может добавлять записи в '{0}'. Переносите её, только если знаете, что такое '{1}'.</value></data>
+  <data name="Risk_ScriptHost" xml:space="preserve"><value>Она запускает {0}, который выполнит от имени администратора всё, что указано в команде.</value></data>
+  <data name="Validation_AccountMissing" xml:space="preserve"><value>Введите учётную запись, от имени которой запускается программа, например .\Admin.</value></data>
+  <data name="Validation_DelayOutOfRange" xml:space="preserve"><value>Задержка должна быть от 0 секунд до {0:0} минут.</value></data>
+  <data name="Validation_NameMissing" xml:space="preserve"><value>Введите имя задачи.</value></data>
+  <data name="Validation_NameTooLong" xml:space="preserve"><value>Имя может содержать не более {0} символов.</value></data>
+  <data name="Validation_ProgramMissing" xml:space="preserve"><value>Выберите программу для запуска.</value></data>
+  <data name="Validation_ProgramNotFullPath" xml:space="preserve"><value>Путь к программе должен быть полным, например C:\Program Files\App\app.exe.</value></data>
+  <data name="Validation_SchedulerNeedsAccount" xml:space="preserve"><value>Для режима «Планировщик заданий» нужна конкретная учётная запись или SYSTEM. Для вошедшего пользователя используйте режим «Служба».</value></data>
+</root>

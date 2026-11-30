@@ -1,0 +1,12 @@
+<Project>
+  <!-- Test projects: the shared settings of the repository plus the test-only ones below. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <ItemGroup>
+    <!--
+      Tests run in English (en-US) whatever the display language of the machine: they compare user-facing
+      messages, which come from translated resources. Tests for other languages switch the culture themselves.
+    -->
+    <Content Include="$(MSBuildThisFileDirectory)xunit.runner.json" Link="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

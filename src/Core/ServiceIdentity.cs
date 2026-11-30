@@ -3,10 +3,16 @@ namespace Otools.Net.StartAsAdmin.Core;
 /// <summary>Names shared by the app (installer, status) and the Windows service.</summary>
 public static class ServiceIdentity
 {
-    /// <summary>Service name registered with the Service Control Manager.</summary>
-    public const string ServiceName = "OtoolsStartAsAdmin";
+    /// <summary>
+    /// Vendor folder of every Otools.net app: <c>Program Files\Otools.net</c>, <c>ProgramData\Otools.net</c>,
+    /// <c>%LOCALAPPDATA%\Otools.net</c> and the Task Scheduler folder <c>\Otools.net</c>.
+    /// </summary>
+    public const string VendorFolderName = "Otools.net";
 
-    public const string DisplayName = "Otools StartAsAdmin";
+    /// <summary>Service name registered with the Service Control Manager; also the event-log source.</summary>
+    public const string ServiceName = "Otools.net.StartAsAdmin";
+
+    public const string DisplayName = "Otools.net StartAsAdmin";
 
     public const string Description =
         "Starts the programs configured in StartAsAdmin at logon, elevated and without UAC prompts.";

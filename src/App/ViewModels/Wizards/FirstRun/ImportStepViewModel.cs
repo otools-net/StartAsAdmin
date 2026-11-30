@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
 using Otools.Net.StartAsAdmin.Core.Ipc;
 using Otools.Net.StartAsAdmin.Core.ManagedTasks;
@@ -8,10 +9,10 @@ namespace Otools.Net.StartAsAdmin.App.ViewModels.Wizards.FirstRun;
 /// <summary>Optional: move programs that currently prompt for the admin password into StartAsAdmin.</summary>
 public sealed class ImportStepViewModel(IStartupCatalog catalog) : WizardStepViewModel
 {
-    public override string Title => "Move existing programs";
+    public override string Title => Strings.FirstRun_ImportTitle;
 
     public override string Description =>
-        "Tick the programs that ask for the admin password at logon. They will start through StartAsAdmin instead and their original entry is turned off. You can skip this.";
+        Strings.FirstRun_ImportDescription;
 
     public ObservableCollection<ImportCandidate> Candidates { get; } = [];
 
