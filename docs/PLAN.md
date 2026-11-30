@@ -17,7 +17,7 @@ Current status (2026-11-30): **553 tests passing**, Release build **0 warnings**
 - [x] `agents/local-environment.md` (git-ignored) + template
 - [x] Solution (`.slnx`) and projects: Core, Infrastructure, Service, App + 4 test projects
 - [x] README
-- [x] Initial commit on `main` (59d480b)
+- [x] Initial commit on `main` (1432e10)
 
 ## Phase 2 — Core + Infrastructure
 - [x] Core models, abstractions, pipe contracts, command-line splitter, task validator, launch planner, task factory
