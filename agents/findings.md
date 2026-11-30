@@ -3,6 +3,32 @@
 Add an entry whenever something cost you time. Newest at the top. Machine-specific facts go to
 `agents/local-environment.md` instead.
 
+## Security / impersonation
+- **Pipe-client impersonation leaked into later `Task.Run` work.** Calling `WindowsIdentity` /
+  `WindowsPrincipal` APIs *inside* `NamedPipeServerStream.RunAsClient` left the client's token in .NET's
+  async impersonation state; the next `Task.Run` (the launcher) then ran as the client, not SYSTEM. Symptom:
+  "No password is stored" although the account was listed: the client could not read the SYSTEM-only vault,
+  and `File.Exists` returns false on access denied. Fixes: `PipeClientIdentityResolver` only copies the
+  token while impersonating, and `NamedPipeServer` runs every handler under
+  `WindowsIdentity.RunImpersonatedAsync(SafeAccessTokenHandle.InvalidHandle, …)` (= process identity).
+  Regression test: `NamedPipeIntegrationTests.Handler_NeverRunsUnderTheClientsImpersonationToken`.
+- When a SYSTEM-only resource "is missing", check the thread identity first:
+  `ICredentialVault.DescribeStorage()` reports it, and the launcher includes it in the error.
+
+## Storage
+- `DpapiCredentialVault.Load` re-keys entries from their stored `AccountName`, so keys in the file are never
+  trusted (hardening; it was *not* the cause of the "No password is stored" bug above).
+
+## WPF-UI
+- **InfoBar ignores Content and Padding** (4.3): a button placed inside never renders. Banners with an
+  action are plain `Border`s using the `InfoBar*Severity*Brush` resources (see `MainWindow.xaml`).
+- **Pages must set `ScrollViewer.CanContentScroll="False"`.** Otherwise `NavigationViewContentPresenter`
+  wraps the page in a `DynamicScrollViewer` (Page default is `True`), the page gets infinite height, its own
+  ScrollViewer never scrolls, `*` rows stretch to the content and the mouse wheel appears dead.
+- **Mouse wheel:** nested ScrollViewers swallow the wheel, and the MdXaml viewer did not scroll at all.
+  `Views/Behaviors/MouseWheelScrollRouter` (registered in `App.OnStartup`) scrolls the innermost viewer
+  under the mouse that can still move. Verified by sending real wheel input with `mouse_event`.
+
 ## Windows / Win32
 - **Desktop ACL (0xC0000142):** a process created with another logon's token in the user's session
   fails to initialise unless that SID has access to `winsta0` and `winsta0\default`. A service in
