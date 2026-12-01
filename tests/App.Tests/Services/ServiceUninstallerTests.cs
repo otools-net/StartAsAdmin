@@ -125,6 +125,6 @@ public sealed class ServiceUninstallerTests
 
         Assert.Contains("2 original startup entries turned back on", text, StringComparison.Ordinal);
         Assert.Contains("Not found any more: X", text, StringComparison.Ordinal);
-        Assert.Contains("saved passwords deleted", text, StringComparison.Ordinal);
+        Assert.Contains("saved passwords were deleted", text, StringComparison.Ordinal);
     }
 }

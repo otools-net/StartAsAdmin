@@ -198,7 +198,7 @@ public sealed class TaskWizardTests
 
         Assert.True(step.HasWarnings);
         Assert.Equal(2, step.Warnings.Count);
-        Assert.Contains(step.Warnings, w => w.Contains("Any program you run", StringComparison.Ordinal));
+        Assert.Contains(step.Warnings, w => w.Contains("Any program that you run", StringComparison.Ordinal));
         Assert.True(await step.ValidateAsync());
     }
 

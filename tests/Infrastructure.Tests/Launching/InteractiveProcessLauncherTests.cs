@@ -29,7 +29,7 @@ public sealed class InteractiveProcessLauncherTests
         var record = await CreateLauncher(vault).LaunchAsync(Task, Context, CancellationToken.None);
 
         Assert.False(record.Succeeded);
-        Assert.Contains(@"'PC\Master' (looked up as PC\MASTER)", record.ErrorMessage, StringComparison.Ordinal);
+        Assert.Contains(@"'PC\Master', which StartAsAdmin looked up as PC\MASTER.", record.ErrorMessage, StringComparison.Ordinal);
         Assert.Contains(@"Stored accounts: '.\Admin' (.\ADMIN)", record.ErrorMessage, StringComparison.Ordinal);
     }
 
