@@ -129,7 +129,7 @@ Threat: a program running as the standard user wants admin rights by adding or c
 - [ ] Native-speaker review of the Spanish and Russian texts (written by the agent)
 
 ## Verification checklist (manual, by the user)
-- [ ] Logon notifications: with the service installed from this version, sign out and in: *StartAsAdmin is running* with
+- [x] Logon notifications: with the service installed from this version, sign out and in: *StartAsAdmin is running* with
       the number of programs appears once the taskbar is up; a task pointing to a missing exe shows *Could not start …*
       with the reason; Settings → *Notification at logon* off → only the failure notification appears; clicking a
       notification opens StartAsAdmin (not elevated)
