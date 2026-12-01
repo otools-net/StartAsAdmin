@@ -12,7 +12,7 @@ There is **no version number in any file**. [MinVer](https://github.com/adamralp
 | Commit tagged `v1.2.0` | `1.2.0` |
 | 3 commits after `v1.2.0` | `1.2.1-alpha.0.3` |
 | Commit tagged `v1.3.0-beta.1` | `1.3.0-beta.1` |
-| No tag yet | `0.1.0-alpha.0.<commits>` (`MinVerMinimumMajorMinor` = 0.1) |
+| No tag yet | `0.2.0-alpha.0.<commits>` (`MinVerMinimumMajorMinor` = 0.2) |
 
 MinVer sets `InformationalVersion` (`1.2.0+<commit>`), `FileVersion` (`1.2.0.0`) and `AssemblyVersion`
 (`1.0.0.0`, major only). **Read the version with `Core.ProductVersion.Of(assembly)`**, never with
@@ -20,7 +20,13 @@ MinVer sets `InformationalVersion` (`1.2.0+<commit>`), `FileVersion` (`1.2.0.0`)
 it through `GetStatus`.
 
 Builds need the git history: CI checks out with `fetch-depth: 0`. A source zip without `.git` builds
-`0.1.0-alpha.0`.
+`0.2.0-alpha.0`.
+
+## Starting the next version
+
+Raise `MinVerMinimumMajorMinor` in `Directory.Build.props` to the version being worked on (it is **0.2** since
+v0.1.0). Every commit after the last tag then builds `0.2.0-alpha.0.N` instead of `0.1.1-alpha.0.N`; a commit that
+carries a tag always builds exactly that tag. Tagging `v0.2.0` makes the release.
 
 ## Which number to bump
 
