@@ -5,6 +5,7 @@ using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Core.Notifications;
 using Otools.Net.StartAsAdmin.Infrastructure.Orchestration;
 using Otools.Net.StartAsAdmin.Infrastructure.Tests.TestSupport;
 
@@ -15,6 +16,9 @@ public sealed class LogonOrchestratorTests : IDisposable
     private readonly FakeTimeProvider _time = new(TestData.Logon);
     private readonly IManagedTaskRepository _repository = Substitute.For<IManagedTaskRepository>();
     private readonly ILaunchHistoryStore _history = Substitute.For<ILaunchHistoryStore>();
+    private const string BrokenPrefix = "Broken ";
+    private readonly ILogonNotifier _notifier = Substitute.For<ILogonNotifier>();
+    private readonly IExecutableTrustChecker _trust = Substitute.For<IExecutableTrustChecker>();
     private readonly ConcurrentQueue<(string Name, DateTimeOffset At)> _launches = new();
     private readonly LogonOrchestrator _orchestrator;
 
@@ -26,16 +30,73 @@ public sealed class LogonOrchestratorTests : IDisposable
             {
                 var task = call.Arg<ManagedTask>();
                 _launches.Enqueue((task.Name, _time.GetUtcNow()));
-                return TestData.SuccessRecord(task, call.Arg<LaunchContext>());
+                return task.Name.StartsWith(BrokenPrefix, StringComparison.Ordinal)
+                    ? LaunchRecord.Failed(task, call.Arg<LaunchContext>(), "Access is denied.")
+                    : TestData.SuccessRecord(task, call.Arg<LaunchContext>());
             });
 
-        var trust = Substitute.For<IExecutableTrustChecker>();
-        trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(true, []));
-        var coordinator = new TaskLaunchCoordinator(launcher, Substitute.For<IScheduledTaskRegistrar>(), trust, _time);
-        _orchestrator = new LogonOrchestrator(_repository, coordinator, _history, _time, NullLogger<LogonOrchestrator>.Instance);
+        _trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(true, []));
+        var coordinator = new TaskLaunchCoordinator(launcher, Substitute.For<IScheduledTaskRegistrar>(), _trust, _time);
+        _orchestrator = new LogonOrchestrator(_repository, coordinator, _history, _notifier, _time, NullLogger<LogonOrchestrator>.Instance);
     }
 
     public void Dispose() => _orchestrator.Dispose();
+
+    [Fact]
+    public async Task Logon_NotifiesTheUserThatProgramsAreStarting()
+    {
+        _repository.GetAll().Returns([TestData.Task("A"), TestData.Task("B"), TestData.Task("Off") with { IsEnabled = false }]);
+
+        await _orchestrator.OnSessionLogonAsync(3, CancellationToken.None);
+
+        _notifier.Received(1).Notify(3, LogonNotification.Started(2));
+        _notifier.DidNotReceive().Notify(Arg.Any<int>(), Arg.Is<LogonNotification>(n => n.Kind != LogonNotificationKind.Started));
+    }
+
+    [Fact]
+    public async Task Logon_NoTasks_StillNotifiesThatStartAsAdminRuns()
+    {
+        _repository.GetAll().Returns([]);
+
+        await _orchestrator.OnSessionLogonAsync(1, CancellationToken.None);
+
+        _notifier.Received(1).Notify(1, LogonNotification.Started(0));
+    }
+
+    [Fact]
+    public async Task Logon_ProgramFailsToStart_NotifiesNameAndReason()
+    {
+        _repository.GetAll().Returns([TestData.Task("Fine"), TestData.Task(BrokenPrefix + "Monitor")]);
+
+        await _orchestrator.OnSessionLogonAsync(2, CancellationToken.None);
+
+        _notifier.Received(1).Notify(2, LogonNotification.LaunchFailed(BrokenPrefix + "Monitor", "Access is denied."));
+        _notifier.DidNotReceive().Notify(Arg.Any<int>(), Arg.Is<LogonNotification>(n => n.TaskName == "Fine"));
+    }
+
+    [Fact]
+    public async Task Logon_BlockedForSafety_NotifiesTheFailure()
+    {
+        _trust.Check(Arg.Any<ManagedTask>()).Returns(new ExecutableTrustReport(false, ["Replaceable by a standard user."]));
+        _repository.GetAll().Returns([TestData.Task("Unsafe")]);
+
+        await _orchestrator.OnSessionLogonAsync(1, CancellationToken.None);
+
+        Assert.Empty(_launches);
+        _notifier.Received(1).Notify(1, Arg.Is<LogonNotification>(n =>
+            n.Kind == LogonNotificationKind.LaunchFailed && n.TaskName == "Unsafe" && n.Error!.Contains("Replaceable", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public async Task Logon_TaskListRefused_NotifiesThatNothingStarted()
+    {
+        _repository.GetAll().Throws(new InvalidDataException("tampered"));
+
+        await _orchestrator.OnSessionLogonAsync(4, CancellationToken.None);
+
+        _notifier.Received(1).Notify(4, LogonNotification.TaskListUnusable());
+        _notifier.DidNotReceive().Notify(Arg.Any<int>(), Arg.Is<LogonNotification>(n => n.Kind == LogonNotificationKind.Started));
+    }
 
     [Fact]
     public async Task Logon_TaskListRefused_StartsNothingAndDoesNotThrow()

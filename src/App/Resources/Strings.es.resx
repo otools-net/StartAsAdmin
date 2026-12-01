@@ -318,4 +318,13 @@
   <data name="Wizard_Next" xml:space="preserve"><value>Siguiente</value></data>
   <data name="Wizard_PleaseCheck" xml:space="preserve"><value>Compruebe lo siguiente</value></data>
   <data name="Wizard_Progress" xml:space="preserve"><value>Paso {0} de {1}</value></data>
+  <data name="Notify_StartedTitle" xml:space="preserve"><value>StartAsAdmin está en ejecución</value></data>
+  <data name="Notify_StartedPrograms" xml:space="preserve"><value>Se inicia {0} programa.|Se inician {0} programas.</value></data>
+  <data name="Notify_StartedNoPrograms" xml:space="preserve"><value>No hay programas configurados para iniciarse al iniciar sesión.</value></data>
+  <data name="Notify_LaunchFailedTitle" xml:space="preserve"><value>No se pudo iniciar {0}</value></data>
+  <data name="Notify_LaunchFailedNoDetails" xml:space="preserve"><value>Abra StartAsAdmin para ver los detalles.</value></data>
+  <data name="Notify_TaskListUnusableTitle" xml:space="preserve"><value>StartAsAdmin no inició nada</value></data>
+  <data name="Notify_TaskListUnusableText" xml:space="preserve"><value>No se pudo leer la lista de tareas. Abra StartAsAdmin para ver los detalles.</value></data>
+  <data name="Settings_NotifyAtLogon" xml:space="preserve"><value>Notificación al iniciar sesión</value></data>
+  <data name="Settings_NotifyAtLogonDescription" xml:space="preserve"><value>Muestra una notificación cuando StartAsAdmin inicia sus programas al iniciar sesión, para que sepa que está en ejecución. Si un programa no se puede iniciar, siempre se le notifica.</value></data>
 </root>

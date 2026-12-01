@@ -318,4 +318,13 @@
   <data name="Wizard_Next" xml:space="preserve"><value>Далее</value></data>
   <data name="Wizard_PleaseCheck" xml:space="preserve"><value>Проверьте</value></data>
   <data name="Wizard_Progress" xml:space="preserve"><value>Шаг {0} из {1}</value></data>
+  <data name="Notify_StartedTitle" xml:space="preserve"><value>StartAsAdmin работает</value></data>
+  <data name="Notify_StartedPrograms" xml:space="preserve"><value>Будет запущена {0} программа.|Будут запущены {0} программы.|Будут запущены {0} программ.</value></data>
+  <data name="Notify_StartedNoPrograms" xml:space="preserve"><value>Нет программ для запуска при входе.</value></data>
+  <data name="Notify_LaunchFailedTitle" xml:space="preserve"><value>Не удалось запустить {0}</value></data>
+  <data name="Notify_LaunchFailedNoDetails" xml:space="preserve"><value>Откройте StartAsAdmin, чтобы узнать подробности.</value></data>
+  <data name="Notify_TaskListUnusableTitle" xml:space="preserve"><value>StartAsAdmin ничего не запустила</value></data>
+  <data name="Notify_TaskListUnusableText" xml:space="preserve"><value>Не удалось прочитать список задач. Откройте StartAsAdmin, чтобы узнать подробности.</value></data>
+  <data name="Settings_NotifyAtLogon" xml:space="preserve"><value>Уведомление при входе</value></data>
+  <data name="Settings_NotifyAtLogonDescription" xml:space="preserve"><value>Показывает уведомление, когда StartAsAdmin запускает ваши программы при входе, чтобы вы знали, что она работает. О программе, которую не удалось запустить, уведомление показывается всегда.</value></data>
 </root>

@@ -42,5 +42,9 @@ The service runs as **LocalSystem** and can start any program as an administrato
    (`StartupHookSupport=false`), the published apphost finds the runtime only in the global
    install, or in its own folder when self-contained (`AppHostDotNetSearch`, never `DOTNET_ROOT`), CLR profiler variables are detected and shown as an error banner, and
    "Restart as administrator" elevates the Program Files copy rather than a user-writable one (ADR-005).
-9. **Audit** — every SaveTask/DeleteTask is logged (Warning, events 2001/2002) with the caller and what changed;
+9. **Logon notifications** — the service starts the app as the signed-in user with that user's own token (never
+   elevated, never SYSTEM), and only the copy next to its own folder in Program Files. Task names and error texts are
+   passed as quoted arguments (`CommandLineQuoting`), shortened, and only displayed; the process gains nothing the
+   user does not already have.
+10. **Audit** — every SaveTask/DeleteTask is logged (Warning, events 2001/2002) with the caller and what changed;
    tasks carry `LastChangedBy`/`LastChangedAt`, shown on the Managed tasks page.

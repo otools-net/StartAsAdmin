@@ -8,6 +8,8 @@ Abra **Configuración → Servicio de StartAsAdmin**. Si indica *No instalado*, 
 
 ## Un programa no se inició al iniciar sesión
 
+Una notificación *No se pudo iniciar …* se lo indica en el momento, con el motivo.
+
 1. Abra **Panel → Inicios recientes** y lea la columna *Resultado*.
 2. Use **Prueba** en la tarea: inicia el programa exactamente como al iniciar sesión y muestra cualquier error.
 

@@ -48,7 +48,7 @@ public sealed class WindowsServiceInstaller(IInstallPayload payload) : IServiceI
         await RunServiceControlAsync(registration, cancellationToken).ConfigureAwait(false);
         await RunServiceControlAsync(ServiceControlCommands.SetDescription(), cancellationToken).ConfigureAwait(false);
         await RunServiceControlAsync(ServiceControlCommands.SetRecovery(), cancellationToken).ConfigureAwait(false);
-        StartMenuShortcut.Create(Path.Combine(InstallFolder, "StartAsAdmin.exe"));
+        StartMenuShortcut.Create(Path.Combine(InstallFolder, ServiceIdentity.AppExecutableName));
         await StartAsync(cancellationToken).ConfigureAwait(false);
     }
 

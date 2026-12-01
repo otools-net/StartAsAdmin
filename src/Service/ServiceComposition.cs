@@ -77,6 +77,8 @@ internal static class ServiceComposition
         services.AddSingleton<IDesktopAccessProvider>(_ => new SessionHelperDesktopAccess(
             Environment.ProcessPath ?? throw new InvalidOperationException("Cannot determine the service executable path.")));
         services.AddSingleton<ITaskLauncher, InteractiveProcessLauncher>();
+        services.AddSingleton<ILogonNotifier>(provider => new SessionUserNotifier(
+            SessionUserNotifier.AppPathFor(AppContext.BaseDirectory), provider.GetRequiredService<ILogger<SessionUserNotifier>>()));
         services.AddSingleton<TaskLaunchCoordinator>();
         services.AddSingleton<LogonOrchestrator>();
     }

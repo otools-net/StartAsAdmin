@@ -57,6 +57,17 @@
             SelectedItem="{Binding Language}" />
       </ui:CardControl>
 
+      <!--  Logon notification  -->
+      <ui:CardControl Margin="{StaticResource SectionSpacing}" Icon="{ui:SymbolIcon Alert24}">
+        <ui:CardControl.Header>
+          <StackPanel>
+            <TextBlock FontWeight="SemiBold" Text="{x:Static res:Strings.Settings_NotifyAtLogon}" />
+            <TextBlock Style="{StaticResource Caption}" Text="{x:Static res:Strings.Settings_NotifyAtLogonDescription}" />
+          </StackPanel>
+        </ui:CardControl.Header>
+        <ui:ToggleSwitch AutomationProperties.Name="{x:Static res:Strings.Settings_NotifyAtLogon}" IsChecked="{Binding NotifyAtLogon}" />
+      </ui:CardControl>
+
       <!--  Service  -->
       <ui:Card Margin="{StaticResource SectionSpacing}">
         <StackPanel>

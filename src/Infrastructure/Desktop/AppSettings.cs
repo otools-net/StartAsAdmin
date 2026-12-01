@@ -13,4 +13,10 @@ public sealed record AppSettings
 
     /// <summary>UI language code ("en", "es", "ru"); null follows the Windows display language.</summary>
     public string? Language { get; init; }
+
+    /// <summary>
+    /// Show a notification when StartAsAdmin starts the programs at logon (default on, also for settings files
+    /// written before this option existed). Programs that fail to start are always notified.
+    /// </summary>
+    public bool NotifyAtLogon { get; init; } = true;
 }

@@ -8,6 +8,8 @@ Open **Settings → StartAsAdmin service**. If it says *Not installed*, run the 
 
 ## A program did not start at logon
 
+A notification *Could not start …* tells you right away, with the reason.
+
 1. Open **Dashboard → Recent launches** and read the *Result* column.
 2. Use **Test run** on the task: it starts the program exactly as at logon and shows any error.
 

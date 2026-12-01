@@ -84,7 +84,8 @@ Desactive elementos (compatible con el Administrador de tareas), elimínelos con
 
 ### 📊 Panel de inicio
 Cuánto tardó Windows en arrancar, cuándo estuvo listo cada programa tras iniciar sesión, los tiempos por programa
-y los errores, para que vea qué ralentiza de verdad su inicio de sesión.
+y los errores, para que vea qué ralentiza de verdad su inicio de sesión. Una notificación le indica que StartAsAdmin
+está en ejecución al iniciar sesión (puede desactivarla) y le avisa de cualquier programa que no se pueda iniciar.
 
 </td>
 <td valign="top">

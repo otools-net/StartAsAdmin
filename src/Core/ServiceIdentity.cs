@@ -20,6 +20,9 @@ public static class ServiceIdentity
     /// <summary>File name of the service executable.</summary>
     public const string ExecutableName = "Otools.Net.StartAsAdmin.Service.exe";
 
+    /// <summary>File name of the desktop app; the service binaries live in <see cref="BinariesFolderName"/> next to it.</summary>
+    public const string AppExecutableName = "StartAsAdmin.exe";
+
     /// <summary>Sub folder (next to the app) that contains the service binaries.</summary>
     public const string BinariesFolderName = "service";
 

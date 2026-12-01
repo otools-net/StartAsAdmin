@@ -11,6 +11,14 @@ el idioma de presentación de Windows, o inglés si StartAsAdmin no está traduc
 StartAsAdmin ofrece reiniciarse, porque el nuevo idioma se usa a partir del siguiente inicio. Los mensajes del servicio
 (por ejemplo, por qué se bloqueó una tarea) siguen el idioma de la aplicación.
 
+## Notificación al iniciar sesión
+
+Cuando el servicio inicia sus programas al iniciar sesión, Windows muestra la notificación **StartAsAdmin está en
+ejecución** con el número de programas que inicia, para que sepa que StartAsAdmin funciona. Desactive **Notificación
+al iniciar sesión** si no la quiere. Si un programa **no se puede iniciar**, siempre se le notifica (*No se pudo
+iniciar …* con el motivo), sea cual sea esta opción. Haga clic en una notificación para abrir StartAsAdmin. La opción
+es de su cuenta de Windows.
+
 ## Servicio de StartAsAdmin
 
 Muestra si el servicio está instalado y en ejecución. En modo administrador puede:

@@ -14,11 +14,28 @@ public sealed class DesktopSupportTests : IDisposable
     public void Settings_RoundTrip()
     {
         var store = new AppSettingsStore(_folder.File(@"sub\settings.json"));
-        var settings = new AppSettings { Theme = AppThemePreference.Dark, FirstRunCompleted = true, DefaultAdminAccount = ".\\Admin", Language = "ru" };
+        var settings = new AppSettings
+        {
+            Theme = AppThemePreference.Dark, FirstRunCompleted = true, DefaultAdminAccount = ".\\Admin", Language = "ru", NotifyAtLogon = false,
+        };
 
         store.Save(settings);
 
         Assert.Equal(settings, store.Load());
+    }
+
+    [Fact]
+    public void Settings_LogonNotificationIsOnByDefault() => Assert.True(new AppSettings().NotifyAtLogon);
+
+    [Fact]
+    public void Settings_FileFromBeforeTheNotificationOption_KeepsItOn()
+    {
+        var store = new AppSettingsStore(_folder.CreateFile("settings.json", """{ "theme": "dark", "firstRunCompleted": true }"""));
+
+        var settings = store.Load();
+
+        Assert.True(settings.FirstRunCompleted);
+        Assert.True(settings.NotifyAtLogon);
     }
 
     [Fact]

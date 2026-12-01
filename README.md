@@ -81,7 +81,8 @@ Run and RunOnce registry keys, Startup folders and logon tasks, for you and for 
 
 ### 📊 Startup dashboard
 How long Windows took to boot, when every program was ready after logon, per-program timings, and any
-failures, so you can see what really slows your logon down.
+failures, so you can see what really slows your logon down. A notification tells you that StartAsAdmin is
+running at logon (you can turn it off) and about any program that fails to start.
 
 </td>
 <td valign="top">
