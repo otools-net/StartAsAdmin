@@ -22,10 +22,11 @@
     <SatelliteResourceLanguages>en;es;ru</SatelliteResourceLanguages>
     <!--
       Versions follow SemVer and come from git tags (MinVer): tag "v1.2.3" builds 1.2.3; commits after it build
-      1.2.4-alpha.0.N. Untagged history builds 0.1.0-alpha.0.N. See agents/conventions/versioning.md.
+      1.2.4-alpha.0.N. MinVerMinimumMajorMinor is the version being worked on: raising it (here to 0.2, after v0.1.0)
+      makes commits after the last tag build 0.2.0-alpha.0.N until v0.2.0 is tagged. See agents/conventions/versioning.md.
     -->
     <MinVerTagPrefix>v</MinVerTagPrefix>
-    <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
+    <MinVerMinimumMajorMinor>0.2</MinVerMinimumMajorMinor>
     <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
   </PropertyGroup>
 
