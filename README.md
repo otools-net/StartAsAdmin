@@ -33,8 +33,8 @@
 ## The problem
 
 You do the sensible thing: everyday work in a **standard account**, and a separate **Admin account** for
-changes. But some programs you want running all the time (hardware monitors, fan controllers, RGB and
-peripheral tools) need administrator rights. So **every single logon** starts like this:
+changes. But some programs that you want running all the time need administrator rights, for example
+hardware monitors, fan controllers, RGB and peripheral tools. So **every single logon** starts like this:
 
 > 🛑 *User Account Control: Do you want to allow this app to make changes to your device?*
 > *Enter the Admin password…* (once for each of those programs)
@@ -51,8 +51,8 @@ The usual workarounds all cost you something:
 ## The fix
 
 StartAsAdmin installs a small Windows service once. At every logon it starts your chosen programs **as your
-Admin account, already elevated, on your own desktop**: windows and tray icons appear as usual, and the
-UAC prompt never shows up, because the program is never asked to elevate. You keep UAC on and keep working
+Admin account, already elevated, on your own desktop**. Windows and tray icons appear as usual. The UAC prompt
+never shows up, because the program never has to ask for elevation. You keep UAC on and keep working
 as a standard user.
 
 Windows asks for the Admin password **only while you set StartAsAdmin up**, never again at logon.
@@ -64,15 +64,17 @@ Windows asks for the Admin password **only while you set StartAsAdmin up**, neve
 <td width="50%" valign="top">
 
 ### 🛡️ Managed tasks
-Programs that start elevated at logon as your Admin account, with **no UAC prompt**. Per-program delay and
-order (drag and drop the cards), enable/disable switch, and a **Test run** button that starts the program right now exactly as at logon.
+Your programs start elevated at logon as your Admin account, with **no UAC prompt**. Each program has its own
+delay, its place in the order (drag and drop the cards) and an enable/disable switch. A **Test run** button starts
+the program right now, exactly as at logon.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🧭 Every startup entry in one list
-Run and RunOnce registry keys, Startup folders and logon tasks, for you and for all users. Switch entries off
-(compatible with Task Manager), delete them with an automatic backup, or **move one to StartAsAdmin** in one click.
+One list shows the Run and RunOnce registry keys, the Startup folders and the logon tasks, for you and for all
+users. You can switch entries off the same way Task Manager does, delete them with an automatic backup, or **move
+one to StartAsAdmin** in one click.
 
 </td>
 </tr>
@@ -80,16 +82,17 @@ Run and RunOnce registry keys, Startup folders and logon tasks, for you and for 
 <td valign="top">
 
 ### 📊 Startup dashboard
-How long Windows took to boot, when every program was ready after logon, per-program timings, and any
-failures, so you can see what really slows your logon down. A notification tells you that StartAsAdmin is
-running at logon (you can turn it off) and about any program that fails to start.
+The dashboard shows how long Windows took to boot and when every program was ready after logon. It also shows
+the timings of each program and any failures, so you can see what really slows your logon down. At logon, a
+notification tells you that StartAsAdmin is running, and you can turn this notification off. Another notification
+tells you about any program that fails to start.
 
 </td>
 <td valign="top">
 
 ### 🪄 Guided by wizards
 A setup wizard installs the service, stores the Admin password (verified with Windows, encrypted) and moves
-your existing prompting programs over. A task wizard checks every input as you go.
+over your existing programs that ask for the password. A task wizard checks every input as you go.
 
 </td>
 </tr>
@@ -97,16 +100,16 @@ your existing prompting programs over. A task wizard checks every input as you g
 <td valign="top">
 
 ### 🔒 Safe by design
-Only elevated administrators can change tasks. Passwords are readable by SYSTEM only. Programs that a
+Only elevated administrators can change tasks. Only SYSTEM can read the passwords. Programs that a
 standard user could replace are blocked. The app refuses to talk to a fake service.
 
 </td>
 <td valign="top">
 
 ### 🎨 At home on Windows 11
-Fluent design with Mica, light and dark themes, English, Spanish and Russian (app and user guide), a built-in
-user guide, and a portable single-file download.
-Works fully offline: no telemetry, no ads, no account.
+StartAsAdmin has a Fluent design with Mica, light and dark themes, and a built-in user guide. The app and the
+user guide are in English, Spanish and Russian. You can download it as one portable file.
+It works fully offline: no telemetry, no ads, no account.
 
 </td>
 </tr>
@@ -167,14 +170,15 @@ Works fully offline: no telemetry, no ads, no account.
 
 ## Get started
 
-1. **[Download](https://github.com/otools-net/StartAsAdmin/releases/latest)** `StartAsAdmin-<version>-portable.exe`
-   (needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)) or the
-   `-portable-selfcontained.exe` (no runtime needed) and run it.
+1. **[Download](https://github.com/otools-net/StartAsAdmin/releases/latest)** `StartAsAdmin-<version>-portable.exe`,
+   which needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), or the
+   `-portable-selfcontained.exe`, which needs no runtime. Then run it.
 2. The **setup wizard** opens:
    1. **Restart as administrator**: Windows asks for the Admin password *once*, because you are configuring StartAsAdmin.
    2. **Install service**: copies StartAsAdmin to `C:\Program Files\Otools.net\StartAsAdmin` and starts the service.
-   3. **Admin account**: e.g. `.\Admin` and its password (verified, stored encrypted).
-   4. **Move existing programs**: tick the ones that prompt for the password at logon.
+   3. **Admin account**: type the account, for example `.\Admin`, and its password. StartAsAdmin verifies the
+      password and stores it encrypted.
+   4. **Move existing programs**: tick the programs that ask for the password at logon.
 3. Sign out and back in. Your programs start, **with no prompt**.
 
 The full user guide is in [docs/user-guide](docs/user-guide/01-getting-started.md) and inside the app (**Help**).
@@ -193,8 +197,8 @@ Runtime unless you use the self-contained download.
 ```
 
 The process is created **already elevated**, so Windows' consent prompt (`consent.exe`) is never involved.
-Tasks can alternatively use **Task Scheduler** ("run with highest privileges"), which also avoids UAC but
-cannot show a UI for another account, so it only suits background tools.
+A task can also use **Task Scheduler** ("run with highest privileges") instead. Task Scheduler also avoids UAC,
+but it cannot show a UI for another account, so it only suits background tools.
 
 Details: [agents/architecture/service-launch.md](agents/architecture/service-launch.md).
 
@@ -202,15 +206,15 @@ Details: [agents/architecture/service-launch.md](agents/architecture/service-lau
 
 The service can start programs as an administrator, so it is locked down:
 
-- **Only elevated administrators** may add, change or test tasks and store passwords (checked by
-  impersonating the pipe client).
+- **Only elevated administrators** may add, change or test tasks and store passwords. The service checks this
+  by impersonating the pipe client.
 - **Passwords** are verified with Windows, encrypted with DPAPI as SYSTEM, kept in a SYSTEM-only folder and
   never sent back to the app.
 - **Replaceable programs are blocked**: if a standard user could modify the program or its folder, the
   launch is refused unless an administrator explicitly allowed it.
 - **The service binary lives in Program Files**, where standard users cannot write.
-- **No fake services**: the app only talks to a pipe owned by SYSTEM/Administrators; the service creates its
-  pipe with `FirstPipeInstance` and denies network clients.
+- **No fake services**: the app only talks to a pipe that SYSTEM or the Administrators group owns. The service
+  creates its pipe with `FirstPipeInstance` and denies network clients.
 
 More: [agents/architecture/security.md](agents/architecture/security.md).
 
@@ -233,7 +237,7 @@ To update, run the new version and choose **Settings → Install / update**.
 
 <br>
 
-Requires the .NET 10 SDK and git (the version is computed from git tags).
+Building needs the .NET 10 SDK and git, because the version is computed from git tags.
 
 ```powershell
 dotnet build Otools.Net.StartAsAdmin.slnx                 # Debug
@@ -245,19 +249,19 @@ dotnet test  --solution Otools.Net.StartAsAdmin.slnx      # unit + integration t
 ./build/package-release.ps1                               # artifacts/release: the release files above
 ```
 
-**Portable build**: a single `StartAsAdmin.exe` that runs from anywhere (USB stick, Downloads). It embeds
-the normal folder layout as a zip; **Install service** extracts that layout into
+**Portable build**: a single `StartAsAdmin.exe` that runs from anywhere, for example a USB stick or Downloads.
+It contains the normal folder layout as a zip. **Install service** extracts that layout into
 `C:\Program Files\Otools.net\StartAsAdmin`, so the installed copy is an ordinary folder.
 
-**Versions** come from git tags via [MinVer](https://github.com/adamralph/minver): tag `v1.2.0` builds
-`1.2.0`, later commits build `1.2.1-alpha.0.N`. Pushing a `v*.*.*` tag runs the
+**Versions** come from git tags via [MinVer](https://github.com/adamralph/minver): the tag `v1.2.0` builds
+`1.2.0`, and later commits build `1.2.1-alpha.0.N`. Pushing a `v*.*.*` tag runs the
 [release workflow](.github/workflows/release.yml), which builds, tests and publishes the GitHub release.
 Every push and pull request runs [CI](.github/workflows/ci.yml). Details:
 [agents/conventions/versioning.md](agents/conventions/versioning.md).
 
 The solution uses central package management (`Directory.Packages.props`), SonarAnalyzer.CSharp and the
-.NET analyzers with `TreatWarningsAsErrors` in Release. UI text lives in `.resx` files (English, Spanish and
-Russian): see [agents/conventions/localization.md](agents/conventions/localization.md).
+.NET analyzers with `TreatWarningsAsErrors` in Release. The UI texts are in `.resx` files (English, Spanish
+and Russian). See [agents/conventions/localization.md](agents/conventions/localization.md).
 
 | Path | Contents |
 |---|---|

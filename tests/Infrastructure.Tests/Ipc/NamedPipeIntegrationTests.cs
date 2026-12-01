@@ -68,7 +68,7 @@ public sealed class NamedPipeIntegrationTests : IAsyncDisposable
 
         var error = await Assert.ThrowsAsync<ServiceUnavailableException>(() => transport.SendAsync(new PipeRequest(PipeCommand.GetStatus), Token));
 
-        Assert.Contains("Refusing", error.Message, StringComparison.Ordinal);
+        Assert.Contains("refuses to talk to the pipe", error.Message, StringComparison.Ordinal);
     }
 
     [Fact]

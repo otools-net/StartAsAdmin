@@ -2,58 +2,61 @@
 
 ## Theme
 
-Follow Windows (**Same as Windows**), or always use **Light** or **Dark**.
+Choose **Same as Windows** to follow the Windows theme, or choose **Light** or **Dark** to always use that
+theme.
 
 ## Language
 
 StartAsAdmin and this guide are available in **English**, **Español** and **Русский**. **Same as Windows** uses
 the Windows display language, or English if StartAsAdmin is not translated into it. After you pick a language,
-StartAsAdmin offers to restart, because the new language is used from the next start. Messages from the service
-(for example why a task was blocked) follow the language of the app.
+StartAsAdmin offers to restart, because the new language is used from the next start. Messages from the service,
+for example the reason why a task was blocked, use the language of the app.
 
 ## Notification at logon
 
-When the service starts your programs at logon, Windows shows a notification **StartAsAdmin is running** with the
-number of programs it starts, so you know StartAsAdmin is working. Turn **Notification at logon** off if you do not
-want it. A program that **fails to start** is always notified (*Could not start …* with the reason), whatever this
-setting says. Click a notification to open StartAsAdmin. The setting belongs to your Windows account.
+When the service starts your programs at logon, Windows shows the notification **StartAsAdmin is running**. The
+notification says how many programs the service starts, so you know that StartAsAdmin is working. Turn
+**Notification at logon** off if you do not want it. If a program **fails to start**, you always get a
+notification, whatever this setting says. That notification says *Could not start …* and gives the reason. Click a
+notification to open StartAsAdmin. Each Windows account has its own value of this setting.
 
 ## StartAsAdmin service
 
-Shows whether the service is installed and running. In administrator mode you can:
+This section shows whether the service is installed and running. In administrator mode, you can use these
+buttons:
 
 - **Install / update** — copies the current version to `C:\Program Files\Otools.net\StartAsAdmin` and
-  (re)registers the service. Use this after downloading a new version.
-- **Start / Stop** — stopped means your tasks will **not** start at logon.
+  registers the service, or registers it again. Use this after you download a new version.
+- **Start / Stop** — starts or stops the service. While the service is stopped, your tasks do **not** start at
+  logon.
 - **Uninstall** — removes the service, its Task Scheduler tasks, the Start menu shortcut and the program
-  folder in Program Files (if you uninstall from that copy, the folder is deleted when you close StartAsAdmin).
-  The dialog offers two choices:
-  - **Turn the original startup entries back on** (ticked) — programs you moved into StartAsAdmin start with
-    Windows again as before (with their usual password prompt). Entries you turned back on yourself, or that
-    no longer exist, are left alone.
-  - **Also delete the task list, launch history and saved passwords** (not ticked) — leave it unticked to
-    keep everything for a reinstall.
-- **Run setup wizard** — the guided setup again.
+  folder in Program Files. If you uninstall from the copy in that folder, the folder is deleted when you close
+  StartAsAdmin. The dialog offers two choices:
+  - **Turn the original startup entries back on** (ticked by default) — the programs that you moved into
+    StartAsAdmin start with Windows again, as before, with their usual password prompt. StartAsAdmin leaves alone
+    the entries that you turned back on yourself, and the entries that no longer exist.
+  - **Also delete the task list, launch history and saved passwords** (not ticked by default) — leave this box
+    unticked to keep everything for a reinstall.
+- **Run setup wizard** — runs the guided setup again.
 
 ## Accounts
 
-Accounts whose password the service has stored. Passwords are:
+This section lists the accounts whose passwords the service has stored. The passwords are:
 
-- verified with Windows before they are saved (a typo is reported immediately);
+- verified with Windows before they are saved, so a typo is reported immediately;
 - encrypted so that only the service (SYSTEM) can read them;
 - never shown again.
 
-Click **Add account** to store the password of another account. For an account of this PC the user name
-is enough (`Admin`); a domain account needs `DOMAIN\user` or `user@domain`. Accounts of this PC are listed
+Click **Add account** to store the password of another account. For an account of this PC, the user
+name is enough, for example `Admin`. For a domain account, type `DOMAIN\user` or `user@domain`. Accounts of this PC are listed
 by their name only.
 
-**Changed the Admin password?** Click the key button next to the account, enter the new password and click
-**Verify and save**.
-Tasks — including Task Scheduler tasks — use the new password from the next logon.
+**If you changed the Admin password**, click the key button next to the account, enter the new password and
+click **Verify and save**. All tasks, including Task Scheduler tasks, use the new password from the next logon.
 
-Removing an account makes tasks that use it fail until the account is added again.
+If you remove an account, the tasks that use it fail until you add the account again.
 
 ## About
 
-Shows the version you are running and a short description of StartAsAdmin. StartAsAdmin is part of
-Otools.net. It never goes online.
+This section shows the version that you are running and a short description of StartAsAdmin. StartAsAdmin is
+part of Otools.net. StartAsAdmin never goes online.

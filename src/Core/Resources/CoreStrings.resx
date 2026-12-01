@@ -10,9 +10,9 @@
   <data name="Duration_MinutesSeconds" xml:space="preserve"><value>{0} min {1} s</value></data>
   <data name="Duration_Seconds" xml:space="preserve"><value>{0:0.0} s</value></data>
   <data name="Pipe_UnknownError" xml:space="preserve"><value>The service reported an unknown error.</value></data>
-  <data name="Risk_PerUserSource" xml:space="preserve"><value>Any program you run can add entries to '{0}'. Only move it if you know what '{1}' is.</value></data>
-  <data name="Risk_ScriptHost" xml:space="preserve"><value>It runs {0}, which would run whatever the command says as an administrator.</value></data>
-  <data name="Validation_AccountMissing" xml:space="preserve"><value>Enter the account the program runs as, for example .\Admin.</value></data>
+  <data name="Risk_PerUserSource" xml:space="preserve"><value>Any program that you run can add entries to '{0}'. Only move this entry if you know what '{1}' is.</value></data>
+  <data name="Risk_ScriptHost" xml:space="preserve"><value>This entry runs {0}, which would run whatever its command says, as an administrator.</value></data>
+  <data name="Validation_AccountMissing" xml:space="preserve"><value>Enter the account that the program runs as, for example .\Admin.</value></data>
   <data name="Validation_DelayOutOfRange" xml:space="preserve"><value>The delay must be between 0 seconds and {0:0} minutes.</value></data>
   <data name="Validation_NameMissing" xml:space="preserve"><value>Enter a name for the task.</value></data>
   <data name="Validation_NameTooLong" xml:space="preserve"><value>The name can have at most {0} characters.</value></data>

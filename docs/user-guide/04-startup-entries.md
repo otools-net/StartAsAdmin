@@ -11,21 +11,23 @@ This page lists everything Windows starts at logon, from all the usual places:
 ## What you can do
 
 - **Switch on/off** — enables or disables the entry **the same way Task Manager does**, so the change also
-  shows in *Task Manager → Startup apps*. *RunOnce* entries cannot be disabled, only deleted.
-- **Move to StartAsAdmin** (shield icon) — opens the task wizard pre-filled with this program, set to run as
-  your Admin account, elevated, without UAC. After saving, the original entry is switched off.
+  shows in *Task Manager → Startup apps*. You can't disable a *RunOnce* entry, only delete it.
+- **Move to StartAsAdmin** (shield icon) — opens the task wizard, already filled in with this program. The
+  task is set to run as your Admin account, elevated, without UAC. When you save the task, StartAsAdmin switches
+  the original entry off.
   Use this for programs that ask for the Admin password at logon.
 - **Show in Explorer** (folder icon) — opens the shortcut's folder or the file's location.
-- **Delete** — removes the entry. A backup (a small `.json` file, plus a copy of the shortcut) is saved to
-  `%LOCALAPPDATA%\Otools.net\StartAsAdmin\Backups` so you can restore it by hand.
+- **Delete** — removes the entry. StartAsAdmin saves a backup to
+  `%LOCALAPPDATA%\Otools.net\StartAsAdmin\Backups`, so that you can restore the entry by hand. The backup is a
+  small `.json` file, plus a copy of the shortcut.
 
 Use **Search** and the **source filter** to find entries quickly.
 
 ## Which entries can I change?
 
-- Entries for **this user** can be changed in read-only mode too.
-- Entries for **all users** and **scheduled tasks** need administrator mode. Click
+- You can change the entries for **this user** in read-only mode too.
+- To change the entries for **all users** and the **scheduled tasks**, you need administrator mode. Click
   **Restart as administrator** in the banner.
 
-When StartAsAdmin runs as administrator it still shows **your** entries (not the Admin account's): it
-remembers who you are when it restarts elevated.
+When StartAsAdmin runs as administrator, it still shows **your** entries, not the entries of the Admin account.
+This is because StartAsAdmin remembers who you are when it restarts elevated.
