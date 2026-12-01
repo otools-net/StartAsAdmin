@@ -60,6 +60,15 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
 - `DpapiCredentialVault.Load` re-keys entries from their stored `AccountName`, so keys in the file are never
   trusted (hardening; it was *not* the cause of the "No password is stored" bug above).
 
+## Notifications
+- **`UseWindowsForms` in a WPF project adds global usings** (`System.Windows.Forms`, `System.Drawing`) that clash with
+  WPF types (`Point`, `Brush`, `DragEventArgs`, our `HelpNavigator`). The App csproj removes them
+  (`<Using Remove="…" />`) and aliases `Forms = System.Windows.Forms` where `NotifyIcon` is used. It also triggers
+  WFO0003 about the DPI settings in `app.manifest` (they are WPF's): suppressed in the csproj.
+- **A notification-area icon added before Explorer created the taskbar is silently lost**, balloon included. At logon the
+  service is faster than Explorer, so the notifier waits for `Shell_TrayWnd` (`ShellTray`). Removing the icon also
+  removes its balloon/toast, so the process stays until `BalloonTipClosed` (≈ 6–7 s with default Windows settings).
+
 ## WPF-UI
 - **InfoBar ignores Content and Padding** (4.3): a button placed inside never renders. Banners with an
   action are plain `Border`s using the `InfoBar*Severity*Brush` resources (see `MainWindow.xaml`).

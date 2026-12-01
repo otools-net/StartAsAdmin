@@ -15,7 +15,6 @@ namespace Otools.Net.StartAsAdmin.App.Services;
 public sealed class ElevationService(AppSession session, IServiceInstaller installer) : IElevationService
 {
     private const string RunAsVerb = "runas";
-    private const string AppExecutableName = "StartAsAdmin.exe";
     private const int ErrorCancelled = 1223;
 
     public bool IsElevated => session.IsElevated;
@@ -65,7 +64,7 @@ public sealed class ElevationService(AppSession session, IServiceInstaller insta
     private string ResolveTarget()
     {
         var current = Environment.ProcessPath ?? throw new InvalidOperationException("Unknown app path.");
-        var installed = Path.Combine(installer.InstallFolder, AppExecutableName);
+        var installed = Path.Combine(installer.InstallFolder, Core.ServiceIdentity.AppExecutableName);
         var installedExists = File.Exists(installed);
         return ElevationTarget.Choose(
             current,

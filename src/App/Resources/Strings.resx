@@ -318,4 +318,13 @@
   <data name="Wizard_Next" xml:space="preserve"><value>Next</value></data>
   <data name="Wizard_PleaseCheck" xml:space="preserve"><value>Please check</value></data>
   <data name="Wizard_Progress" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Notify_StartedTitle" xml:space="preserve"><value>StartAsAdmin is running</value></data>
+  <data name="Notify_StartedPrograms" xml:space="preserve"><value>Starting {0} program.|Starting {0} programs.</value></data>
+  <data name="Notify_StartedNoPrograms" xml:space="preserve"><value>No programs are set up to start at logon.</value></data>
+  <data name="Notify_LaunchFailedTitle" xml:space="preserve"><value>Could not start {0}</value></data>
+  <data name="Notify_LaunchFailedNoDetails" xml:space="preserve"><value>Open StartAsAdmin to see the details.</value></data>
+  <data name="Notify_TaskListUnusableTitle" xml:space="preserve"><value>StartAsAdmin started nothing</value></data>
+  <data name="Notify_TaskListUnusableText" xml:space="preserve"><value>The task list could not be read. Open StartAsAdmin to see the details.</value></data>
+  <data name="Settings_NotifyAtLogon" xml:space="preserve"><value>Notification at logon</value></data>
+  <data name="Settings_NotifyAtLogonDescription" xml:space="preserve"><value>Shows a notification when StartAsAdmin starts your programs at logon, so you know it is running. A program that fails to start is always notified.</value></data>
 </root>

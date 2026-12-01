@@ -23,3 +23,18 @@ Code: `Infrastructure/Launching/InteractiveProcessLauncher.cs`, `Infrastructure/
 7. `WaitForInputIdle` (max 60 s) gives the "ready" timestamp for the dashboard.
 
 No step calls `ShellExecute` or uses the `runas` verb → no UAC dialog.
+
+## Logon notifications
+
+A session-0 service cannot show anything on the user's desktop. `LogonOrchestrator` calls `ILogonNotifier`
+(`SessionUserNotifier`) when a session's plan starts (`started <count>`), for every launch that failed
+(`failed <name> <error>`, including tasks blocked by the safety check) and when the task list is unusable
+(`task-list-unusable`). The notifier starts `<install>\StartAsAdmin.exe --notify …` (the app next to the `service\`
+folder) with `WTSQueryUserToken(N)`, **not elevated**, and does not wait for it. Arguments are built by
+`LogonNotification.ToArguments` + `CommandLineQuoting.Join` and parsed back by `LogonNotification.Parse`.
+
+The app (`App.OnStartup` → `LogonNotificationMode`) opens no window: it reads the user's settings (`NotifyAtLogon`,
+default on; failures are always shown), waits for the taskbar (`ShellTray`, max 2 min: at logon it may not exist yet,
+and an icon added before it is lost), shows a WinForms `NotifyIcon` balloon (a toast on Windows 10/11) in the user's
+language, and exits when the balloon closes (max 30 s; removing the icon removes the notification). Clicking it opens
+the app. Notification failures are only logged; they never affect the launches.

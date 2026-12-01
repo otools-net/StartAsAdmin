@@ -32,6 +32,9 @@ internal static partial class NativeMethods
     [LibraryImport(User32, SetLastError = true)]
     internal static partial uint WaitForInputIdle(SafeProcessHandle process, uint milliseconds);
 
+    [LibraryImport(User32, EntryPoint = "FindWindowW", StringMarshalling = StringMarshalling.Utf16)]
+    internal static partial IntPtr FindWindow(string? className, string? windowName);
+
     // ---- Logon & tokens ----------------------------------------------------------------------
 
     [LibraryImport(Advapi32, EntryPoint = "LogonUserW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]

@@ -2,18 +2,21 @@ using System.Collections.Concurrent;
 using Microsoft.Extensions.Logging;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
 using Otools.Net.StartAsAdmin.Core.Models;
+using Otools.Net.StartAsAdmin.Core.Notifications;
 using Otools.Net.StartAsAdmin.Core.Scheduling;
 
 namespace Otools.Net.StartAsAdmin.Infrastructure.Orchestration;
 
 /// <summary>
 /// Reacts to logon/logoff: waits each task's delay (measured from logon), starts it and records the
-/// timings. Each session is handled once until it logs off.
+/// timings. Each session is handled once until it logs off. The user is notified that StartAsAdmin is running
+/// and about every program that did not start.
 /// </summary>
 public sealed partial class LogonOrchestrator(
     IManagedTaskRepository repository,
     TaskLaunchCoordinator coordinator,
     ILaunchHistoryStore history,
+    ILogonNotifier notifier,
     TimeProvider timeProvider,
     ILogger<LogonOrchestrator> logger) : IDisposable
 {
@@ -63,10 +66,12 @@ public sealed partial class LogonOrchestrator(
         {
             // A tampered (or unreadable) task list starts nothing; the next service start quarantines it.
             LogTaskListUnusable(ex, context.SessionId);
+            notifier.Notify(context.SessionId, LogonNotification.TaskListUnusable());
             return;
         }
 
         LogPlan(context.SessionId, plan.Count);
+        notifier.Notify(context.SessionId, LogonNotification.Started(plan.Count));
         var launches = new List<Task>(plan.Count);
         try
         {
@@ -100,6 +105,7 @@ public sealed partial class LogonOrchestrator(
         if (!record.Succeeded)
         {
             LogLaunchFailed(task.Name, record.ErrorMessage);
+            notifier.Notify(context.SessionId, LogonNotification.LaunchFailed(task.Name, record.ErrorMessage));
         }
     }
 

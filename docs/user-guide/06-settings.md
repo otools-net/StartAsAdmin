@@ -11,6 +11,13 @@ the Windows display language, or English if StartAsAdmin is not translated into 
 StartAsAdmin offers to restart, because the new language is used from the next start. Messages from the service
 (for example why a task was blocked) follow the language of the app.
 
+## Notification at logon
+
+When the service starts your programs at logon, Windows shows a notification **StartAsAdmin is running** with the
+number of programs it starts, so you know StartAsAdmin is working. Turn **Notification at logon** off if you do not
+want it. A program that **fails to start** is always notified (*Could not start …* with the reason), whatever this
+setting says. Click a notification to open StartAsAdmin. The setting belongs to your Windows account.
+
 ## StartAsAdmin service
 
 Shows whether the service is installed and running. In administrator mode you can:

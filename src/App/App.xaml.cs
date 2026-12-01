@@ -8,6 +8,7 @@ using Otools.Net.StartAsAdmin.App.Resources;
 using Otools.Net.StartAsAdmin.App.Services;
 using Otools.Net.StartAsAdmin.App.Views;
 using Otools.Net.StartAsAdmin.Core;
+using Otools.Net.StartAsAdmin.Core.Notifications;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 using Otools.Net.StartAsAdmin.Infrastructure.Folders;
 using Otools.Net.StartAsAdmin.Infrastructure.Security;
@@ -41,23 +42,32 @@ public partial class App
     }
 
     /// <summary>The language saved in the interactive user's settings (the same file the settings service reads later).</summary>
-    private static string? ReadSavedLanguage(AppArguments arguments)
+    /// <remarks>Not worth failing the start for: without it the app opens in the Windows display language.</remarks>
+    private static string? ReadSavedLanguage(AppArguments arguments) => ReadSavedSettings(arguments)?.Language;
+
+    /// <summary>The interactive user's settings, or null when they cannot be read (the problem is logged).</summary>
+    private static AppSettings? ReadSavedSettings(AppArguments arguments)
     {
         try
         {
             var sid = arguments.InteractiveUserSid ?? CurrentProcessSecurity.CurrentUserSid();
-            return new AppSettingsStore(AppSettingsStore.PathForProfile(UserProfilePaths.GetProfilePath(sid))).Load().Language;
+            return new AppSettingsStore(AppSettingsStore.PathForProfile(UserProfilePaths.GetProfilePath(sid))).Load();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException or InvalidOperationException)
         {
-            // Not worth failing the start for: the app opens in the Windows display language instead.
-            LogError("Could not read the saved UI language", ex);
+            LogError("Could not read the saved settings", ex);
             return null;
         }
     }
 
     private async void OnStartup(object sender, StartupEventArgs e)
     {
+        if (LogonNotification.Parse(e.Args) is { } notification)
+        {
+            await ShowLogonNotificationAsync(notification, AppArguments.Parse(e.Args));
+            return;
+        }
+
         TraceBindingErrorsInDebugBuilds();
         Views.Behaviors.MouseWheelScrollRouter.Register();
         var session = CreateSession(AppArguments.Parse(e.Args));
@@ -104,6 +114,24 @@ public partial class App
             || !services.GetRequiredService<ISettingsService>().Current.FirstRunCompleted)
         {
             mainWindow.OpenFirstRunWizard(resumeAfterElevation: session.StartAction == StartAction.FirstRunWizard);
+        }
+    }
+
+    /// <summary>Started by the service at logon: shows one notification without any window, then exits.</summary>
+    private async Task ShowLogonNotificationAsync(LogonNotification notification, AppArguments arguments)
+    {
+        try
+        {
+            await LogonNotificationMode.RunAsync(notification, ReadSavedSettings(arguments) ?? new AppSettings());
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or IOException or InvalidOperationException or ArgumentException)
+        {
+            // Nobody is watching this process: log instead of showing an error dialog.
+            LogError("Could not show the logon notification", ex);
+        }
+        finally
+        {
+            Shutdown();
         }
     }
 

@@ -191,6 +191,24 @@ public sealed class DashboardAndSettingsViewModelTests
         settings.Received(1).Update(Arg.Any<Func<AppSettings, AppSettings>>());
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Settings_LogonNotification_ShowsAndSavesTheChoice(bool saved)
+    {
+        var current = new AppSettings { NotifyAtLogon = saved };
+        var settings = Substitute.For<ISettingsService>();
+        settings.Current.Returns(_ => current);
+        settings.When(s => s.Update(Arg.Any<Func<AppSettings, AppSettings>>())).Do(call => current = call.Arg<Func<AppSettings, AppSettings>>()(current));
+        var vm = new SettingsViewModel(settings, Substitute.For<IAppThemeService>(), Substitute.For<IServiceInstaller>(), Substitute.For<IServiceUninstaller>(), _service,
+            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), Substitute.For<IElevationService>(), AppTestData.ReadOnlySession);
+        Assert.Equal(saved, vm.NotifyAtLogon);
+
+        vm.NotifyAtLogon = !saved;
+
+        Assert.Equal(!saved, current.NotifyAtLogon);
+    }
+
     [Fact]
     public async Task Settings_Uninstall_Cancelled_ChangesNothing()
     {

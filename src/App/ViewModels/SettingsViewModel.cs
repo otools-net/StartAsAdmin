@@ -11,7 +11,7 @@ using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
 
-/// <summary>Theme, language, service installation, stored accounts and the About card.</summary>
+/// <summary>Theme, language, logon notification, service installation, stored accounts and the About card.</summary>
 public sealed partial class SettingsViewModel : ObservableObject
 {
     private readonly ISettingsService _settings;
@@ -30,6 +30,10 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     private LanguageOption _language;
+
+    /// <summary>Notification when StartAsAdmin starts the programs at logon (failures are always notified).</summary>
+    [ObservableProperty]
+    private bool _notifyAtLogon;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ServiceStateText), nameof(IsServiceInstalled), nameof(IsServiceRunning))]
@@ -71,6 +75,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _elevation = elevation;
         _session = session;
         _theme = settings.Current.Theme;
+        _notifyAtLogon = settings.Current.NotifyAtLogon;
         var savedLanguage = UiLanguages.Find(settings.Current.Language)?.Name;
         _language = Languages.First(option => option.Code == savedLanguage);
         _newAccountName = AccountName.Shorten(settings.Current.DefaultAdminAccount ?? string.Empty);
@@ -274,6 +279,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         _themes.Apply(value);
         _settings.Update(s => s with { Theme = value });
     }
+
+    partial void OnNotifyAtLogonChanged(bool value) => _settings.Update(s => s with { NotifyAtLogon = value });
 
     partial void OnLanguageChanged(LanguageOption value)
     {

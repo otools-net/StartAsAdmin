@@ -2,6 +2,10 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
+    <!-- Only for NotifyIcon (logon notifications, Services/LogonNotificationMode.cs); WPF has no notification-area API. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WFO0003 wants WinForms' DPI API instead of app.manifest; the manifest's DPI settings are for the WPF app. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
     <Description>StartAsAdmin desktop application.</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!--
@@ -27,6 +31,9 @@
     <InternalsVisibleTo Include="Otools.Net.StartAsAdmin.App.Tests" />
     <!-- WPF projects do not import System.IO implicitly (clash with System.Windows.Shapes.Path). -->
     <Using Include="System.IO" />
+    <!-- UseWindowsForms (NotifyIcon only) must not add its global usings: their types clash with WPF's. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
