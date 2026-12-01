@@ -11,3 +11,6 @@ TestResults/
 
 # Agent machine-specific notes (see AGENTS.md)
 agents/local-environment.md
+
+# Node packages of agent tools (npm install --prefix agents/tools/<tool>)
+node_modules/

@@ -67,6 +67,7 @@ non-zero and prints `logs\binding-errors.log` / `app-errors.log` if any binding 
 | Coding standards / Sonar | [agents/conventions/coding-standards.md](agents/conventions/coding-standards.md) |
 | Git workflow | [agents/conventions/git-workflow.md](agents/conventions/git-workflow.md) |
 | Localization (en/es/ru): resources, plurals, user guide, language choice | [agents/conventions/localization.md](agents/conventions/localization.md) |
+| Writing user texts (UI, guide, README) so they read easily: the `user-texts` skill | [.claude/skills/user-texts/SKILL.md](.claude/skills/user-texts/SKILL.md) |
 | Versioning (SemVer from git tags), CI and releases | [agents/conventions/versioning.md](agents/conventions/versioning.md) |
 | Reusable agent tools (screenshots, …) — new tools go here | [agents/tools/](agents/tools/README.md) |
 | Startup sources (registry, folders, tasks) | [agents/domain/startup-sources.md](agents/domain/startup-sources.md) |
