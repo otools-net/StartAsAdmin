@@ -23,17 +23,17 @@ public sealed class LsaInteractiveLogonTests
     [Fact]
     public void LogonBuffer_HoldsTheThreeStringsInsideTheBuffer()
     {
-        using var buffer = KerbInteractiveLogonBuffer.Create("PC", "Master", "secret");
+        using var buffer = KerbInteractiveLogonBuffer.Create("PC", "Admin", "secret");
         var header = buffer.Header;
 
         Assert.Equal(KerbInteractiveLogon, header.MessageType);
         Assert.Equal("PC", KerbInteractiveLogonBuffer.Read(header.LogonDomainName));
-        Assert.Equal("Master", KerbInteractiveLogonBuffer.Read(header.UserName));
+        Assert.Equal("Admin", KerbInteractiveLogonBuffer.Read(header.UserName));
         Assert.Equal("secret", KerbInteractiveLogonBuffer.Read(header.Password));
         AssertInside(buffer, header.LogonDomainName);
         AssertInside(buffer, header.UserName);
         AssertInside(buffer, header.Password);
-        Assert.Equal(Marshal.SizeOf<KERB_INTERACTIVE_LOGON>() + ((2 + 6 + 6) * sizeof(char)), buffer.Length);
+        Assert.Equal(Marshal.SizeOf<KERB_INTERACTIVE_LOGON>() + ((2 + 5 + 6) * sizeof(char)), buffer.Length);
     }
 
     [Fact]

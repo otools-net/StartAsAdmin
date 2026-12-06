@@ -71,13 +71,13 @@ public sealed class DpapiCredentialVaultTests : IDisposable
     [Fact]
     public void TryGetPassword_FindsEntryStoredUnderStaleKey()
     {
-        var accountName = $@"{Environment.MachineName}\Master";
+        var accountName = $@"{Environment.MachineName}\Admin";
         _vault.Save(accountName, "pw");
         RewriteKeys(_ => $@"{Environment.MachineName.ToLowerInvariant()}\legacy-key");
 
         Assert.Equal([accountName], _vault.GetAccountNames());
         Assert.Equal("pw", _vault.TryGetPassword(accountName));
-        Assert.True(_vault.Contains(@".\master"));
+        Assert.True(_vault.Contains(@".\admin"));
     }
 
     [Fact]
