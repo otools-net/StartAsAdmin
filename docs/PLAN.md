@@ -9,7 +9,7 @@ wizard installs the service · agent env file `agents/local-environment.md`.
 Architecture: see [agents/architecture/overview.md](../agents/architecture/overview.md).
 
 Testing rule: every functionality ships with tests (see AGENTS.md rule 8).
-Current status (2026-12-01): **634 tests passing**, Release build **0 warnings**, UI smoke test passing in en, es and ru.
+Current status (2026-12-06): **641 tests passing**, Release build **0 warnings**, UI smoke test passing in en, es and ru.
 
 ## Phase 1 — Scaffold
 - [x] Directory.Build.props, Directory.Packages.props (CPM), global.json, .editorconfig, .gitignore
@@ -129,6 +129,10 @@ Threat: a program running as the standard user wants admin rights by adding or c
 - [ ] Native-speaker review of the Spanish and Russian texts (written by the agent)
 
 ## Verification checklist (manual, by the user)
+- [~] Theme of programs started as another account: with this build's service installed, sign out and in: Core Temp
+      (Admin, elevated) shows the current Windows style, not the classic Windows 98 look; it still runs elevated
+      with no UAC dialog; it keeps the modern style after switching Windows between light and dark
+      (2026-12-06: confirmed by the user with a test run; logon and light/dark switch not checked yet)
 - [x] Logon notifications: with the service installed from this version, sign out and in: *StartAsAdmin is running* with
       the number of programs appears once the taskbar is up; a task pointing to a missing exe shows *Could not start …*
       with the reason; Settings → *Notification at logon* off → only the failure notification appears; clicking a

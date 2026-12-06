@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Security.Principal;
 using Microsoft.Extensions.Logging;
 using Otools.Net.StartAsAdmin.Core.Abstractions;
 using Otools.Net.StartAsAdmin.Core.Localization;
@@ -78,16 +79,39 @@ public sealed partial class InteractiveProcessLauncher(
     {
         RunAsAccount.CurrentUser => TokenOperations.QuerySessionUserToken(sessionId),
         RunAsAccount.LocalSystem => TokenOperations.OpenCurrentProcessToken(SystemTokenAccess),
-        _ => LogonSpecificAccount(task),
+        _ => LogonSpecificAccount(task, sessionId),
     };
 
-    private SafeTokenHandle LogonSpecificAccount(ManagedTask task)
+    /// <summary>
+    /// Logs the account on with the logon SID of the user's session added to the token, so the program can read
+    /// the session's theme (otherwise it draws in the classic style). Falls back to a plain logon if that SID
+    /// cannot be read; the desktop itself is still opened through <see cref="IDesktopAccessProvider"/>.
+    /// </summary>
+    private SafeTokenHandle LogonSpecificAccount(ManagedTask task, int sessionId)
     {
         var accountName = task.AccountName
             ?? throw new InvalidOperationException($"Task '{task.Name}' has no account configured.");
         var password = credentialVault.TryGetPassword(accountName)
             ?? throw new InvalidOperationException(DescribeMissingPassword(accountName));
-        return TokenOperations.LogonAccount(AccountName.Parse(accountName), password);
+        var account = AccountName.Parse(accountName);
+        var sessionLogonSid = TryGetSessionLogonSid(sessionId);
+        return sessionLogonSid is null
+            ? TokenOperations.LogonAccount(account, password)
+            : LsaInteractiveLogon.Logon(account, password, sessionLogonSid);
+    }
+
+    private SecurityIdentifier? TryGetSessionLogonSid(int sessionId)
+    {
+        try
+        {
+            using var sessionUserToken = TokenOperations.QuerySessionUserToken(sessionId);
+            return TokenOperations.GetLogonSid(sessionUserToken);
+        }
+        catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
+        {
+            LogNoSessionLogonSid(ex, sessionId);
+            return null;
+        }
     }
 
     /// <summary>Error text for a missing password; names the lookup key and the stored accounts (never passwords).</summary>
@@ -140,6 +164,9 @@ public sealed partial class InteractiveProcessLauncher(
 
     [LoggerMessage(Level = LogLevel.Information, Message = "Started '{TaskName}' as process {ProcessId} in session {SessionId}.")]
     private partial void LogStarted(string taskName, int processId, int sessionId);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "Could not read the logon SID of session {SessionId}; the program may draw in the classic Windows style.")]
+    private partial void LogNoSessionLogonSid(Exception exception, int sessionId);
 
     [LoggerMessage(Level = LogLevel.Error, Message = "Could not start '{TaskName}'.")]
     private partial void LogFailed(Exception exception, string taskName);

@@ -92,6 +92,37 @@ internal static class TokenOperations
         return identity.User ?? throw new InvalidOperationException("The token has no user SID.");
     }
 
+    /// <summary>The logon SID (S-1-5-5-x-y) of the token's logon session; objects of a session are often shared only with it.</summary>
+    public static SecurityIdentifier GetLogonSid(SafeTokenHandle token)
+    {
+        _ = NativeMethods.GetTokenInformationBuffer(token, TokenLogonSid, IntPtr.Zero, 0, out var length);
+        if (length == 0)
+        {
+            throw new Win32Exception(Marshal.GetLastPInvokeError(), "Could not read the logon SID of the token.");
+        }
+
+        var buffer = Marshal.AllocHGlobal(length);
+        try
+        {
+            if (!NativeMethods.GetTokenInformationBuffer(token, TokenLogonSid, buffer, length, out _))
+            {
+                throw new Win32Exception(Marshal.GetLastPInvokeError(), "Could not read the logon SID of the token.");
+            }
+
+            var groups = Marshal.PtrToStructure<TOKEN_GROUPS_SINGLE>(buffer);
+            if (groups.GroupCount < 1)
+            {
+                throw new InvalidOperationException("The token has no logon SID.");
+            }
+
+            return new SecurityIdentifier(groups.Sid);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(buffer);
+        }
+    }
+
     [SuppressMessage("Reliability", "S3869", Justification = "WindowsIdentity only accepts a raw token handle; it duplicates the handle, and the SafeHandle stays alive for the whole call.")]
     private static WindowsIdentity CreateIdentity(SafeTokenHandle token) => new(token.DangerousGetHandle());
 
