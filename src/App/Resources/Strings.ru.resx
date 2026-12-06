@@ -327,4 +327,14 @@
   <data name="Notify_TaskListUnusableText" xml:space="preserve"><value>Не удалось прочитать список задач. Откройте StartAsAdmin, чтобы узнать подробности.</value></data>
   <data name="Settings_NotifyAtLogon" xml:space="preserve"><value>Уведомление при входе</value></data>
   <data name="Settings_NotifyAtLogonDescription" xml:space="preserve"><value>Показывает уведомление, когда StartAsAdmin запускает ваши программы при входе, чтобы вы знали, что она работает. О программе, которую не удалось запустить, уведомление показывается всегда.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Сворачивать в область уведомлений</value></data>
+  <data name="Settings_MinimizeToTrayDescription" xml:space="preserve"><value>Когда вы сворачиваете StartAsAdmin, окно скрывается, а значок программы появляется в области уведомлений рядом с часами. Щёлкните значок, чтобы снова открыть окно.</value></data>
+  <data name="Settings_CloseToTray" xml:space="preserve"><value>Закрывать в область уведомлений</value></data>
+  <data name="Settings_CloseToTrayDescription" xml:space="preserve"><value>Когда вы закрываете окно, StartAsAdmin продолжает работать в области уведомлений. Чтобы выйти из программы, щёлкните её значок правой кнопкой мыши и выберите «Выход».</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Открыть StartAsAdmin</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Выход</value></data>
+  <data name="Tray_StillRunningTitle" xml:space="preserve"><value>StartAsAdmin продолжает работать</value></data>
+  <data name="Tray_StillRunningMessage" xml:space="preserve"><value>Значок программы находится в области уведомлений. Щёлкните его, чтобы открыть окно. Чтобы выйти, щёлкните значок правой кнопкой мыши и выберите «Выход».</value></data>
+  <data name="App_AlreadyRunningTitle" xml:space="preserve"><value>StartAsAdmin уже работает</value></data>
+  <data name="App_AlreadyRunningMessage" xml:space="preserve"><value>Уже открыта другая копия StartAsAdmin, и эта копия не может показать её окно. Найдите значок StartAsAdmin в области уведомлений рядом с часами или её окно на панели задач.</value></data>
 </root>

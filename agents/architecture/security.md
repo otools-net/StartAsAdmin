@@ -46,5 +46,10 @@ The service runs as **LocalSystem** and can start any program as an administrato
    elevated, never SYSTEM), and only the copy next to its own folder in Program Files. Task names and error texts are
    passed as quoted arguments (`CommandLineQuoting`), shortened, and only displayed; the process gains nothing the
    user does not already have.
-10. **Audit** — every SaveTask/DeleteTask is logged (Warning, events 2001/2002) with the caller and what changed;
+10. **One app copy per session** — `AppInstanceChannel` creates the event `Local\Otools.net.StartAsAdmin.App` with full
+   access for its creator and only signal/wait for the signed-in user, so a standard copy can wake an administrator
+   copy. The signal only shows the window; it carries no data and changes nothing. A standard user could create the
+   name first to keep the administrator copy from opening: an administrator copy therefore gives way only when another
+   process in the session is the StartAsAdmin app exe (version info), and otherwise opens without the signal.
+11. **Audit** — every SaveTask/DeleteTask is logged (Warning, events 2001/2002) with the caller and what changed;
    tasks carry `LastChangedBy`/`LastChangedAt`, shown on the Managed tasks page.

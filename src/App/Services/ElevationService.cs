@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
-using System.Windows;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 using Otools.Net.StartAsAdmin.Infrastructure.Security;
 
@@ -36,7 +35,7 @@ public sealed class ElevationService(AppSession session, IServiceInstaller insta
             return false;
         }
 
-        Application.Current.Shutdown();
+        AppLifetime.Shutdown();
         return true;
     }
 
@@ -50,7 +49,7 @@ public sealed class ElevationService(AppSession session, IServiceInstaller insta
         // The new language, not the current one: an explicit --language would override "same as Windows".
         AddRestartArguments(startInfo, startAction, language);
         Process.Start(startInfo);
-        Application.Current.Shutdown();
+        AppLifetime.Shutdown();
     }
 
     private void AddRestartArguments(ProcessStartInfo startInfo, StartAction startAction, string? language)

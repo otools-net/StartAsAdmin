@@ -218,3 +218,11 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
   `SnackbarPresenter.Resources`. The appearance brushes come from *template* triggers, which win over style
   setters but lose to *style* triggers, so a custom-coloured button sets its brushes in a style trigger
   (see `ElevateButton` in `App.xaml`).
+- **`EventWaitHandleAcl.TryOpenExisting` returns false when the name belongs to another kind of object** (a mutex,
+  for example), while `EventWaitHandleAcl.Create` throws `WaitHandleCannotBeOpenedException`. `AppInstanceChannel`
+  treats both as "no usable copy there", so a squatted name never keeps the app from opening.
+- **`Window.Closing` is also raised during `Application.Shutdown()`** (cancelling it is ignored then). A window that
+  hides in the notification area on close would still hide, show its icon and its hint for a moment before the app
+  exits. So every planned exit goes through `AppLifetime.Shutdown()` (restart elevated, language restart, smoke test,
+  screenshots), Windows sign-out marks it in `App.OnSessionEnding`, and `MainWindow.OnClosing` checks
+  `AppLifetime.IsExiting` first. A new `Application.Current.Shutdown()` call must use `AppLifetime.Shutdown()` instead.

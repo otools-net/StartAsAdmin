@@ -20,6 +20,9 @@ public partial class App
 {
     private IHost? _host;
 
+    /// <summary>The signal that later starts of the app use to bring this window forward (null when not owned).</summary>
+    private IAppInstanceListener? _instanceListener;
+
     /// <summary>
     /// Chooses the UI language here, at the root of the UI thread, before any window exists. Set inside the async
     /// Startup handler it would only apply to that handler's own async flow: bindings, converters and commands
@@ -70,7 +73,14 @@ public partial class App
 
         TraceBindingErrorsInDebugBuilds();
         Views.Behaviors.MouseWheelScrollRouter.Register();
-        var session = CreateSession(AppArguments.Parse(e.Args));
+        var arguments = AppArguments.Parse(e.Args);
+        var session = CreateSession(arguments);
+        if (!IsDiagnosticRun(e.Args) && !await ClaimSingleInstanceAsync(arguments, session))
+        {
+            AppLifetime.Shutdown();
+            return;
+        }
+
         var builder = Host.CreateApplicationBuilder();
 #if DEBUG
         var screenshotFolder = Diagnostics.ScreenshotRunner.GetOutputFolder(e.Args);
@@ -94,6 +104,7 @@ public partial class App
         var mainWindow = services.GetRequiredService<MainWindow>();
         MainWindow = mainWindow;
         mainWindow.Show();
+        _instanceListener?.Listen(() => mainWindow.Dispatcher.BeginInvoke(mainWindow.BringToFront));
         services.GetRequiredService<IAppThemeService>().Apply(services.GetRequiredService<ISettingsService>().Current.Theme);
 
 #if DEBUG
@@ -117,6 +128,40 @@ public partial class App
         }
     }
 
+    /// <summary>
+    /// One window per session: when another copy runs, it is asked to show its window and this copy exits. Returns
+    /// false when this copy must exit.
+    /// </summary>
+    private async Task<bool> ClaimSingleInstanceAsync(AppArguments arguments, AppSession session)
+    {
+        var channel = new AppInstanceChannel(AppInstanceChannel.DefaultName, new SecurityIdentifier(session.InteractiveUserSid));
+        // The restart arguments always carry the signed-in user's SID; a normal start has none.
+        var claim = await SingleInstanceGate.ClaimAsync(
+            channel, arguments.InteractiveUserSid is not null, session.IsElevated, SingleInstanceGate.RestartWait, SingleInstanceGate.PollInterval);
+        switch (claim.Decision)
+        {
+            case InstanceDecision.Run:
+                _instanceListener = claim.Listener;
+                return true;
+            case InstanceDecision.OtherCopyUnreachable:
+                System.Windows.MessageBox.Show(Strings.App_AlreadyRunningMessage, Strings.App_AlreadyRunningTitle, MessageBoxButton.OK, MessageBoxImage.Information);
+                return false;
+            default:
+                return false;
+        }
+    }
+
+    /// <summary>Debug smoke test and screenshots run beside a normal copy and must neither wait for it nor bring it forward.</summary>
+    private static bool IsDiagnosticRun(IReadOnlyList<string> args)
+    {
+#if DEBUG
+        return Diagnostics.SmokeTestRunner.IsRequested(args) || Diagnostics.ScreenshotRunner.GetOutputFolder(args) is not null;
+#else
+        _ = args;
+        return false;
+#endif
+    }
+
     /// <summary>Started by the service at logon: shows one notification without any window, then exits.</summary>
     private async Task ShowLogonNotificationAsync(LogonNotification notification, AppArguments arguments)
     {
@@ -135,8 +180,12 @@ public partial class App
         }
     }
 
+    /// <summary>Windows signs out or shuts down: the main window must close, not hide in the notification area.</summary>
+    private void OnSessionEnding(object sender, SessionEndingCancelEventArgs e) => AppLifetime.MarkExiting();
+
     private async void OnExit(object sender, ExitEventArgs e)
     {
+        _instanceListener?.Dispose();
         if (_host is not null)
         {
             await _host.StopAsync(TimeSpan.FromSeconds(2));

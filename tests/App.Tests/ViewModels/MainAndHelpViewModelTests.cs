@@ -44,6 +44,16 @@ public sealed class MainAndHelpViewModelTests
     }
 
     [Fact]
+    public void Main_TitleShowsTheVersionThatIsRunning()
+    {
+        var vm = new MainWindowViewModel(AppTestData.ReadOnlySession, Substitute.For<IElevationService>(), Substitute.For<IServiceInstaller>(),
+            Substitute.For<ISettingsService>(), Substitute.For<IWizardService>(), Substitute.For<INotificationService>());
+
+        Assert.Equal("StartAsAdmin " + Core.ProductVersion.Of(typeof(MainWindowViewModel).Assembly), vm.WindowTitle);
+        Assert.Matches(@"^StartAsAdmin \d+\.\d+\.\d+", vm.WindowTitle);
+    }
+
+    [Fact]
     public void Main_ReadOnlyModeExplainsHowToEdit()
     {
         var vm = new MainWindowViewModel(AppTestData.ReadOnlySession, Substitute.For<IElevationService>(), Substitute.For<IServiceInstaller>(),

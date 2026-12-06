@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Windows;
 using Otools.Net.StartAsAdmin.Core.Notifications;
 using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 using Forms = System.Windows.Forms;
@@ -24,8 +23,6 @@ internal static class LogonNotificationMode
     /// <summary>Removing the icon also removes the notification, so the process waits until it was closed (or this time).</summary>
     private static readonly TimeSpan MaxLifetime = TimeSpan.FromSeconds(30);
 
-    private const string IconResource = "/Assets/StartAsAdmin.ico";
-
     public static async Task RunAsync(LogonNotification notification, AppSettings settings)
     {
         var content = LogonNotificationContent.Create(notification, settings);
@@ -46,7 +43,7 @@ internal static class LogonNotificationMode
     private static async Task ShowAsync(LogonNotificationContent content)
     {
         var finished = new TaskCompletionSource();
-        using var icon = LoadIcon();
+        using var icon = AppIcon.LoadSmall();
         using var notifyIcon = new Forms.NotifyIcon();
         notifyIcon.Icon = icon;
         notifyIcon.Text = "StartAsAdmin";
@@ -58,12 +55,6 @@ internal static class LogonNotificationMode
 
         await Task.WhenAny(finished.Task, Task.Delay(MaxLifetime));
         notifyIcon.Visible = false;
-    }
-
-    private static System.Drawing.Icon LoadIcon()
-    {
-        using var stream = Application.GetResourceStream(new Uri(IconResource, UriKind.Relative)).Stream;
-        return new System.Drawing.Icon(stream, Forms.SystemInformation.SmallIconSize);
     }
 
     private static void OpenAppAndFinish(TaskCompletionSource finished)

@@ -44,7 +44,7 @@ internal static class SmokeTestRunner
             services.GetRequiredService<ISettingsService>(),
             session));
 
-        Application.Current.Shutdown();
+        AppLifetime.Shutdown();
     }
 
     private static async Task RenderWizardAsync(WizardViewModel wizard)

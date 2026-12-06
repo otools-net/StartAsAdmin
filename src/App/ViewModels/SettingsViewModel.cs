@@ -11,7 +11,7 @@ using Otools.Net.StartAsAdmin.Infrastructure.Desktop;
 
 namespace Otools.Net.StartAsAdmin.App.ViewModels;
 
-/// <summary>Theme, language, logon notification, service installation, stored accounts and the About card.</summary>
+/// <summary>Theme, language, logon notification, notification area, service installation, stored accounts and the About card.</summary>
 public sealed partial class SettingsViewModel : ObservableObject
 {
     private readonly ISettingsService _settings;
@@ -34,6 +34,14 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>Notification when StartAsAdmin starts the programs at logon (failures are always notified).</summary>
     [ObservableProperty]
     private bool _notifyAtLogon;
+
+    /// <summary>Minimizing hides the window in the notification area.</summary>
+    [ObservableProperty]
+    private bool _minimizeToTray;
+
+    /// <summary>Closing the window keeps StartAsAdmin running in the notification area.</summary>
+    [ObservableProperty]
+    private bool _closeToTray;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ServiceStateText), nameof(IsServiceInstalled), nameof(IsServiceRunning))]
@@ -76,6 +84,8 @@ public sealed partial class SettingsViewModel : ObservableObject
         _session = session;
         _theme = settings.Current.Theme;
         _notifyAtLogon = settings.Current.NotifyAtLogon;
+        _minimizeToTray = settings.Current.MinimizeToTray;
+        _closeToTray = settings.Current.CloseToTray;
         var savedLanguage = UiLanguages.Find(settings.Current.Language)?.Name;
         _language = Languages.First(option => option.Code == savedLanguage);
         _newAccountName = AccountName.Shorten(settings.Current.DefaultAdminAccount ?? string.Empty);
@@ -281,6 +291,10 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     partial void OnNotifyAtLogonChanged(bool value) => _settings.Update(s => s with { NotifyAtLogon = value });
+
+    partial void OnMinimizeToTrayChanged(bool value) => _settings.Update(s => s with { MinimizeToTray = value });
+
+    partial void OnCloseToTrayChanged(bool value) => _settings.Update(s => s with { CloseToTray = value });
 
     partial void OnLanguageChanged(LanguageOption value)
     {

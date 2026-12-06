@@ -17,6 +17,7 @@ public sealed class DesktopSupportTests : IDisposable
         var settings = new AppSettings
         {
             Theme = AppThemePreference.Dark, FirstRunCompleted = true, DefaultAdminAccount = ".\\Admin", Language = "ru", NotifyAtLogon = false,
+            MinimizeToTray = false, CloseToTray = false,
         };
 
         store.Save(settings);
@@ -36,6 +37,15 @@ public sealed class DesktopSupportTests : IDisposable
 
         Assert.True(settings.FirstRunCompleted);
         Assert.True(settings.NotifyAtLogon);
+        Assert.True(settings.MinimizeToTray);
+        Assert.True(settings.CloseToTray);
+    }
+
+    [Fact]
+    public void Settings_NotificationAreaOptionsAreOnByDefault()
+    {
+        Assert.True(new AppSettings().MinimizeToTray);
+        Assert.True(new AppSettings().CloseToTray);
     }
 
     [Fact]

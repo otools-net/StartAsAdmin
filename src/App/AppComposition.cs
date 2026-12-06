@@ -66,6 +66,8 @@ public static class AppComposition
         services.AddSingleton<IWizardService, WizardService>();
         services.AddSingleton<INavigationViewPageProvider, NavigationPageProvider>();
         services.AddSingleton<HelpNavigator>();
+        services.AddSingleton<ITrayIcon, NotifyTrayIcon>();
+        services.AddSingleton<TrayBehavior>();
     }
 
     private static void AddViewsAndViewModels(IServiceCollection services)

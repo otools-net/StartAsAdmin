@@ -20,6 +20,21 @@ notification says how many programs the service starts, so you know that StartAs
 notification, whatever this setting says. That notification says *Could not start …* and gives the reason. Click a
 notification to open StartAsAdmin. Each Windows account has its own value of this setting.
 
+## Notification area
+
+StartAsAdmin can wait in the notification area, next to the clock, instead of in the taskbar:
+
+- **Minimize to the notification area**: when you minimize the window, it disappears from the taskbar, and the
+  StartAsAdmin icon appears in the notification area.
+- **Close to the notification area**: when you close the window, StartAsAdmin keeps running in the notification
+  area. The first time that this happens, a notification tells you so.
+
+Click the icon to open the window again. To quit StartAsAdmin, right-click the icon and choose **Exit**. Both
+settings are on when you start using StartAsAdmin. Turn them off if you want the window buttons to minimize and close
+the window as usual. If you start StartAsAdmin again while it is running, the open window comes to the front instead
+of a second window opening. Your programs start at logon whether StartAsAdmin is open or not, because the service starts
+them. Each Windows account has its own values of these settings.
+
 ## StartAsAdmin service
 
 This section shows whether the service is installed and running. In administrator mode, you can use these
@@ -58,5 +73,6 @@ If you remove an account, the tasks that use it fail until you add the account a
 
 ## About
 
-This section shows the version that you are running and a short description of StartAsAdmin. StartAsAdmin is
+This section shows the version that you are running and a short description of StartAsAdmin. The title bar of
+the window shows the version too. StartAsAdmin is
 part of Otools.net. StartAsAdmin never goes online.

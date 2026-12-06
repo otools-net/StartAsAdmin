@@ -60,7 +60,7 @@ internal static class ScreenshotRunner
             await CaptureWizardsAsync(services, folder, suffix);
         }
 
-        Application.Current.Shutdown();
+        AppLifetime.Shutdown();
     }
 
     private static async Task CapturePagesAsync(MainWindow mainWindow, string folder, string suffix)
