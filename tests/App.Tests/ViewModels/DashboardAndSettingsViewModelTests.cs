@@ -129,11 +129,11 @@ public sealed class DashboardAndSettingsViewModelTests
     public async Task Settings_WithAccounts_HidesTheFormUntilAddAccount()
     {
         var (vm, _, _) = CreateSettings(ServiceState.Running);
-        _service.GetCredentialAccountsAsync().Returns([$"{Environment.MachineName}\\Master", "CONTOSO\\jane"]);
+        _service.GetCredentialAccountsAsync().Returns([$"{Environment.MachineName}\\Admin", "CONTOSO\\jane"]);
 
         await vm.LoadAsync();
 
-        Assert.Equal(["Master", "CONTOSO\\jane"], vm.Accounts);
+        Assert.Equal(["Admin", "CONTOSO\\jane"], vm.Accounts);
         Assert.False(vm.IsAccountFormVisible);
 
         vm.AddAccountCommand.Execute(null);
@@ -150,17 +150,17 @@ public sealed class DashboardAndSettingsViewModelTests
     public async Task Settings_ChangePassword_OpensTheFormForThatAccount_AndSavingClosesIt()
     {
         var (vm, _, _) = CreateSettings(ServiceState.Running);
-        _service.GetCredentialAccountsAsync().Returns(["Master"]);
+        _service.GetCredentialAccountsAsync().Returns(["Admin"]);
         await vm.LoadAsync();
 
-        vm.ChangePasswordCommand.Execute("Master");
+        vm.ChangePasswordCommand.Execute("Admin");
         Assert.True(vm.IsAccountFormVisible);
-        Assert.Equal("Master", vm.NewAccountName);
+        Assert.Equal("Admin", vm.NewAccountName);
 
         vm.NewAccountPassword = "new";
         await vm.SaveAccountCommand.ExecuteAsync(null);
 
-        await _service.Received(1).SetCredentialAsync("Master", "new");
+        await _service.Received(1).SetCredentialAsync("Admin", "new");
         Assert.False(vm.IsAccountFormVisible);
     }
 
@@ -207,6 +207,28 @@ public sealed class DashboardAndSettingsViewModelTests
         vm.NotifyAtLogon = !saved;
 
         Assert.Equal(!saved, current.NotifyAtLogon);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void Settings_NotificationArea_ShowsAndSavesBothChoices(bool saved)
+    {
+        var current = new AppSettings { MinimizeToTray = saved, CloseToTray = saved };
+        var settings = Substitute.For<ISettingsService>();
+        settings.Current.Returns(_ => current);
+        settings.When(s => s.Update(Arg.Any<Func<AppSettings, AppSettings>>())).Do(call => current = call.Arg<Func<AppSettings, AppSettings>>()(current));
+        var vm = new SettingsViewModel(settings, Substitute.For<IAppThemeService>(), Substitute.For<IServiceInstaller>(), Substitute.For<IServiceUninstaller>(), _service,
+            Substitute.For<IDialogService>(), Substitute.For<INotificationService>(), Substitute.For<IWizardService>(), Substitute.For<IElevationService>(), AppTestData.ReadOnlySession);
+        Assert.Equal(saved, vm.MinimizeToTray);
+        Assert.Equal(saved, vm.CloseToTray);
+
+        vm.MinimizeToTray = !saved;
+        Assert.Equal(!saved, current.MinimizeToTray);
+        Assert.Equal(saved, current.CloseToTray);
+
+        vm.CloseToTray = !saved;
+        Assert.Equal(!saved, current.CloseToTray);
     }
 
     [Fact]

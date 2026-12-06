@@ -327,4 +327,14 @@
   <data name="Notify_TaskListUnusableText" xml:space="preserve"><value>The task list could not be read. Open StartAsAdmin to see the details.</value></data>
   <data name="Settings_NotifyAtLogon" xml:space="preserve"><value>Notification at logon</value></data>
   <data name="Settings_NotifyAtLogonDescription" xml:space="preserve"><value>Shows a notification when StartAsAdmin starts your programs at logon, so you know that it is running. You are always notified when a program fails to start.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimize to the notification area</value></data>
+  <data name="Settings_MinimizeToTrayDescription" xml:space="preserve"><value>When you minimize StartAsAdmin, its window is hidden and its icon appears in the notification area, next to the clock. Click the icon to open the window again.</value></data>
+  <data name="Settings_CloseToTray" xml:space="preserve"><value>Close to the notification area</value></data>
+  <data name="Settings_CloseToTrayDescription" xml:space="preserve"><value>When you close the window, StartAsAdmin keeps running in the notification area. To quit it, right-click its icon and choose Exit.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Open StartAsAdmin</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Tray_StillRunningTitle" xml:space="preserve"><value>StartAsAdmin is still running</value></data>
+  <data name="Tray_StillRunningMessage" xml:space="preserve"><value>Its icon is in the notification area. Click the icon to open the window. To quit, right-click the icon and choose Exit.</value></data>
+  <data name="App_AlreadyRunningTitle" xml:space="preserve"><value>StartAsAdmin is already running</value></data>
+  <data name="App_AlreadyRunningMessage" xml:space="preserve"><value>Another copy of StartAsAdmin is already open, and this copy cannot bring its window forward. Look for the StartAsAdmin icon in the notification area, next to the clock, or for its window in the taskbar.</value></data>
 </root>

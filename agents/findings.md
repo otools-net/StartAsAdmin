@@ -3,6 +3,15 @@
 Add an entry whenever something cost you time. Newest at the top. Machine-specific facts go to
 `agents/local-environment.md` instead.
 
+## Launching as another account (theme)
+- **A program started with another account's token in the user's session draws in the classic (Windows 98) style.**
+  The session's theme section `\Sessions\N\Windows\ThemeSection` grants read access only to the session user's
+  logon SID (S-1-5-5-x-y), SYSTEM, DWM and app containers. A `LogonUser` token has its own logon SID, so uxtheme
+  cannot map the section and turns visual styles off. Fix: log on with `LsaLogonUser` and pass the session's logon
+  SID in `LocalGroups` (needs SeTcbPrivilege), as seclogon ("Run as") does. An ACE on the section instead would be
+  lost whenever the themes service recreates it. The elevated linked token (`TokenLinkedToken`) keeps the added
+  group: verified with Core Temp started as Admin, elevated, 2026-12-06.
+
 ## Hardening (.NET runtime / event log)
 - **`[SuppressMessage]` does not silence obsoletion warnings** (SYSLIB0057 on `X509Certificate.CreateFromSignedFile`).
   To read an Authenticode signer without obsolete APIs: `WinVerifyTrust` with `WTD_STATEACTION_VERIFY` →
@@ -209,3 +218,11 @@ Add an entry whenever something cost you time. Newest at the top. Machine-specif
   `SnackbarPresenter.Resources`. The appearance brushes come from *template* triggers, which win over style
   setters but lose to *style* triggers, so a custom-coloured button sets its brushes in a style trigger
   (see `ElevateButton` in `App.xaml`).
+- **`EventWaitHandleAcl.TryOpenExisting` returns false when the name belongs to another kind of object** (a mutex,
+  for example), while `EventWaitHandleAcl.Create` throws `WaitHandleCannotBeOpenedException`. `AppInstanceChannel`
+  treats both as "no usable copy there", so a squatted name never keeps the app from opening.
+- **`Window.Closing` is also raised during `Application.Shutdown()`** (cancelling it is ignored then). A window that
+  hides in the notification area on close would still hide, show its icon and its hint for a moment before the app
+  exits. So every planned exit goes through `AppLifetime.Shutdown()` (restart elevated, language restart, smoke test,
+  screenshots), Windows sign-out marks it in `App.OnSessionEnding`, and `MainWindow.OnClosing` checks
+  `AppLifetime.IsExiting` first. A new `Application.Current.Shutdown()` call must use `AppLifetime.Shutdown()` instead.

@@ -8,7 +8,12 @@ Code: `Infrastructure/Launching/InteractiveProcessLauncher.cs`, `Infrastructure/
 2. `LogonOrchestrator` takes enabled Service-mode tasks ordered by `Order`, waits each task's `Delay`
    (measured from logon), then calls the launcher.
 3. Token acquisition by `RunAs`:
-   - `SpecificAccount`: `LogonUser(LOGON32_LOGON_INTERACTIVE)` with the DPAPI-stored password.
+   - `SpecificAccount`: `LsaLogonUser` (interactive, Negotiate package; `LsaInteractiveLogon`) with the DPAPI-stored
+     password, adding the **logon SID of session N's user** (`WTSQueryUserToken(N)` → `TokenLogonSid`) to the token
+     as `LocalGroups`, as Windows' own "Run as" (seclogon) does. Session objects shared only with that logon SID,
+     above all `\Sessions\N\Windows\ThemeSection`, then open for the program; without it the program cannot read
+     the theme and draws in the classic Windows style. If that SID cannot be read, it falls back to
+     `LogonUser(LOGON32_LOGON_INTERACTIVE)` and logs a warning.
      If elevated is requested and `TokenElevationType == Limited`, take `TokenLinkedToken`
      (a SYSTEM caller with SeTcbPrivilege gets a usable primary token back).
    - `CurrentUser`: `WTSQueryUserToken(N)`; elevated only possible if that user is an admin.

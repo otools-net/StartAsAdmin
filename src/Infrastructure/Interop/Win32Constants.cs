@@ -7,6 +7,14 @@ internal static class Win32Constants
     public const int LOGON32_LOGON_INTERACTIVE = 2;
     public const int LOGON32_PROVIDER_DEFAULT = 0;
 
+    // LsaLogonUser
+    public const int SECURITY_LOGON_TYPE_INTERACTIVE = 2;
+    public const int KerbInteractiveLogon = 2;
+    public const uint SE_GROUP_MANDATORY = 0x00000001;
+    public const uint SE_GROUP_ENABLED_BY_DEFAULT = 0x00000002;
+    public const uint SE_GROUP_ENABLED = 0x00000004;
+    public const uint SE_GROUP_LOGON_ID = 0xC0000000;
+
     // Token access rights
     public const uint TOKEN_ASSIGN_PRIMARY = 0x0001;
     public const uint TOKEN_DUPLICATE = 0x0002;
@@ -20,6 +28,7 @@ internal static class Win32Constants
     public const int TokenSessionId = 12;
     public const int TokenElevationType = 18;
     public const int TokenLinkedToken = 19;
+    public const int TokenLogonSid = 28;
 
     // TOKEN_ELEVATION_TYPE
     public const int TokenElevationTypeDefault = 1;

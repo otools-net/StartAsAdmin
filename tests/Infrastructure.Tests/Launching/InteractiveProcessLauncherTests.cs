@@ -13,7 +13,7 @@ public sealed class InteractiveProcessLauncherTests
         Name = "Core Temp",
         ExecutablePath = @"C:\Program Files\Core Temp\Core Temp.exe",
         RunAs = RunAsAccount.SpecificAccount,
-        AccountName = @"PC\Master",
+        AccountName = @"PC\Admin",
         RunElevated = true,
     };
 
@@ -29,7 +29,7 @@ public sealed class InteractiveProcessLauncherTests
         var record = await CreateLauncher(vault).LaunchAsync(Task, Context, CancellationToken.None);
 
         Assert.False(record.Succeeded);
-        Assert.Contains(@"'PC\Master', which StartAsAdmin looked up as PC\MASTER.", record.ErrorMessage, StringComparison.Ordinal);
+        Assert.Contains(@"'PC\Admin', which StartAsAdmin looked up as PC\ADMIN.", record.ErrorMessage, StringComparison.Ordinal);
         Assert.Contains(@"Stored accounts: '.\Admin' (.\ADMIN)", record.ErrorMessage, StringComparison.Ordinal);
     }
 

@@ -19,6 +19,21 @@ al iniciar sesión** si no la quiere. Si un programa **no se puede iniciar**, si
 iniciar …* con el motivo), sea cual sea esta opción. Haga clic en una notificación para abrir StartAsAdmin. La opción
 es de su cuenta de Windows.
 
+## Área de notificación
+
+StartAsAdmin puede esperar en el área de notificación, junto al reloj, en lugar de en la barra de tareas:
+
+- **Minimizar al área de notificación**: al minimizar la ventana, desaparece de la barra de tareas y el icono de
+  StartAsAdmin aparece en el área de notificación.
+- **Cerrar al área de notificación**: al cerrar la ventana, StartAsAdmin sigue en ejecución en el área de
+  notificación. La primera vez, una notificación se lo indica.
+
+Haga clic en el icono para volver a abrir la ventana. Para salir de StartAsAdmin, haga clic con el botón derecho en
+el icono y elija **Salir**. Las dos opciones están activadas al empezar a usar StartAsAdmin. Desactívelas si quiere
+que los botones de la ventana la minimicen y la cierren como siempre. Si vuelve a iniciar StartAsAdmin mientras está
+en ejecución, se muestra la ventana abierta en lugar de abrirse una segunda. Sus programas se inician al iniciar sesión
+aunque StartAsAdmin no esté abierto, porque los inicia el servicio. Estas opciones son de su cuenta de Windows.
+
 ## Servicio de StartAsAdmin
 
 Muestra si el servicio está instalado y en ejecución. En modo administrador puede:
@@ -56,5 +71,6 @@ Si quita una cuenta, las tareas que la usan fallarán hasta que se vuelva a aña
 
 ## Acerca de
 
-Muestra la versión que está usando y una breve descripción de StartAsAdmin. StartAsAdmin forma parte de
+Muestra la versión que está usando y una breve descripción de StartAsAdmin. La barra de título de la ventana
+también muestra la versión. StartAsAdmin forma parte de
 Otools.net. Nunca se conecta a internet.

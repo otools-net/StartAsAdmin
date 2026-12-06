@@ -68,6 +68,27 @@
         <ui:ToggleSwitch AutomationProperties.Name="{x:Static res:Strings.Settings_NotifyAtLogon}" IsChecked="{Binding NotifyAtLogon}" />
       </ui:CardControl>
 
+      <!--  Notification area (tray)  -->
+      <ui:CardControl Margin="{StaticResource SectionSpacing}" Icon="{ui:SymbolIcon ArrowMinimize24}">
+        <ui:CardControl.Header>
+          <StackPanel>
+            <TextBlock FontWeight="SemiBold" Text="{x:Static res:Strings.Settings_MinimizeToTray}" />
+            <TextBlock Style="{StaticResource Caption}" Text="{x:Static res:Strings.Settings_MinimizeToTrayDescription}" />
+          </StackPanel>
+        </ui:CardControl.Header>
+        <ui:ToggleSwitch AutomationProperties.Name="{x:Static res:Strings.Settings_MinimizeToTray}" IsChecked="{Binding MinimizeToTray}" />
+      </ui:CardControl>
+
+      <ui:CardControl Margin="{StaticResource SectionSpacing}" Icon="{ui:SymbolIcon Dismiss24}">
+        <ui:CardControl.Header>
+          <StackPanel>
+            <TextBlock FontWeight="SemiBold" Text="{x:Static res:Strings.Settings_CloseToTray}" />
+            <TextBlock Style="{StaticResource Caption}" Text="{x:Static res:Strings.Settings_CloseToTrayDescription}" />
+          </StackPanel>
+        </ui:CardControl.Header>
+        <ui:ToggleSwitch AutomationProperties.Name="{x:Static res:Strings.Settings_CloseToTray}" IsChecked="{Binding CloseToTray}" />
+      </ui:CardControl>
+
       <!--  Service  -->
       <ui:Card Margin="{StaticResource SectionSpacing}">
         <StackPanel>

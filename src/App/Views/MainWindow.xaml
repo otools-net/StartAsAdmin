@@ -8,7 +8,7 @@
     xmlns:pages="clr-namespace:Otools.Net.StartAsAdmin.App.Views.Pages"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:vm="clr-namespace:Otools.Net.StartAsAdmin.App.ViewModels"
-    Title="StartAsAdmin"
+    Title="{Binding WindowTitle}"
     Icon="pack://application:,,,/Assets/StartAsAdmin.ico"
     Width="1180"
     Height="780"
@@ -26,8 +26,9 @@
       <RowDefinition Height="*" />
     </Grid.RowDefinitions>
 
+    <!--  The version is in the title (as in many tools), so it is visible without opening Settings → About.  -->
     <ui:TitleBar
-        Title="StartAsAdmin"
+        Title="{Binding WindowTitle}"
         Grid.Row="0">
       <ui:TitleBar.Icon>
         <ui:ImageIcon Source="pack://application:,,,/Assets/StartAsAdmin.png" />

@@ -327,4 +327,14 @@
   <data name="Notify_TaskListUnusableText" xml:space="preserve"><value>No se pudo leer la lista de tareas. Abra StartAsAdmin para ver los detalles.</value></data>
   <data name="Settings_NotifyAtLogon" xml:space="preserve"><value>Notificación al iniciar sesión</value></data>
   <data name="Settings_NotifyAtLogonDescription" xml:space="preserve"><value>Muestra una notificación cuando StartAsAdmin inicia sus programas al iniciar sesión, para que sepa que está en ejecución. Si un programa no se puede iniciar, siempre se le notifica.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Minimizar al área de notificación</value></data>
+  <data name="Settings_MinimizeToTrayDescription" xml:space="preserve"><value>Al minimizar StartAsAdmin, su ventana se oculta y su icono aparece en el área de notificación, junto al reloj. Haga clic en el icono para volver a abrir la ventana.</value></data>
+  <data name="Settings_CloseToTray" xml:space="preserve"><value>Cerrar al área de notificación</value></data>
+  <data name="Settings_CloseToTrayDescription" xml:space="preserve"><value>Al cerrar la ventana, StartAsAdmin sigue en ejecución en el área de notificación. Para salir, haga clic con el botón derecho en su icono y elija Salir.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Abrir StartAsAdmin</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Salir</value></data>
+  <data name="Tray_StillRunningTitle" xml:space="preserve"><value>StartAsAdmin sigue en ejecución</value></data>
+  <data name="Tray_StillRunningMessage" xml:space="preserve"><value>Su icono está en el área de notificación. Haga clic en el icono para abrir la ventana. Para salir, haga clic con el botón derecho en el icono y elija Salir.</value></data>
+  <data name="App_AlreadyRunningTitle" xml:space="preserve"><value>StartAsAdmin ya está en ejecución</value></data>
+  <data name="App_AlreadyRunningMessage" xml:space="preserve"><value>Ya hay otra copia de StartAsAdmin abierta, y esta copia no puede mostrar su ventana. Busque el icono de StartAsAdmin en el área de notificación, junto al reloj, o su ventana en la barra de tareas.</value></data>
 </root>

@@ -19,6 +19,9 @@ public sealed partial class MainWindowViewModel(
     [ObservableProperty]
     private bool _isSetupRequired;
 
+    /// <summary>"StartAsAdmin 0.2.1": the product name (a brand, not translated) and the version that is running.</summary>
+    public string WindowTitle { get; } = "StartAsAdmin " + Core.ProductVersion.Of(typeof(MainWindowViewModel).Assembly);
+
     public bool IsElevated => session.IsElevated;
 
     public bool IsReadOnly => !session.IsElevated;

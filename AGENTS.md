@@ -8,7 +8,9 @@ Detailed knowledge lives under [`agents/`](agents/). Keep this file short.
 1. **Read `agents/local-environment.md` first.** It is git-ignored and holds facts about *this* machine
    (SDK paths, test accounts, quirks). If it does not exist, copy
    [`agents/local-environment.template.md`](agents/local-environment.template.md) to it and fill it in.
-   Any machine-specific path or finding goes there, **never** in committed files.
+   Any machine-specific path or finding goes there, **never** in committed files. The repo is public: no PC
+   name, Windows account name, user profile path or e-mail of the developer in docs, PLAN checklists, tests or
+   commit messages. Use placeholders (`MYPC\Admin`, `C:\Users\jane`); `NoMachineDetailsTests` checks this PC's names.
 2. **Update [`docs/PLAN.md`](docs/PLAN.md)** when you finish or start a step (`[x]` done, `[~]` in progress, `[ ]` pending).
 3. **Record reusable gotchas** in [`agents/findings.md`](agents/findings.md) (committed, machine-independent).
 4. **The product requirement that trumps all others:** managed admin apps must start elevated at logon
